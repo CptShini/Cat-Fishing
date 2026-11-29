@@ -19,10 +19,6 @@ public class RoomGrid : MonoBehaviour
     [SerializeField] private Vector2 bottomEdgeOffset;
     [SerializeField] private int bottomEdgeSortingOrder = 0;
 
-    [Space]
-
-    [SerializeField] private int maxFloorExpansion = 5;
-
     private BoundsInt initialFloorBounds;
     private TileBase[] initialFloorTiles;
 
@@ -198,9 +194,6 @@ public class RoomGrid : MonoBehaviour
             return false;
         }
 
-        if (!IsWithinFloorExpansionLimit(origin, size))
-            return false;
-
         for (int x = 0; x < size.x; x++)
         {
             for (int y = 0; y < size.y; y++)
@@ -237,17 +230,6 @@ public class RoomGrid : MonoBehaviour
         }
 
         return HasAdjacentFloor(origin, size);
-    }
-
-    // limiting placing floor
-    private bool IsWithinFloorExpansionLimit(Vector3Int origin, Vector2Int size)
-    {
-        int minX = initialFloorBounds.min.x - maxFloorExpansion * 3;
-        int maxX = initialFloorBounds.max.x + maxFloorExpansion * 3;
-        int minY = initialFloorBounds.min.y - maxFloorExpansion * 3;
-        int maxY = initialFloorBounds.max.y + maxFloorExpansion * 3;
-
-        return origin.x >= minX && origin.y >= minY && origin.x + size.x <= maxX && origin.y + size.y <= maxY;
     }
 
     // area must be adjacent to existing floor tiles
