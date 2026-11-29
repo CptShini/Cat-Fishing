@@ -1,30 +1,16 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
-public class ItemDatabase : MonoBehaviour
+[CreateAssetMenu(fileName = "New Item Database", menuName = "ScriptableObjects/Items/Item Database")]
+public class ItemDatabase : ScriptableObject
 {
     [SerializeField] private ItemSO[] items;
-
-    public ItemSO GetItem(string itemID)
-    {
-        foreach (ItemSO item in items)
-        {
-            if (item != null && item.itemID == itemID)
-                return item;
-        }
-
-        Debug.LogWarning("Item not found: " + itemID);
-        return null;
-    }
-
-    public ItemSO GetItemByFloorTile(TileBase tile)
-    {
-        foreach (ItemSO item in items)
-        {
-            if (item != null && item.floorTile == tile)
-                return item;
-        }
-
-        return null;
-    }
+    
+    public ItemSO this[string id] =>
+        items
+            .ToDictionary(i => i.itemID)
+            .TryGetValue(id, out ItemSO item)
+            ? item 
+            : throw new KeyNotFoundException($"Unknown item ID: {id}");
 }

@@ -1,16 +1,11 @@
-using System;
 using Assets.Scripts.Data.Domain.TankDecor;
-using UnityEngine;
-
-
 
 namespace Assets.Scripts.Aquarium.Domain
 {
-
     public class PlacedTankDecoration
     {
         public readonly TankDecoration TankDecoration;
-        public int PlacementIndex;
+        public readonly int PlacementIndex;
 
         public PlacedTankDecoration(TankDecoration tankDecoration, int placementIndex)
         {
@@ -23,7 +18,5 @@ namespace Assets.Scripts.Aquarium.Domain
             TankDecoration = new(placedTankDecorationDTO.tankDecoration, db);
             PlacementIndex = placedTankDecorationDTO.PlacementIndex;
         }
-
     }
-
 }

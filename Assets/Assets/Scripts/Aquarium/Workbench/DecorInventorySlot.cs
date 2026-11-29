@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +15,7 @@ public class DecorInventorySlot : MonoBehaviour
 
     public int count = 1;
 
-    public string InstanceID { get; private set; }
+    public Guid InstanceID { get; private set; }
     public TankDTO SavedTankData { get; private set; }
 
     public void Setup(ItemSO itemSO, PlacementController controller)
@@ -32,13 +33,13 @@ public class DecorInventorySlot : MonoBehaviour
         placementController = controller;
         count = 1;
 
-        InstanceID = tank.Id.ToString();
-        SavedTankData = new TankDTO(tank);
+        InstanceID = tank.Id;
+        SavedTankData = new(tank);
 
         UpdateUI();
     }
 
-    public void LoadTankData(string instanceID, TankDTO tankData)
+    public void LoadTankData(Guid instanceID, TankDTO tankData)
     {
         InstanceID = instanceID;
         SavedTankData = tankData;

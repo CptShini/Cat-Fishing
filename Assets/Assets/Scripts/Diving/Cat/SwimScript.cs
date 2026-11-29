@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Assets.Scripts.Audio;
 using Assets.Scripts.Audio.SFX;
 using Assets.Scripts.Diving.Hazards;
 using Assets.Scripts.PlayerState;

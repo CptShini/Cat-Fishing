@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.DailyReport
 {
-    public class ReportManager : MonoBehaviour, IDataPersistence
+    public class ReportManager : DataPersistenceObject
     {
         [Header("TextFields")]
         [SerializeField] private TextMeshProUGUI tankEntertainmentText;
@@ -146,7 +146,7 @@ namespace Assets.Scripts.DailyReport
                 };
         }
 
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _currentGold = data.Gold;
             
@@ -160,7 +160,7 @@ namespace Assets.Scripts.DailyReport
             _collectedTankDecorations = data.DailyTankDecorations.Select(kvp => new TankDecoration(kvp.Value, tankDecorationTypeDatabase));
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             if (!data.DayStarted)
                 return;

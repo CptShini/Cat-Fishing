@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Tutorial
 {
-    public class TutorialUIController : MonoBehaviour, IDataPersistence
+    public class TutorialUIController : DataPersistenceObject
     {
         public static TutorialUIController Instance { get; private set; }
 
@@ -89,10 +89,10 @@ namespace Assets.Scripts.Tutorial
             _currentTutorial = null;
         }
 
-        public void LoadData(GameData data) => 
+        protected override void Load(GameData data) => 
             _tutorials = data.Tutorials.ToDictionary();
 
-        public void SaveData(ref GameData data) => 
+        protected override void Save(ref GameData data) => 
             data.Tutorials = _tutorials.ToSerializableDictionary();
     }
 }

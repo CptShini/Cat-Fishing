@@ -3,7 +3,7 @@ using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.Upgrades;
 using Assets.Scripts.Data.Persistence;
 
-public class ShopStatsData : MonoBehaviour, IDataPersistence
+public class ShopStatsData : DataPersistenceObject
 {
     public bool hasMinimap { get; private set; }
 
@@ -94,7 +94,7 @@ public class ShopStatsData : MonoBehaviour, IDataPersistence
         return upgradeLevels[level].Price;
     }
 
-    public void LoadData(GameData data)
+    protected override void Load(GameData data)
     {
         _speedLevel = data.LevelUpgrades[LevelUpgrade.Speed];
         _pounceSpeedLevel = data.LevelUpgrades[LevelUpgrade.PounceSpeed];
@@ -105,7 +105,7 @@ public class ShopStatsData : MonoBehaviour, IDataPersistence
         hasMinimap = data.OneTimeUpgrades[OneTimeUpgrade.Minimap];
     }
 
-    public void SaveData(ref GameData data)
+    protected override void Save(ref GameData data)
     {
         data.LevelUpgrades[LevelUpgrade.Speed] = _speedLevel;
         data.LevelUpgrades[LevelUpgrade.PounceSpeed] = _pounceSpeedLevel;

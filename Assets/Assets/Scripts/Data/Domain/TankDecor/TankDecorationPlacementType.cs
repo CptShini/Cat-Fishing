@@ -1,6 +1,4 @@
 
-using System;
-
 namespace Assets.Scripts.Data.Domain.TankDecor
 { 
     public enum TankDecorationPlacementType

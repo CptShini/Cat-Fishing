@@ -929,6 +929,7 @@ MonoBehaviour:
   grid: {fileID: 257981107}
   placeableArea: {fileID: 977189777}
   decorationGridVisuals: {fileID: 388818884}
+  floorTile: {fileID: 11400000, guid: 375873c1e6e78214e81fbdb4ed7e1a9a, type: 2}
   voidTile: {fileID: 11400000, guid: bd1e169e58869db4fa748a12ceb87ee9, type: 2}
   placementBlockerMask:
     serializedVersion: 2
@@ -1569,7 +1570,6 @@ GameObject:
   - component: {fileID: 388818887}
   - component: {fileID: 388818886}
   - component: {fileID: 388818884}
-  - component: {fileID: 388818885}
   m_Layer: 0
   m_Name: RoomManager
   m_TagString: Untagged
@@ -1595,6 +1595,7 @@ MonoBehaviour:
   mainCamera: {fileID: 519420031}
   gridVisuals: {fileID: 388818884}
   roomCameraZoom: {fileID: 388818886}
+  itemDatabase: {fileID: 11400000, guid: 9653e45e22f75e14ebbdd1139371ed82, type: 2}
   validColor: {r: 0.3, g: 1, b: 0.3, a: 0.5}
   invalidColor: {r: 1, g: 0.3, b: 0.3, a: 0.5}
   wrongPlacementCooldown: 0.5
@@ -1622,18 +1623,6 @@ MonoBehaviour:
   sortingOrder: 0
   zOffset: -0.05
   placedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
---- !u!114 &388818885
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 388818882}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa88dc09de33b9b4191d0fc0729013e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!114 &388818886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5050,8 +5039,6 @@ GameObject:
   m_Component:
   - component: {fileID: 862072091}
   - component: {fileID: 862072090}
-  - component: {fileID: 862072093}
-  - component: {fileID: 862072092}
   m_Layer: 0
   m_Name: DecorInventoryManager
   m_TagString: Untagged
@@ -5071,6 +5058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c9e2272174589741b163bf5c611e909, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  itemDatabase: {fileID: 11400000, guid: 9653e45e22f75e14ebbdd1139371ed82, type: 2}
   slotPrefab: {fileID: 8560822253141256775, guid: 1b6010ec7feec9f48ae9a37e0d09a3cd, type: 3}
   inventoryContent: {fileID: 129798107}
   placementController: {fileID: 388818883}
@@ -5089,43 +5077,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 762665617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &862072092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 862072089}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c43a02fa8332da48993944c03e21261, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DecorationPersistence
-  shopManager: {fileID: 1808507265}
-  placementController: {fileID: 388818883}
-  inventoryManager: {fileID: 862072090}
-  itemDatabase: {fileID: 862072093}
-  roomGrid: {fileID: 257981108}
---- !u!114 &862072093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 862072089}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff9a4fef08873454d9a4caed43298796, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase
-  items:
-  - {fileID: 11400000, guid: 86a39cfba3bc4ed48a202cd8fc706f51, type: 2}
-  - {fileID: 11400000, guid: e1cde35ae38881142b48faed1e70840f, type: 2}
-  - {fileID: 11400000, guid: 12a25f8cfedf91942a6913932258cdfb, type: 2}
-  - {fileID: 11400000, guid: 0d8bf9a4d241a804ba06b95134eb2544, type: 2}
-  - {fileID: 11400000, guid: dcdb6ce2536275747a73b71381a6c771, type: 2}
-  - {fileID: 11400000, guid: 67ff7d0da0bc64e4b8fe61b0a0a8e46c, type: 2}
-  - {fileID: 11400000, guid: 50224f22ddfbb3146a6e044837094b3f, type: 2}
 --- !u!1 &863272609
 GameObject:
   m_ObjectHideFlags: 0
@@ -11685,6 +11636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b44dd2e475bc33f4baeee74b5b2da0f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  itemDatabase: {fileID: 11400000, guid: 9653e45e22f75e14ebbdd1139371ed82, type: 2}
   shopSlotPrefab: {fileID: 1311190283145708101, guid: 85b12d39e3d7c6242875839ffc09f9e8, type: 3}
   shopContent: {fileID: 236410265}
   inventoryManager: {fileID: 862072090}

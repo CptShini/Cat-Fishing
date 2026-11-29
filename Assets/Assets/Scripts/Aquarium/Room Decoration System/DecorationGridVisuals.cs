@@ -224,8 +224,8 @@ public class DecorationGridVisuals : MonoBehaviour
         if (!placedFrames.TryGetValue(furniture, out LineRenderer line))
             return;
 
-        Vector3 bottomLeft = grid.CellToWorld(furniture.origin);
-        Vector3 topRight = grid.CellToWorld(furniture.origin + new Vector3Int(furniture.currentSize.x, furniture.currentSize.y, 0));
+        Vector3 bottomLeft = grid.CellToWorld(furniture.Origin);
+        Vector3 topRight = grid.CellToWorld(furniture.Origin + new Vector3Int(furniture.Size.x, furniture.Size.y, 0));
         Vector3 bottomRight = new Vector3(topRight.x, bottomLeft.y, bottomLeft.z);
         Vector3 topLeft = new Vector3(bottomLeft.x, topRight.y, bottomLeft.z);
 
