@@ -14,6 +14,10 @@
         // UI
         ButtonClick = 5,
 
+        // Cleaning
+        Wipe = 19,
+        WipeSuccess = 20,
+
         // Doors
         OpeningDoor = 6,
 

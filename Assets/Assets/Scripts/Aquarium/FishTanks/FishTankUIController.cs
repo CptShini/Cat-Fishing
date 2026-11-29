@@ -7,6 +7,7 @@ using Assets.Scripts.Tutorial;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Assets.Scripts.Audio.SFX;
 
 namespace Assets.Scripts.Aquarium.FishTanks
 {
@@ -53,6 +54,8 @@ namespace Assets.Scripts.Aquarium.FishTanks
         private float _fadeTimer;
         private float _fadeStartDirtiness;
 
+        private bool _cleaningSuccessPlayed;
+
         private int _feedingPrice;
 
         private FishTank _currentTank, _prevTank;
@@ -83,6 +86,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
             IsOpen = true;
             interactionController.enabled = true;
+            _cleaningSuccessPlayed = false;
 
             spriteEraser.ResetTexture();
 
@@ -147,7 +151,12 @@ namespace Assets.Scripts.Aquarium.FishTanks
             if (!IsOpen)
                 return;
 
-            _isFadingOut = false;
+            if (_isFadingOut && _currentTank)
+            {
+                _currentTank.Tank.Dirtiness = 0f;
+                _isFadingOut = false;
+                UpdateDirtinessVisual();
+            }
 
             _prevTank = _currentTank;
             _currentTank = null;
@@ -280,6 +289,12 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
             if (cleanPercentage < requiredCleanPercentage)
                 return;
+            
+            if (!_cleaningSuccessPlayed)
+            {
+                _cleaningSuccessPlayed = true;
+                SFXManager.Instance.Play(SFXId.WipeSuccess);
+            }
 
             _isFadingOut = true;
             _fadeTimer = 0f;
