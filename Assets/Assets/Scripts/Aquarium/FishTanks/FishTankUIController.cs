@@ -192,7 +192,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
         private void UpdateFeedingPrice()
         {
-            int hungryFishCount = _currentTank?.Tank?.HungryFishCount ?? 0;
+            int hungryFishCount = _currentTank?.Tank?.FeedingPrice ?? 0;
             _feedingPrice = feedingPricePerFish * hungryFishCount;
             feedingPriceText.text = _feedingPrice.ToString();
             feedingButton.interactable = _feedingPrice > 0 && GoldManager.Instance.HasEnoughGold(_feedingPrice);
@@ -229,7 +229,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         }
         
         private void UpdateEntertainmentText() =>
-            tankEntertainmentText.text = $"Entertainment: {_currentTank.Tank.Entertainment:F2}";
+            tankEntertainmentText.text = $"Entertainment: {_currentTank.Tank.Entertainment:N0}";
         
         private void UpdateUpgradeUI()
         {

@@ -16,11 +16,14 @@ namespace Assets.Scripts.Data.Domain
         public bool DayStarted = true;
         
         public int Gold = 10;
+
+        public int CurrentStar;
+        public bool PlayLetterParticles;
         
         public float CrowdScore;
         public int[] CrowdHistory = new int[5];
 
-        public int DecorationEntertainmentPercentBonus;
+        public float DecorationEntertainmentPercentBonus;
 
         public Vector2 AquariumPlayerPosition = new(0f, 4.5f);
         

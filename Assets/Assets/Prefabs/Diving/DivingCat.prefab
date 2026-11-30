@@ -243,7 +243,6 @@ GameObject:
   - component: {fileID: 6619945467753677165}
   - component: {fileID: 3232114992686681449}
   - component: {fileID: 2349262949346076865}
-  - component: {fileID: 2866009369074163179}
   - component: {fileID: 2969132433297625519}
   - component: {fileID: 5595691730511454377}
   - component: {fileID: 7979327533036393494}
@@ -499,42 +498,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!58 &2866009369074163179
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3808421035207708945}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.2030325, y: 0.30028486}
-  m_Radius: 0.4500003
 --- !u!114 &2969132433297625519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,7 +536,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivingController
   presenceCollider: {fileID: 4688341667181619830}
-  defaultCollider: {fileID: 2866009369074163179}
+  defaultCollider: {fileID: 0}
   state: 0
   _pounce: {fileID: 3678904851395479760}
   playerBody: {fileID: 2349262949346076865}
@@ -650,6 +613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadScript
   aimScript: {fileID: 5778309398152115365}
   head: {fileID: 6760478591923334611}
+  bubbles: {fileID: 8764371545608142521}
 --- !u!114 &4562404921713660414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -850,7 +814,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3244606933940195, guid: 7c39a73584a0ea047b57fa424fc12a5e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1310,6 +1274,7 @@ GameObject:
   m_Component:
   - component: {fileID: 547029068133216273}
   - component: {fileID: 6760478591923334611}
+  - component: {fileID: 264998575716836608}
   m_Layer: 6
   m_Name: Cat-Head_0
   m_TagString: Player
@@ -1381,7 +1346,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6278635695234855344, guid: ca18d28012b20df4b927d834d38f9614, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1393,6 +1358,42 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!58 &264998575716836608
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8004778144708095088}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.23932904, y: 0.319833}
+  m_Radius: 0.53550005
 --- !u!1 &8045541829581552162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1570,15 +1571,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 813203339166617903, guid: cbeba69ed5ce0f6448212f4018c4d171, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.013
       objectReference: {fileID: 0}
     - target: {fileID: 813203339166617903, guid: cbeba69ed5ce0f6448212f4018c4d171, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.826
       objectReference: {fileID: 0}
     - target: {fileID: 813203339166617903, guid: cbeba69ed5ce0f6448212f4018c4d171, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 813203339166617903, guid: cbeba69ed5ce0f6448212f4018c4d171, type: 3}
       propertyPath: m_LocalRotation.w

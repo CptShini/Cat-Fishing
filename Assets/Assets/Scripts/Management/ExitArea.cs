@@ -6,7 +6,7 @@ namespace Assets.Scripts.Management
 {
     public class ExitArea : MonoBehaviour, IInteractable
     {
-        [SerializeField] private Scenes targetScene;
+        [SerializeField] public Scenes targetScene;
         [SerializeField] private SFXId triggerSFX;
         [SerializeField] private UnityEvent onExit;
         [SerializeField] private string exitingInfo = "...";
