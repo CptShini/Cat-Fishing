@@ -39,7 +39,7 @@ namespace Assets.Scripts.Data.Persistence.DataIO
             }
             catch (Exception e)
             {
-                Debug.LogError($"Error finding saves from path \"{_saveDir}\": {e.Message}");
+                Debug.LogError($"Error finding saves from path \"{_saveDir}\": {e}");
             }
 
             return Array.Empty<SaveFile>();
@@ -57,7 +57,7 @@ namespace Assets.Scripts.Data.Persistence.DataIO
             }
             catch (Exception e)
             {
-                Debug.LogError($"Error creating save file at path \"{fullPath}\": {e.Message}");
+                Debug.LogError($"Error creating save file at path \"{fullPath}\": {e}");
             }
 
             return null;
@@ -83,7 +83,7 @@ namespace Assets.Scripts.Data.Persistence.DataIO
             }
             catch (Exception e)
             {
-                Debug.LogError($"Error loading data from path \"{fullPath}\": {e.Message}");
+                Debug.LogError($"Error loading data from path \"{fullPath}\": {e}");
                 return null;
             }
         }
@@ -106,7 +106,7 @@ namespace Assets.Scripts.Data.Persistence.DataIO
             }
             catch (Exception e)
             {
-                Debug.LogError($"Error saving data to path \"{fullPath}\": {e.Message}");
+                Debug.LogError($"Error saving data to path \"{fullPath}\": {e}");
             }
         }
 
@@ -124,11 +124,11 @@ namespace Assets.Scripts.Data.Persistence.DataIO
             }
             catch (FileNotFoundException e)
             {
-                Debug.LogWarning($"Tried deleting save file that doesn't exist (\"{fullPath}\"): {e.Message}");
+                Debug.LogWarning($"Tried deleting save file that doesn't exist (\"{fullPath}\"): {e}");
             }
             catch (Exception e)
             {
-                Debug.LogError($"Error deleting save from path \"{fullPath}\": {e.Message}");
+                Debug.LogError($"Error deleting save from path \"{fullPath}\": {e}");
             }
         }
         
