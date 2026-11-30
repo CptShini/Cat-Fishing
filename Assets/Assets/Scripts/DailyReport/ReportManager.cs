@@ -55,7 +55,7 @@ namespace Assets.Scripts.DailyReport
         private int _currentGold, _addedGold;
 
         private float _tankEntertainment;
-        private int _decorationEntertainmentPercentBonus;
+        private float _decorationEntertainmentPercentBonus;
         private IEnumerable<Fish> _collectedFish;
         private Dictionary<Guid, Tank> _tanks;
         private IEnumerable<TankDecoration> _collectedTankDecorations;
@@ -124,16 +124,16 @@ namespace Assets.Scripts.DailyReport
 
         private void SetResults()
         {
-            tankEntertainmentText.text = $"{_tankEntertainment:F1}";
-            decorPercentBonusText.text = $"({_decorationEntertainmentPercentBonus}%)";
+            tankEntertainmentText.text = $"{_tankEntertainment:N0}";
+            decorPercentBonusText.text = $"({_decorationEntertainmentPercentBonus:N0}%)";
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
-            decorEntertainmentText.text = $"{decorationContribution:F1}";
+            decorEntertainmentText.text = $"{decorationContribution:N0}";
 
             int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
             sumEntertainmentText.text = currentStarThreshold > 0
-                ? $"{_entertainmentSum:F1} / {currentStarThreshold}"
-                : $"{_entertainmentSum:F1}";
+                ? $"{_entertainmentSum:N0} / {currentStarThreshold}"
+                : $"{_entertainmentSum:N0}";
             
             if (_thresholdReached) 
                 sumEntertainmentText.color = Color.darkGreen;
