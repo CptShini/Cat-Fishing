@@ -6187,10 +6187,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Aquarium.FishTank.FishTankSpawner
   fishPrefab: {fileID: 5206029193779855580, guid: 48bd7b7545a54b446a6fd5a834aa8c37, type: 3}
   spawnPosRangeX:
-    Min: -9
-    Max: 9
+    Min: -10.5
+    Max: 10.5
   spawnPosRangeY:
-    Min: -5
+    Min: -5.5
     Max: 4
 --- !u!114 &4163567427321361667
 MonoBehaviour:
@@ -6231,7 +6231,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9def0df812ff4f04b70a91fd1a82f635, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Aquarium.FishTanks.Interaction.FishFeedingHandler
-  feedingDistanceThreshold: 2
 --- !u!114 &684578857743665617
 MonoBehaviour:
   m_ObjectHideFlags: 0

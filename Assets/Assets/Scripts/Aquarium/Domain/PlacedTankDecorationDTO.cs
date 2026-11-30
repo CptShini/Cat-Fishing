@@ -1,8 +1,5 @@
 using System;
 using Assets.Scripts.Data.Domain.TankDecor;
-using UnityEngine;
-
-
 
 namespace Assets.Scripts.Aquarium.Domain
 {
@@ -14,8 +11,8 @@ namespace Assets.Scripts.Aquarium.Domain
 
         public PlacedTankDecorationDTO(PlacedTankDecoration placedTankDecoration)
         {
-            this.tankDecoration = new TankDecorationDTO(placedTankDecoration.TankDecoration);
-            this.PlacementIndex = placedTankDecoration.PlacementIndex;
+            tankDecoration = new(placedTankDecoration.TankDecoration);
+            PlacementIndex = placedTankDecoration.PlacementIndex;
         }
     }
 }

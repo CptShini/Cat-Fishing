@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.DailyReport
 {
-    public class LetterManager : MonoBehaviour, IDataPersistence
+    public class LetterManager : DataPersistenceObject
     {
         [SerializeField] private TextMeshProUGUI letterText;
         [SerializeField] private StarThresholds starThresholds;
@@ -27,13 +27,13 @@ namespace Assets.Scripts.DailyReport
             }
         }
 
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _curStar = data.CurrentStar;
             _playLetterParticles = data.PlayLetterParticles;
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             data.PlayLetterParticles = false;
         }

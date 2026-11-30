@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Assets.Scripts.Fishies.Domain;
 using Assets.Scripts.Helpers;
 using UnityEngine;

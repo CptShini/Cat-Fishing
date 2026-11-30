@@ -3,7 +3,7 @@ using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.Upgrades;
 using Assets.Scripts.Data.Persistence;
 
-public class DivingPlayerStats : MonoBehaviour, IDataPersistence
+public class DivingPlayerStats : DataPersistenceObject
  {
      public static DivingPlayerStats Instance { get; private set; }
  
@@ -51,7 +51,7 @@ public class DivingPlayerStats : MonoBehaviour, IDataPersistence
              Instance = this;
      }
 
-    public void LoadData(GameData data)
+     protected override void Load(GameData data)
     {
         speed = GetStat(LevelUpgrade.Speed);
         stealthSpeed = speed / 2f;
@@ -66,13 +66,8 @@ public class DivingPlayerStats : MonoBehaviour, IDataPersistence
         float GetStat(LevelUpgrade upgrade)
         {
             int statLevel = data.LevelUpgrades[upgrade];
-            UpgradeLevel[] upgradeLevels = upgradeLedger.GetUpgradeLevels(upgrade);
+            var upgradeLevels = upgradeLedger.GetUpgradeLevels(upgrade);
             return upgradeLevels[statLevel].Stat;
         }
-    }
-
-    public void SaveData(ref GameData data)
-    {
-        // Nothing to save
     }
  }

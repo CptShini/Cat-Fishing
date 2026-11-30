@@ -4,7 +4,7 @@ using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Persistence;
 using UnityEngine.Events;
 
-public class GoldManager : MonoBehaviour, IDataPersistence
+public class GoldManager : DataPersistenceObject
 {
     public static GoldManager Instance { get; private set; }
     public readonly UnityEvent GoldChanged = new();
@@ -68,12 +68,12 @@ public class GoldManager : MonoBehaviour, IDataPersistence
         GoldUI.Instance.UpdateGold(Gold);
     }
 
-    public void LoadData(GameData data)
+    protected override void Load(GameData data)
     {
         Gold = data.Gold;
     }
 
-    public void SaveData(ref GameData data)
+    protected override void Save(ref GameData data)
     {
         data.Gold = Gold;
     }

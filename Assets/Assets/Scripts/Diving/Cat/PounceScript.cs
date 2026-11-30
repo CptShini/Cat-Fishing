@@ -99,7 +99,9 @@ namespace Assets.Scripts.Diving.Cat
 
         public void Pounce()
         {
-            Vector2 targetVelocity = pounceDirection.normalized * (DivingPlayerStats.Instance.pounceSpeed + curPounceStamina * 0.5f);
+            float pounceStrength = curPounceStamina / DivingPlayerStats.Instance.maxPounceStamina;
+            float pounceSpeed = DivingPlayerStats.Instance.speed + DivingPlayerStats.Instance.pounceSpeed * pounceStrength;
+            Vector2 targetVelocity = pounceDirection.normalized * pounceSpeed;
             
             Vector2 environmentVelocity = CalculateVelocityChange();
             float curAcceleration = environmentVelocity == Vector2.zero ? friction : acceleration;

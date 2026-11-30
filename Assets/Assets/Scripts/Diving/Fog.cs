@@ -6,7 +6,7 @@ using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.Upgrades;
 using Assets.Scripts.Data.Persistence;
 
-public class Fog : MonoBehaviour, IDataPersistence
+public class Fog : DataPersistenceObject
 {
     private static bool hasMinimap;
     private static HashSet<int> exploredFogs = new();
@@ -93,7 +93,7 @@ public class Fog : MonoBehaviour, IDataPersistence
         _collider.enabled = true;
     }
 
-    public void LoadData(GameData data)
+    protected override void Load(GameData data)
     {
         hasMinimap = data.OneTimeUpgrades[OneTimeUpgrade.Minimap];
 
@@ -105,6 +105,6 @@ public class Fog : MonoBehaviour, IDataPersistence
             ShowFog();
     }
 
-    public void SaveData(ref GameData data) => 
+    protected override void Save(ref GameData data) => 
         data.ExploredFogs = exploredFogs.ToList();
 }

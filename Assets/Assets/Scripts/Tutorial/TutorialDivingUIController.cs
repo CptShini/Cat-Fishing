@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Tutorial
 {
-    public class TutorialDivingUIController : MonoBehaviour, IDataPersistence
+    public class TutorialDivingUIController : DataPersistenceObject
     {
         public static TutorialDivingUIController Instance { get; private set; }
     
@@ -28,13 +28,13 @@ namespace Assets.Scripts.Tutorial
             Invoke(nameof(ShowTutorial), 1f);
         }
     
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _hasReadTutorial = data.Tutorials.TryGetValue("Diving", out bool read) && read;
             _hasReadCatchingTutorial = data.Tutorials.TryGetValue("CatchingMinigame", out bool catchingRead) && catchingRead;
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             data.Tutorials["Diving"] = _hasReadTutorial;
             data.Tutorials["CatchingMinigame"] = _hasReadCatchingTutorial;
