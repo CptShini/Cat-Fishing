@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Persistence;
 using UnityEngine;
@@ -7,7 +6,7 @@ using UnityEngine;
 namespace Assets.Scripts.Aquarium
 {
     [DefaultExecutionOrder(100)]
-    public class DayManager : MonoBehaviour, IDataPersistence
+    public class DayManager : DataPersistenceObject
     {
         private bool _dayStarted;
         
@@ -17,7 +16,7 @@ namespace Assets.Scripts.Aquarium
         {
             if (_dayStarted) return;
             
-            IEnumerable<IDayAware> dayAwares =
+            var dayAwares =
                 FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
                     .OfType<IDayAware>();
 
@@ -29,7 +28,7 @@ namespace Assets.Scripts.Aquarium
             _dayStarted = true;
         }
 
-        public void LoadData(GameData data) => _dayStarted = data.DayStarted;
-        public void SaveData(ref GameData data) => data.DayStarted = _dayStarted;
+        protected override void Load(GameData data) => _dayStarted = data.DayStarted;
+        protected override void Save(ref GameData data) => data.DayStarted = _dayStarted;
     }
 }

@@ -1,16 +1,19 @@
+using System;
 using UnityEngine;
 using Assets.Scripts.Aquarium.Domain;
-using System.Collections.Generic;
+using Assets.Scripts.Data.Domain;
+using Assets.Scripts.Data.Persistence;
 
-public class DecorInventoryManager : MonoBehaviour
+public class DecorInventoryManager : DataPersistenceObject
 {
+    [SerializeField] private ItemDatabase itemDatabase;
+    
     [Header("Inventory")]
     [SerializeField] private DecorInventorySlot slotPrefab;
     [SerializeField] private Transform inventoryContent;
 
     [Header("Placement")]
     [SerializeField] private PlacementController placementController;
-    
     
     public bool AddItem(ItemSO itemSO)
     {
@@ -51,7 +54,7 @@ public class DecorInventoryManager : MonoBehaviour
         {
             DecorInventorySlot slot = child.GetComponent<DecorInventorySlot>();
 
-            if (slot == null || slot.ItemSO != itemSO)
+            if (!slot || slot.ItemSO != itemSO)
                 continue;
 
             if (itemSO.itemType == ItemType.FloorTile)
@@ -69,6 +72,24 @@ public class DecorInventoryManager : MonoBehaviour
 
             return;
         }
+    }
+    
+    public bool RemoveItem(DecorInventorySlot slot)
+    {
+        if (!slot || !slot.ItemSO)
+            return false;
+
+        if (slot.ItemSO.itemType == ItemType.FloorTile && slot.count > 1)
+        {
+            slot.count--;
+            slot.UpdateUI();
+            return true;
+        }
+        
+        slot.count = 0;
+        slot.UpdateUI();
+        Destroy(slot.gameObject);
+        return true;
     }
 
     public void OnSlotClicked(DecorInventorySlot slot)
@@ -89,39 +110,15 @@ public class DecorInventoryManager : MonoBehaviour
         return false;
     }
 
-
-    public void GetInventorySaveData(List<InventoryItemSaveData> saveData)
-    {
-        saveData.Clear();
-
-        foreach (Transform child in inventoryContent)
-        {
-            DecorInventorySlot slot = child.GetComponent<DecorInventorySlot>();
-
-            if (slot == null || slot.ItemSO == null)
-                continue;
-
-            saveData.Add(new InventoryItemSaveData
-            {
-                itemID = slot.ItemSO.itemID,
-                count = slot.count,
-                instanceID = slot.InstanceID,
-                tankData = slot.SavedTankData
-            });
-        }
-    }
-
-    public void LoadInventory(List<InventoryItemSaveData> saveData, ItemDatabase database)
+    protected override void Load(GameData data)
     {
         foreach (Transform child in inventoryContent)
             Destroy(child.gameObject);
 
-        foreach (InventoryItemSaveData savedItem in saveData)
+        foreach (InventoryItemDTO savedItem in data.Decoration.inventory)
         {
-            ItemSO item = database.GetItem(savedItem.itemID);
-
-            if (item == null)
-                continue;
+            ItemSO item = itemDatabase[savedItem.itemID];
+            if (item == null) continue;
 
             DecorInventorySlot newSlot = Instantiate(slotPrefab, inventoryContent);
 
@@ -130,20 +127,28 @@ public class DecorInventoryManager : MonoBehaviour
 
             if (savedItem.tankData != null)
             {
-                newSlot.LoadTankData(savedItem.instanceID, savedItem.tankData);
+                newSlot.LoadTankData(Guid.Parse(savedItem.instanceID), savedItem.tankData);
             }
 
             newSlot.UpdateUI();
         }
     }
 
-    // for testing
-    public void ClearInventory()
+    protected override void Save(ref GameData data)
     {
+        data.Decoration.inventory.Clear();
         foreach (Transform child in inventoryContent)
         {
-            child.gameObject.SetActive(false);
-            Destroy(child.gameObject);
+            DecorInventorySlot slot = child.GetComponent<DecorInventorySlot>();
+            if (!slot || !slot.ItemSO) continue;
+
+            data.Decoration.inventory.Add(new()
+            {
+                itemID = slot.ItemSO.itemID,
+                count = slot.count,
+                instanceID = slot.InstanceID.ToString(),
+                tankData = slot.SavedTankData
+            });
         }
     }
 }

@@ -1,21 +1,31 @@
 using System;
+using Assets.Scripts.Aquarium.Room_Decoration_System;
+using Assets.Scripts.Helpers;
 using UnityEngine;
 
-public class PlacedFurniture : MonoBehaviour
+[DisallowMultipleComponent]
+public class PlacedFurniture : Furniture
 {
-    public ItemSO itemSO;
-    public string instanceID;
-    public Vector3Int origin;
-    public Vector2Int currentSize;
-    public bool isRegistered;
+    [field: SerializeField, Min(0)]
+    public int EntertainmentPercentBonus { get; private set; }
+    
+    public ItemSO ItemSO { get; private set; }
+    public Guid InstanceID { get; private set; }
+    public Vector3Int Origin { get; private set; }
 
-    public void Initialize(ItemSO item, Vector3Int cell, Vector2Int size, string savedInstanceID = null)
+    public void Initialize(ItemSO item, Vector3Int cell, Guid savedInstanceID)
     {
-        itemSO = item;
-        origin = cell;
-        currentSize = size;
-        isRegistered = item.blocksPlacement;
+        ItemSO = item;
+        Origin = cell;
+        InstanceID = savedInstanceID == Guid.Empty
+            ? Guid.NewGuid()
+            : savedInstanceID;
+    }
 
-        instanceID = string.IsNullOrEmpty(savedInstanceID) ? Guid.NewGuid().ToString() : savedInstanceID;
+    public void Initialize(PlacedFurnitureDTO dto, ItemDatabase database)
+    {
+        ItemSO = database[dto.itemID];
+        Origin = new(dto.x, dto.y, 0);
+        InstanceID = dto.instanceID.TryParseGuid();
     }
 }

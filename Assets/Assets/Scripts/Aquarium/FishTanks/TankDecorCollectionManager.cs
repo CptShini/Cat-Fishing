@@ -1,16 +1,14 @@
 using System;
 using System.Collections.Generic;
-using Assets.Scripts.Aquarium.Domain;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.TankDecor;
 using Assets.Scripts.Data.Persistence;
-using Assets.Scripts.Fishies.Domain;
 using UnityEngine;
 using UnityEngine.Events;
 
 namespace Assets.Scripts.Aquarium.FishTanks
 {
-    public class TankDecorCollectionManager : MonoBehaviour, IDataPersistence
+    public class TankDecorCollectionManager : DataPersistenceObject
     {
         public static TankDecorCollectionManager Instance { get; private set; }
     
@@ -62,13 +60,13 @@ namespace Assets.Scripts.Aquarium.FishTanks
         }
         
         
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _collectedTankDecor = data.TankDecorations.ToDictionary(dto => new TankDecoration(dto, tankDecorationTypeDatabase));
             TankDecorCollectionChanged.Invoke();
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             data.TankDecorations = _collectedTankDecor.ToSerializableDictionary(tf => new TankDecorationDTO(tf));
         }

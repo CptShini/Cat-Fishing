@@ -10,11 +10,9 @@ using UnityEngine.UI;
 
 namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
 {
-    public class EncyclopediaManager : MonoBehaviour, IDataPersistence
+    public class EncyclopediaManager : DataPersistenceObject
     {
         public static EncyclopediaManager Instance { get; private set; }
-        
-        public bool IsEnabled { get; private set; }
         
         [SerializeField] private EncyclopediaSlot slotPrefab;   
         [SerializeField] private Transform grid;
@@ -88,13 +86,13 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
             catchHighscore.text = $"{fish.Weight:F1} KG";
         }
 
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _discoveries = data.Discoveries.ToDictionary(dto => new Fish(dto, speciesDb));
             Init();
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             data.Discoveries = _discoveries.ToSerializableDictionary(f => new FishDTO(f));
         }

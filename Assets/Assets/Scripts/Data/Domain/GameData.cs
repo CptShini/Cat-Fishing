@@ -4,6 +4,7 @@ using Assets.Scripts.Aquarium.Domain;
 using Assets.Scripts.Data.Domain.TankDecor;
 using Assets.Scripts.Data.Domain.Upgrades;
 using Assets.Scripts.Fishies.Domain;
+using UnityEngine;
 using static Assets.Scripts.Data.Domain.Upgrades.LevelUpgrade;
 using static Assets.Scripts.Data.Domain.Upgrades.OneTimeUpgrade;
 
@@ -20,6 +21,8 @@ namespace Assets.Scripts.Data.Domain
         public int[] CrowdHistory = new int[5];
 
         public int DecorationEntertainmentPercentBonus;
+
+        public Vector2 AquariumPlayerPosition = new(0f, 4.5f);
         
         public SerializableDictionary<string, TankFishDTO> Collection = new();
         public SerializableDictionary<string, TankDecorationDTO> TankDecorations = new();

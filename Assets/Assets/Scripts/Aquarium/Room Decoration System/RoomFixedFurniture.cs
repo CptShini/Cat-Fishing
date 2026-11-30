@@ -1,29 +1,16 @@
+using Assets.Scripts.Aquarium.Room_Decoration_System;
 using UnityEngine;
 
-public class RoomFixedFurniture : MonoBehaviour
+[DisallowMultipleComponent]
+public class RoomFixedFurniture : Furniture
 {
-    [Header("Save")]
-    public string furnitureID;
-    
-    [Header("Grid")]
-    public Vector2Int size = Vector2Int.one;
+    [field: SerializeField] public string FurnitureID { get; private set; }
+    [field: SerializeField] public bool IsDoor { get; private set; }
 
-    [Header("Placement")]
-    public bool blocksPlacement = true;
-    public bool isDoor = false;
-
-    [HideInInspector] public Vector3Int currentOrigin;
-
-    public Vector3Int GetOrigin(Grid grid)
-    {
-        SpriteRenderer spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
-        if (spriteRenderer == null)
-            return grid.WorldToCell(transform.position);
-
-        // left bottom corner of the sprite bounds
-        Vector3 bottomLeft = spriteRenderer.bounds.min;
-
-        return grid.WorldToCell(bottomLeft);
-    }
+    public Vector3Int GetOrigin(Grid grid) => 
+        grid.WorldToCell(
+            !Renderer
+                ? transform.position 
+                : Renderer.bounds.min
+        );
 }

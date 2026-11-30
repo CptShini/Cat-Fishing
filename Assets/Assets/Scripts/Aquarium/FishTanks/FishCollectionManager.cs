@@ -9,7 +9,7 @@ using UnityEngine.Events;
 
 namespace Assets.Scripts.Aquarium.FishTanks
 {
-    public class FishCollectionManager : MonoBehaviour, IDataPersistence
+    public class FishCollectionManager : DataPersistenceObject
     {
         public static FishCollectionManager Instance { get; private set; }
     
@@ -65,13 +65,13 @@ namespace Assets.Scripts.Aquarium.FishTanks
         
         public void ShouldClear() => _shouldClear = true;
         
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _collectedFish = data.Collection.ToDictionary(dto => new TankFish(dto, fishSpeciesDatabase));
             CollectionChanged.Invoke();
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             if (_shouldClear)
                 data.Collection.Clear();

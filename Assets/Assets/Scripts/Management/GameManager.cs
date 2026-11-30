@@ -71,7 +71,6 @@ namespace Assets.Scripts.Management
             Transitioning = true;
             
             _dpm.SaveGameToData();
-            SaveManager.Instance.Save();
             
             sceneTransition.FadeOut(text);
             musicPlayer.PlayTrack(_currentScene.BGM, musicFadeInTime);
@@ -84,7 +83,6 @@ namespace Assets.Scripts.Management
             CursorManager.Instance.SetCursor(_currentScene.CursorID);
             
             SaveManager.Instance.Initialize();
-            _dpm.FindDPOs();
             _dpm.LoadDataToGame();
             
             musicPlayer.PlayTrack(_currentScene.BGM, musicFadeInTime);
