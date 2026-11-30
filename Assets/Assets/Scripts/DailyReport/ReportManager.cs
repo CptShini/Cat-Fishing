@@ -89,6 +89,11 @@ namespace Assets.Scripts.DailyReport
         private void DecideSceneChange()
         {
             exitButton.targetScene = _thresholdReached ? Scenes.Letter : Scenes.Aquarium;
+
+            if (_thresholdReached)
+            {
+                PlayerPrefs.SetInt("PlayLetterParticles", 1);
+            }
         }
 
         private void DayEnded()
