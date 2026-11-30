@@ -7,11 +7,12 @@ namespace Assets.Scripts.Diving.TankDecor
 {
     public class TankDecorPickUp : MonoBehaviour, IInteractable
     {
-
-        public TankDecoration tankDecoration;
+        private TankDecoration _tankDecoration;
+        
         public void Init(TankDecoration tankDecoration)
         {
-            this.tankDecoration = tankDecoration;
+            _tankDecoration = tankDecoration;
+            name = tankDecoration.Type.Name;
             GetComponent<SpriteRenderer>().sprite = tankDecoration.Type.Icon;
         }
 
@@ -19,7 +20,7 @@ namespace Assets.Scripts.Diving.TankDecor
 
         public void Interact()
         {
-            TankDecorCollecible col = new(tankDecoration);
+            TankDecorCollecible col = new(_tankDecoration);
             if (!DivingInventory.DivingInventory.Instance.CanAdd(col)) // Checks if putting in inventory is successful
             {
                 return;
