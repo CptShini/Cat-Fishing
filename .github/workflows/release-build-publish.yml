@@ -84,7 +84,8 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         with:
           targetPlatform: StandaloneWindows64
-          versioning: Tag
+          versioning: Custom
+          version: "${{ needs.create-tag.outputs.tag }}"
           buildProfile: 'Assets/Settings/Build Profiles/Windows.asset'
 
       - name: Prepare release ZIP
