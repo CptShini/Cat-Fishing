@@ -71,7 +71,6 @@ namespace Assets.Scripts.Management
             Transitioning = true;
             
             _dpm.SaveGameToData();
-            SaveManager.Instance.Save();
             
             sceneTransition.FadeOut(text);
             musicPlayer.PlayTrack(_currentScene.BGM, musicFadeInTime);
