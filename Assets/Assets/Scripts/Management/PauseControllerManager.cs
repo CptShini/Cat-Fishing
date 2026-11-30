@@ -15,7 +15,8 @@ namespace Assets.Scripts.Management
             soundOptionsMenu,
             controlsMenu,
             tutorialMenu,
-            feedbackMenu;
+            feedbackMenu,
+            creditsMenu;
         
         public bool isPaused { get; private set; }
         
@@ -147,6 +148,12 @@ namespace Assets.Scripts.Management
             feedbackMenu.SetActive(true);
         }
 
+        public void ShowCredits()
+        {
+            HideAllMenus();
+            creditsMenu.SetActive(true);
+        }
+
         private void HideAllMenus()
         {
             pausePanel.SetActive(false);
@@ -155,6 +162,7 @@ namespace Assets.Scripts.Management
             controlsMenu.SetActive(false);
             tutorialMenu.SetActive(false);
             feedbackMenu.SetActive(false);
+            creditsMenu.SetActive(false);
         }
         
         public void BackToMenu()
