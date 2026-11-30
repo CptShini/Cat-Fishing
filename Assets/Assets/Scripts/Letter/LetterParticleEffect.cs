@@ -1,4 +1,5 @@
 using UnityEngine;
+using Assets.Scripts.Audio.SFX;
 
 namespace Assets.Scripts.Letter
 {
@@ -15,6 +16,7 @@ namespace Assets.Scripts.Letter
                 if (shouldPlay)
                 {
                     effect.Play();
+                    SFXManager.Instance.Play(SFXId.Confetti);
                 }
                 else
                 {

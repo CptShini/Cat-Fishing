@@ -41,6 +41,9 @@
         Hurt = 15,
 
         // Music
-        BattleBGM = 16
+        BattleBGM = 16,
+
+        // Confetti Yaaaaaaaaaaaay
+        Confetti = 20
     }
 }
