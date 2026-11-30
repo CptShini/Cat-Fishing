@@ -41,7 +41,7 @@ namespace Assets.Scripts.Management
                 return;
 
             // Submenus: return to Options.
-            if (soundOptionsMenu.activeSelf || controlsMenu.activeSelf || tutorialMenu.activeSelf)
+            if (soundOptionsMenu.activeSelf || controlsMenu.activeSelf || tutorialMenu.activeSelf || creditsMenu.activeSelf)
             {
                 ShowOptions();
                 return;
