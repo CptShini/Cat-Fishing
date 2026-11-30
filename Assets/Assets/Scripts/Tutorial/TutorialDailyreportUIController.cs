@@ -13,8 +13,7 @@ public class TutorialDailyreportUIController : MonoBehaviour, IDataPersistence
     [Header("Tutorial Popups")]
     [SerializeField] private GameObject tutorialPopup;
 
-    private bool _hasReadTutorial;
-    private Dictionary<string, bool> _tutorials = new();
+    private bool _hasReadDailyReportTutorial;
 
     private void Awake()
     {
@@ -31,7 +30,7 @@ public class TutorialDailyreportUIController : MonoBehaviour, IDataPersistence
 
     private void ShowTutorial()
     {
-        if (_hasReadTutorial) return;
+        if (_hasReadDailyReportTutorial) return;
 
         tutorialPopup.SetActive(true);
         tutorialCanvas.SetActive(true);
@@ -41,13 +40,13 @@ public class TutorialDailyreportUIController : MonoBehaviour, IDataPersistence
     {
         tutorialPopup.SetActive(false);
         tutorialCanvas.SetActive(false);
-        _hasReadTutorial = true;
+        _hasReadDailyReportTutorial = true;
     }
 
     public void LoadData(GameData data) =>
-    _hasReadTutorial = data.Tutorials.TryGetValue("DailyReport", out bool read) && read;
+    _hasReadDailyReportTutorial = data.Tutorials.TryGetValue("DailyReport", out bool read) && read;
 
     public void SaveData(ref GameData data) =>
-    data.Tutorials["DailyReport"] = _hasReadTutorial;
+    data.Tutorials["DailyReport"] = _hasReadDailyReportTutorial;
 
 }
