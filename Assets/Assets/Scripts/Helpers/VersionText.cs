@@ -13,7 +13,7 @@ namespace Assets.Scripts.Helpers
             #if UNITY_EDITOR
             _text.text = "EDITOR";
             #else
-            _text.text = $"v{Application.version}";
+            _text.text = Application.version;
             #endif
         }
     }
