@@ -17,6 +17,7 @@ namespace Assets.Scripts.Data.Domain
         public int Gold = 10;
 
         public int CurrentStar;
+        public bool PlayLetterParticles;
         
         public float CrowdScore;
         public int[] CrowdHistory = new int[5];

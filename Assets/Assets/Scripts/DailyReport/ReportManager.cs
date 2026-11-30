@@ -86,16 +86,6 @@ namespace Assets.Scripts.DailyReport
             }
         }
 
-        private void DecideSceneChange()
-        {
-            exitButton.targetScene = _thresholdReached ? Scenes.Letter : Scenes.Aquarium;
-
-            if (_thresholdReached)
-            {
-                PlayerPrefs.SetInt("PlayLetterParticles", 1);
-            }
-        }
-
         private void DayEnded()
         {
             _fishDeathCount = new int[3];
@@ -127,10 +117,9 @@ namespace Assets.Scripts.DailyReport
             _addedGold = _currentCrowd * ticketPrice;
             _currentGold += _addedGold;
 
-            if(_entertainmentSum >= starThresholds.thresholds[_currentStar])
-            {
+            int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
+            if (currentStarThreshold > 0 && _entertainmentSum >= currentStarThreshold)
                 _thresholdReached = true;
-            }
         }
 
         private void SetResults()
@@ -140,9 +129,14 @@ namespace Assets.Scripts.DailyReport
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
             decorEntertainmentText.text = $"{decorationContribution:F1}";
-            sumEntertainmentText.text = $"{_entertainmentSum:F1} / {starThresholds.thresholds[_currentStar]}";
+
+            int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
+            sumEntertainmentText.text = currentStarThreshold > 0
+                ? $"{_entertainmentSum:F1} / {currentStarThreshold}"
+                : $"{_entertainmentSum:F1}";
             
-            if(_thresholdReached){sumEntertainmentText.color = Color.darkGreen;}
+            if (_thresholdReached) 
+                sumEntertainmentText.color = Color.darkGreen;
 
             currentCrowdText.text = _currentCrowd.ToString();
             addedCrowdText.text = GetChangeText(_addedCrowd);
@@ -169,6 +163,8 @@ namespace Assets.Scripts.DailyReport
                     0 => Color.gray
                 };
         }
+        
+        private void DecideSceneChange() => exitButton.targetScene = _thresholdReached ? Scenes.Letter : Scenes.Aquarium;
 
         public void LoadData(GameData data)
         {
@@ -194,8 +190,12 @@ namespace Assets.Scripts.DailyReport
             data.DayStarted = false;
             data.Gold = _currentGold;
 
-            if (_thresholdReached){data.CurrentStar++;}
-            
+            if (_thresholdReached)
+            {
+                data.CurrentStar++;
+                data.PlayLetterParticles = true;
+            }
+
             data.CrowdScore = _currentCrowdScore;
             data.CrowdHistory = _crowdHistory.ToArray();
 

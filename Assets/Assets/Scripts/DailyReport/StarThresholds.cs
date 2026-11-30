@@ -1,13 +1,18 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
-
-[CreateAssetMenu(fileName = "NewStarThresholds", menuName = "ScriptableObjects/StarThresholds")]
-public class StarThresholds : ScriptableObject
+namespace Assets.Scripts.DailyReport
 {
-    [Header("Thresholds")]
-    public List<float> thresholds = new();
+    [CreateAssetMenu(fileName = "New Star Thresholds", menuName = "ScriptableObjects/Star Thresholds")]
+    public class StarThresholds : ScriptableObject
+    {
+        public StarThreshold[] Stars;
+    }
 
-    [Header("Letter Texts"), TextArea(3,10)]
-    public List<string> letterTexts = new();
+    [Serializable]
+    public class StarThreshold
+    {
+        public int Threshold;
+        [TextArea(3, 10)] public string Letter;
+    }
 }
