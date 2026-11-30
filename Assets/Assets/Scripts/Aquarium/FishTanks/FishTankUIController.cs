@@ -30,6 +30,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         [SerializeField] private Button upgradeButton, feedingButton;
 
         [SerializeField] private ParticleSystem feedParticles;
+        [SerializeField] private ParticleSystem[] cleaningSuccessParticles;
 
         [Space]
         
@@ -294,6 +295,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
             {
                 _cleaningSuccessPlayed = true;
                 SFXManager.Instance.Play(SFXId.WipeSuccess);
+                PlayCleaningSuccessParticles();
             }
 
             _isFadingOut = true;
@@ -334,6 +336,14 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
             _isFadingOut = false;
             UpdateDirtinessVisual();
+        }
+
+        private void PlayCleaningSuccessParticles()
+        {
+            foreach (ParticleSystem particles in cleaningSuccessParticles)
+            {
+                particles.Play();
+            }
         }
     }
 }
