@@ -7,6 +7,7 @@ using Assets.Scripts.Data.Domain.TankDecor;
 using Assets.Scripts.Data.Persistence;
 using Assets.Scripts.Fishies.Domain;
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Management;
 using TMPro;
 using UnityEngine;
 
@@ -36,6 +37,8 @@ namespace Assets.Scripts.DailyReport
         [Header("Other")]
         [SerializeField] private FishSpeciesDatabase fishSpeciesDatabase;
         [SerializeField] private TankDecorationTypeDatabase tankDecorationTypeDatabase;
+        [SerializeField] private StarThresholds starThresholds;
+        [SerializeField] private ExitArea exitButton;
 
         [SerializeField] private CollectibleReportSlot slotPrefab;
         [SerializeField] private GameObject grid;
@@ -44,6 +47,9 @@ namespace Assets.Scripts.DailyReport
         
         private float _currentCrowdScore;
         private History _crowdHistory;
+
+        private int _currentStar;
+        private bool _thresholdReached;
 
         private int _currentCrowd, _addedCrowd;
         private int _currentGold, _addedGold;
@@ -62,6 +68,7 @@ namespace Assets.Scripts.DailyReport
             DayEnded();
             Calculate();
             SetResults();
+            DecideSceneChange();
         }
 
         private void AddCollectibleToGrid()
@@ -77,6 +84,11 @@ namespace Assets.Scripts.DailyReport
                 CollectibleReportSlot slot = Instantiate(slotPrefab, grid.transform, false);
                 slot.Setup(tankDecor.Type.Name, tankDecor.Type.Icon);
             }
+        }
+
+        private void DecideSceneChange()
+        {
+            exitButton.targetScene = _thresholdReached ? Scenes.Letter : Scenes.Aquarium;
         }
 
         private void DayEnded()
@@ -109,6 +121,11 @@ namespace Assets.Scripts.DailyReport
 
             _addedGold = _currentCrowd * ticketPrice;
             _currentGold += _addedGold;
+
+            if(_entertainmentSum >= starThresholds.thresholds[_currentStar])
+            {
+                _thresholdReached = true;
+            }
         }
 
         private void SetResults()
@@ -118,8 +135,10 @@ namespace Assets.Scripts.DailyReport
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
             decorEntertainmentText.text = $"{decorationContribution:F1}";
-            sumEntertainmentText.text = $"{_entertainmentSum:F1}";
+            sumEntertainmentText.text = $"{_entertainmentSum:F1} / {starThresholds.thresholds[_currentStar]}";
             
+            if(_thresholdReached){sumEntertainmentText.color = Color.darkGreen;}
+
             currentCrowdText.text = _currentCrowd.ToString();
             addedCrowdText.text = GetChangeText(_addedCrowd);
             addedCrowdText.color = GetChangeColor(_addedCrowd);
@@ -152,6 +171,8 @@ namespace Assets.Scripts.DailyReport
             
             _currentCrowdScore = data.CrowdScore;
             _crowdHistory = new(data.CrowdHistory);
+
+            _currentStar = data.CurrentStar;
             
             _decorationEntertainmentPercentBonus = data.DecorationEntertainmentPercentBonus;
             
@@ -167,6 +188,8 @@ namespace Assets.Scripts.DailyReport
                 
             data.DayStarted = false;
             data.Gold = _currentGold;
+
+            if (_thresholdReached){data.CurrentStar++;}
             
             data.CrowdScore = _currentCrowdScore;
             data.CrowdHistory = _crowdHistory.ToArray();

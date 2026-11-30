@@ -15,6 +15,8 @@ namespace Assets.Scripts.Data.Domain
         public bool DayStarted = true;
         
         public int Gold = 10;
+
+        public int CurrentStar;
         
         public float CrowdScore;
         public int[] CrowdHistory = new int[5];
