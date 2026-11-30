@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Assets.Scripts.Audio.SFX;
 
 namespace Assets.Scripts.Aquarium.FishTanks.CleaningMiniGame
 {
@@ -31,6 +32,9 @@ namespace Assets.Scripts.Aquarium.FishTanks.CleaningMiniGame
         private float _lastApplyTime;
         private bool _pendingApply;
 
+        [SerializeField] private float wipeSoundInterval = 0.5f;
+        private float _wipeSoundTimer;
+
         // precalculate brush offsets and erase strengths to do it once and not in gameloop
         private struct BrushPixel
         {
@@ -47,6 +51,21 @@ namespace Assets.Scripts.Aquarium.FishTanks.CleaningMiniGame
         }
 
         private BrushPixel[] _brushPixels;
+
+        private void Update()
+        {
+            if (_wipeSoundTimer > 0f)
+                _wipeSoundTimer -= Time.deltaTime;
+        }
+
+        private void PlayWipeSound()
+        {
+            if (_wipeSoundTimer > 0f)
+                return;
+
+            SFXManager.Instance.Play(SFXId.Wipe);
+            _wipeSoundTimer = wipeSoundInterval;
+        }
 
         private void Awake()
         {
@@ -179,7 +198,10 @@ namespace Assets.Scripts.Aquarium.FishTanks.CleaningMiniGame
             }
 
             if (changed)
+            {
                 RequestApply();
+                PlayWipeSound();
+            }
 
             return changed;
         }
