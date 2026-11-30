@@ -18,7 +18,7 @@ namespace Assets.Scripts.Data.Persistence
             try { Load(data); }
             catch (Exception e)
             {
-                Debug.LogError($"An error occured while trying to load data for {name}: {e.Message}", this);
+                Debug.LogError($"An error occured while trying to load data for {name}: {e}", this);
             }
             
             Loaded = true;
@@ -29,7 +29,7 @@ namespace Assets.Scripts.Data.Persistence
             try { Save(ref data); }
             catch (Exception e)
             {
-                Debug.LogError($"An error occured while trying to save data for {name}: {e.Message}", this);
+                Debug.LogError($"An error occured while trying to save data for {name}: {e}", this);
             }
         }
 
