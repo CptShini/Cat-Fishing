@@ -1,16 +1,11 @@
 using System;
+using Assets.Scripts.Aquarium.Room_Decoration_System;
 using Assets.Scripts.Helpers;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class PlacedFurniture : MonoBehaviour
+public class PlacedFurniture : Furniture
 {
-    [field: SerializeField, Min(1)]
-    public Vector2Int Size { get; private set; } = Vector2Int.one;
-    
-    [field: SerializeField]
-    public bool BlocksPlacement { get; private set; } = true;
-    
     [field: SerializeField, Min(0)]
     public int EntertainmentPercentBonus { get; private set; }
     

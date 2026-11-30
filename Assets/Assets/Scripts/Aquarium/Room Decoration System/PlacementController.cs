@@ -8,6 +8,7 @@ using Assets.Scripts.Audio.SFX;
 using UnityEngine.Events;
 using Assets.Scripts.Aquarium.FishTanks;
 using Assets.Scripts.Aquarium.Domain;
+using Assets.Scripts.Aquarium.Room_Decoration_System;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Persistence;
 
@@ -162,7 +163,9 @@ public class PlacementController : DataPersistenceObject
 
         selectedSlot = slot;
         _selectedInstanceID = slot.InstanceID;
-        selectedTankData = slot.SavedTankData;
+        selectedTankData = slot.ItemSO.itemType == ItemType.FishTank 
+            ? slot.SavedTankData 
+            : null;
 
         BeginSelectItem(slot.ItemSO);
     }
@@ -212,37 +215,22 @@ public class PlacementController : DataPersistenceObject
         Vector3 screenPosition = new(mousePosition.x, mousePosition.y, distanceToCamera);
         Vector3 worldPosition = mainCamera.ScreenToWorldPoint(screenPosition);
 
-        var hits = Physics2D.OverlapPointAll(worldPosition);
-        foreach (Collider2D hit in hits)
+        var hits = Physics2D.OverlapPointAll(worldPosition)
+            .Select(h => h.GetComponent<Furniture>())
+            .Where(f => f)
+            .OrderByDescending(f => f.Layer);
+        
+        foreach (Furniture hit in hits)
         {
-            PlacedFurniture furniture = hit.GetComponentInParent<PlacedFurniture>();
-
-            if (furniture)
+            switch (hit)
             {
-                PickUpPlacedFurniture(furniture);
-                return;
+                case PlacedFurniture placed:
+                    PickUpPlacedFurniture(placed);
+                    return;
+                case RoomFixedFurniture fixedFurn:
+                    StartMovingFixedFurniture(fixedFurn);
+                    return;
             }
-
-            RoomFixedFurniture fixedFurniture = hit.GetComponentInParent<RoomFixedFurniture>();
-            if (!fixedFurniture) continue;
-            
-            StartMovingFixedFurniture(fixedFurniture);
-            return;
-        }
- 
-        // picking up by checking bounds and not only sprite
-        var allFurniture = FindObjectsByType<PlacedFurniture>(FindObjectsSortMode.None);
-        foreach (PlacedFurniture furniture in allFurniture)
-        {
-            Vector3Int origin = furniture.Origin;
-
-            Bounds bounds = new(roomGrid.GetPlacementPosition(origin, furniture.Size),
-                new(furniture.Size.x * roomGrid.Grid.cellSize.x, furniture.Size.y * roomGrid.Grid.cellSize.y, 0.1f));
-
-            if (!bounds.Contains(worldPosition)) continue;
-            
-            PickUpPlacedFurniture(furniture);
-            return;
         }
     }
 
@@ -294,8 +282,8 @@ public class PlacementController : DataPersistenceObject
 
         selectedFixedFurniture.transform.position = placementPosition;
 
-        bool blocksGrid = selectedFixedFurniture.blocksPlacement || selectedFixedFurniture.isDoor;
-        canPlace = selectedFixedFurniture.isDoor 
+        bool blocksGrid = selectedFixedFurniture.BlocksPlacement || selectedFixedFurniture.IsDoor;
+        canPlace = selectedFixedFurniture.IsDoor 
             ? roomGrid.CanPlaceDoor(currentCell, currentSize, blocksGrid) 
             : roomGrid.CanPlace(currentCell, currentSize, blocksGrid);
 
@@ -421,7 +409,7 @@ public class PlacementController : DataPersistenceObject
 
         RoomFixedFurniture furniture = selectedFixedFurniture;
 
-        if (furniture.blocksPlacement || furniture.isDoor)
+        if (furniture.BlocksPlacement || furniture.IsDoor)
         {
             roomGrid.RegisterObject(currentCell, currentSize);
         }
@@ -468,9 +456,9 @@ public class PlacementController : DataPersistenceObject
         {
             selectedFixedFurniture.transform.position = fixedFurnitureOriginalPosition;
 
-            if (selectedFixedFurniture.blocksPlacement || selectedFixedFurniture.isDoor)
+            if (selectedFixedFurniture.BlocksPlacement || selectedFixedFurniture.IsDoor)
             {
-                roomGrid.RegisterObject(fixedFurnitureOriginalOrigin, selectedFixedFurniture.size);
+                roomGrid.RegisterObject(fixedFurnitureOriginalOrigin, selectedFixedFurniture.Size);
             }
 
             RestoreFixedFurnitureColliders();
@@ -507,10 +495,10 @@ public class PlacementController : DataPersistenceObject
         fixedFurnitureOriginalOrigin = furniture.GetOrigin(roomGrid.Grid);
 
         currentCell = fixedFurnitureOriginalOrigin;
-        currentSize = furniture.size;
+        currentSize = furniture.Size;
 
         // unregister the furniture from the grid
-        if (furniture.blocksPlacement || furniture.isDoor)
+        if (furniture.BlocksPlacement || furniture.IsDoor)
         {
             roomGrid.UnregisterObject(fixedFurnitureOriginalOrigin, currentSize);
         }
@@ -611,7 +599,7 @@ public class PlacementController : DataPersistenceObject
         var furnitureObjects =FindObjectsByType<RoomFixedFurniture>(FindObjectsSortMode.None);
         foreach (RoomFixedFurniture furniture in furnitureObjects)
         {
-            if (string.IsNullOrEmpty(furniture.furnitureID))
+            if (string.IsNullOrEmpty(furniture.FurnitureID))
             {
                 Debug.LogWarning("Fixed furniture has no ID: " + furniture.name);
                 continue;
@@ -621,7 +609,7 @@ public class PlacementController : DataPersistenceObject
 
             saveData.Add(new()
             {
-                furnitureID = furniture.furnitureID,
+                furnitureID = furniture.FurnitureID,
                 x = position.x,
                 y = position.y,
             });
@@ -635,22 +623,20 @@ public class PlacementController : DataPersistenceObject
         {
             foreach (RoomFixedFurniture furniture in furnitureObjects)
             {
-                if (furniture.furnitureID != saved.furnitureID)
+                if (furniture.FurnitureID != saved.furnitureID)
                     continue;
 
                 Vector3Int oldOrigin = furniture.GetOrigin(roomGrid.Grid);
 
-                if (furniture.blocksPlacement || furniture.isDoor)
-                    roomGrid.UnregisterObject(oldOrigin, furniture.size);
+                if (furniture.BlocksPlacement || furniture.IsDoor)
+                    roomGrid.UnregisterObject(oldOrigin, furniture.Size);
 
                 gridVisuals.UnregisterFixedFurniture(furniture);
                 furniture.transform.position = new(saved.x, saved.y);
 
                 Vector3Int newOrigin = furniture.GetOrigin(roomGrid.Grid);
-                furniture.currentOrigin = newOrigin;
-
-                if (furniture.blocksPlacement || furniture.isDoor)
-                    roomGrid.RegisterObject(newOrigin, furniture.size);
+                if (furniture.BlocksPlacement || furniture.IsDoor)
+                    roomGrid.RegisterObject(newOrigin, furniture.Size);
 
                 gridVisuals.RegisterFixedFurniture(furniture, newOrigin);
 

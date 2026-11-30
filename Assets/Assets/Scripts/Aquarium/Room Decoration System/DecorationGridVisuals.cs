@@ -281,7 +281,7 @@ public class DecorationGridVisuals : MonoBehaviour
             return;
 
         Vector3 bottomLeft = grid.CellToWorld(origin);
-        Vector3 topRight = grid.CellToWorld(origin + new Vector3Int(furniture.size.x, furniture.size.y, 0));
+        Vector3 topRight = grid.CellToWorld(origin + new Vector3Int(furniture.Size.x, furniture.Size.y, 0));
         Vector3 bottomRight = new Vector3(topRight.x, bottomLeft.y, bottomLeft.z);
         Vector3 topLeft = new Vector3(bottomLeft.x, topRight.y, bottomLeft.z);
 

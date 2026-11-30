@@ -109,13 +109,13 @@ public class RoomGrid : DataPersistenceObject
         var fixedFurniture = FindObjectsByType<RoomFixedFurniture>(FindObjectsSortMode.None);
         foreach (RoomFixedFurniture furniture in fixedFurniture)
         {
-            if (!furniture.isDoor)
+            if (!furniture.IsDoor)
                 continue;
 
             Vector3Int doorOrigin = furniture.GetOrigin(grid);
-            for (int x = 0; x < furniture.size.x; x++)
+            for (int x = 0; x < furniture.Size.x; x++)
             {
-                Vector3Int cellAboveDoor = doorOrigin + new Vector3Int(x, furniture.size.y, 0);
+                Vector3Int cellAboveDoor = doorOrigin + new Vector3Int(x, furniture.Size.y, 0);
                 if (cell == cellAboveDoor)
                     return true;
             }

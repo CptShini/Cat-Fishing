@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2778918079922773140}
   - component: {fileID: 4608179742623231347}
+  - component: {fileID: 8017728738865113743}
   - component: {fileID: 8690329098712949715}
   - component: {fileID: 2412179165624714183}
-  - component: {fileID: 6052479985211669817}
   m_Layer: 0
   m_Name: Carpet
   m_TagString: Untagged
@@ -93,36 +93,9 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
---- !u!114 &8690329098712949715
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3758215890295927942}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 113027e92decbd944852da68f8ffb33b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlacedFurniture
-  <Size>k__BackingField: {x: 2, y: 3}
-  <BlocksPlacement>k__BackingField: 0
-  <EntertainmentPercentBonus>k__BackingField: 15
---- !u!114 &2412179165624714183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3758215890295927942}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3f19c6610377de409b8523d15275b40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlacementPreview
---- !u!60 &6052479985211669817
-PolygonCollider2D:
+  m_SpriteSortPoint: 1
+--- !u!61 &8017728738865113743
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -165,14 +138,32 @@ PolygonCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -1.0625, y: 1.5}
-      - {x: -1.125, y: 1.375}
-      - {x: -1.125, y: -1.375}
-      - {x: -1, y: -1.5}
-      - {x: 1.0625, y: -1.5}
-      - {x: 1.125, y: -1.375}
-      - {x: 1.125, y: 1.375}
-      - {x: 1, y: 1.5}
-  m_UseDelaunayMesh: 1
+  m_Size: {x: 2, y: 3}
+  m_EdgeRadius: 0
+--- !u!114 &8690329098712949715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3758215890295927942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 113027e92decbd944852da68f8ffb33b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedFurniture
+  <Size>k__BackingField: {x: 2, y: 3}
+  <BlocksPlacement>k__BackingField: 0
+  <EntertainmentPercentBonus>k__BackingField: 15
+--- !u!114 &2412179165624714183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3758215890295927942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f19c6610377de409b8523d15275b40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacementPreview

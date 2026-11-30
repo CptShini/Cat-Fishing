@@ -28,8 +28,8 @@ public class RoomDecorationManager : MonoBehaviour
             Vector3Int origin = item.GetOrigin(grid);
             gridVisuals.RegisterFixedFurniture(item, origin);
 
-            if (item.blocksPlacement)
-                roomGrid.RegisterObject(origin, item.size);
+            if (item.BlocksPlacement)
+                roomGrid.RegisterObject(origin, item.Size);
         }
     }
 
