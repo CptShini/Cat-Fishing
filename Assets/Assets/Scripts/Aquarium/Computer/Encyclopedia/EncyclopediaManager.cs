@@ -81,6 +81,7 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
             fishImage.color = Color.black;
             title.text = "???";
             description.text = "???";
+            description.alignment = TextAlignmentOptions.Center;
             weightRange.text = "??? - ??? KG";
             catchHighscore.text = "???";
             {
@@ -99,6 +100,8 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
             fishImage.color = Color.white;
             title.text = $"{fish.Species.Name}";
             description.text = fish.Species.Description;
+            description.alignment = TextAlignmentOptions.TopLeft;
+
             weightRange.text = $"{fish.Species.Weight} KG";
 
             catchHighscore.text = $"{fish.Weight:F1} KG";
