@@ -126,8 +126,8 @@ namespace Assets.Scripts.DailyReport
         {
             return value switch
             {
-                >= 1000000  => $"{value / 1000000.0:N0}M",
-                >= 1000     => $"{value / 1000.0f:N0}K",
+                >= 1_000_000  => $"{value / 1_000_000.0:N0}M",
+                >= 1_000     => $"{value / 1_000.0f:N0}K",
                 >= 10       => $"{value:N0}",
                 _           => $"{value:F1}"
             };
@@ -137,8 +137,8 @@ namespace Assets.Scripts.DailyReport
         {
             return value switch
             {
-                >= 1000000  => $"{value / 1000000}M",
-                >= 1000     => $"{value / 1000}K",
+                >= 1_000_000  => $"{value / 1_000_000}M",
+                >= 1_000     => $"{value / 1_000}K",
                 _           => $"{value:N0}"
             };
         }
