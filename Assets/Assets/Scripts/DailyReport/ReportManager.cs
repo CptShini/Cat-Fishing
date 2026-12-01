@@ -124,30 +124,23 @@ namespace Assets.Scripts.DailyReport
 
         private string FloatValueToString(float value)
         {
-            switch (value)
+            return value switch
             {
-                case >= 1000000:
-                return $"{value / 1000000.0}M";
-                case >= 1000:
-                return $"{value / 1000.0f}K";
-                case >= 10:
-                return $"{value:N0}";
-                default:
-                return $"{value:F1}";
-            }
+                >= 1000000  => $"{value / 1000000.0:N0}M",
+                >= 1000     => $"{value / 1000.0f:N0}K",
+                >= 10       => $"{value:N0}",
+                _           => $"{value:F1}"
+            };
         }
 
         private string IntValueToString(int value)
         {
-            switch (value)
+            return value switch
             {
-                case >= 1000000:
-                return $"{value / 1000000}M";
-                case >= 1000:
-                return $"{value / 1000}K";
-                default:
-                return $"{value:N0}";
-            }
+                >= 1000000  => $"{value / 1000000}M",
+                >= 1000     => $"{value / 1000}K",
+                _           => $"{value:N0}"
+            };
         }
 
         private void SetResults()
@@ -157,6 +150,11 @@ namespace Assets.Scripts.DailyReport
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
             decorEntertainmentText.text = FloatValueToString(decorationContribution);
+
+            Debug.Log(FloatValueToString(10000000));
+
+            Debug.Log(FloatValueToString(1001));
+
 
             int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
             sumEntertainmentText.text = currentStarThreshold > 0
