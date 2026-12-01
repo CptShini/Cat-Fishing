@@ -76,13 +76,13 @@ namespace Assets.Scripts.DailyReport
             foreach (var fish in _collectedFish)
             {
                 CollectibleReportSlot slot = Instantiate(slotPrefab, grid.transform, false);
-                slot.Setup(fish.Species.Name, fish.Species.Icon);
+                slot.Setup(fish.Weight, fish.Species.Icon);
             }
 
             foreach (var tankDecor in _collectedTankDecorations)
             {
                 CollectibleReportSlot slot = Instantiate(slotPrefab, grid.transform, false);
-                slot.Setup(tankDecor.Type.Name, tankDecor.Type.Icon);
+                slot.Setup(tankDecor.Type.Weight, tankDecor.Type.Icon);
             }
         }
 
@@ -122,18 +122,46 @@ namespace Assets.Scripts.DailyReport
                 _thresholdReached = true;
         }
 
+        private string FloatValueToString(float value)
+        {
+            switch (value)
+            {
+                case >= 1000000:
+                return $"{value / 1000000.0}M";
+                case >= 1000:
+                return $"{value / 1000.0f}K";
+                case >= 10:
+                return $"{value:N0}";
+                default:
+                return $"{value:F1}";
+            }
+        }
+
+        private string IntValueToString(int value)
+        {
+            switch (value)
+            {
+                case >= 1000000:
+                return $"{value / 1000000}M";
+                case >= 1000:
+                return $"{value / 1000}K";
+                default:
+                return $"{value:N0}";
+            }
+        }
+
         private void SetResults()
         {
-            tankEntertainmentText.text = $"{_tankEntertainment:N0}";
+            tankEntertainmentText.text = FloatValueToString(_tankEntertainment);
             decorPercentBonusText.text = $"({_decorationEntertainmentPercentBonus:N0}%)";
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
-            decorEntertainmentText.text = $"{decorationContribution:N0}";
+            decorEntertainmentText.text = FloatValueToString(decorationContribution);
 
             int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
             sumEntertainmentText.text = currentStarThreshold > 0
-                ? $"{_entertainmentSum:N0} / {currentStarThreshold}"
-                : $"{_entertainmentSum:N0}";
+                ? $"{FloatValueToString(_entertainmentSum)} / {FloatValueToString(currentStarThreshold)}"
+                : $"{FloatValueToString(_entertainmentSum)}";
             
             if (_thresholdReached) 
                 sumEntertainmentText.color = Color.darkGreen;
@@ -153,14 +181,14 @@ namespace Assets.Scripts.DailyReport
             return;
 
             string GetChangeText(int change) => 
-                $"({(change > 0 ? "+" : "")}{change})";
+                $"{(change > 0 ? "+" : "")}{IntValueToString(change)}";
 
             Color GetChangeColor(int change) =>
                 change switch
                 {
                     > 0 => Color.darkGreen,
                     < 0 => Color.red,
-                    0 => Color.gray
+                    0 => Color.darkGray
                 };
         }
         
