@@ -1128,7 +1128,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &402097546
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2980,7 +2980,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -298, y: -146}
+  m_AnchoredPosition: {x: -298, y: -160}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &723762414
@@ -3043,7 +3043,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 972345859399590241, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 8.8526
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3389087061578773899, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_text
@@ -3171,22 +3171,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7160033322287130620, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_text
-      value: 'Explore the depths through diving to discover and collect new fish!
+      value: 'Here you can add the fish you caught during a dive. Simply drag the
+        fish in or out of the tank.
 
-        From
-        the fish inventory add your fish to the fish tank. Simply drag a fish in
-        or out. If you leave fish in the fish inventory before starting a new dive,
-        it will release the fish back to the ocean. So make sure to put the fish
-        you want to keep in a tank!
+        
 
+        If you leave fish in the
+        fish inventory before starting a new dive, it will release the fish back
+        to the ocean! So make sure to put the fish you want to keep in a tank!
 
-        Feed your fish regularly and keep their
-        tank clean to ensure they stay happy and healthy. Remember not to overcrowd
-        your tank, as too many fish will make them unhappy.
+        
 
+        Feed
+        your fish regularly and keep their tank clean to ensure they stay happy and
+        healthy. Remember not to overcrowd your tank, as too many fish will make
+        them unhappy. And unhappy fish will generate less entertainment value.
 
-        Take good care
-        of your aquatic friends!'
+        Take
+        good care of your aquatic friends!'
       objectReference: {fileID: 0}
     - target: {fileID: 7160033322287130620, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_margin.w
@@ -3681,7 +3683,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300, y: -60}
+  m_AnchoredPosition: {x: -300, y: -74}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &794005284
@@ -4423,8 +4425,8 @@ PrefabInstance:
       value: 'Here you can purchase new furniture and floor tiles to help you expand
         your Aquarium.
 
-        Browse the available offers and choose what you need
-        most!'
+        Browse the available offers and choose what you
+        need most!'
       objectReference: {fileID: 0}
     - target: {fileID: 7160033322287130620, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_margin.z
@@ -10279,7 +10281,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 972345859399590241, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 58
+      value: 49
       objectReference: {fileID: 0}
     - target: {fileID: 3389087061578773899, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_text
@@ -10407,8 +10409,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7160033322287130620, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_text
-      value: Here you can decorate your aquarium and customize your space. Clients
-        will be more pleased with beautiful space!
+      value: "Here you can decorate your aquarium and expand your space. Decorations
+        in the aquarium will help generate more \r\nentertainment value."
       objectReference: {fileID: 0}
     - target: {fileID: 7160033322287130620, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_margin.z
