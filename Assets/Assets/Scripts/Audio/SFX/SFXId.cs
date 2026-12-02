@@ -48,6 +48,6 @@
         BattleBGM = 16,
 
         // Confetti Yaaaaaaaaaaaay
-        Confetti = 20
+        Confetti = 21
     }
 }
