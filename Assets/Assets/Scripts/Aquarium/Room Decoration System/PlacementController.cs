@@ -280,7 +280,7 @@ public class PlacementController : DataPersistenceObject
 
         Vector3 placementPosition = roomGrid.GetPlacementPosition(currentCell, currentSize);
 
-        selectedFixedFurniture.transform.position = placementPosition;
+        selectedFixedFurniture.transform.position = selectedFixedFurniture.GetPositionForOrigin(roomGrid.Grid, currentCell);
 
         bool blocksGrid = selectedFixedFurniture.BlocksPlacement || selectedFixedFurniture.IsDoor;
         canPlace = selectedFixedFurniture.IsDoor 
