@@ -1522,7 +1522,7 @@ GameObject:
   - component: {fileID: 427700044}
   - component: {fileID: 427700045}
   m_Layer: 5
-  m_Name: AquariumverlayHandler
+  m_Name: AquariumOverlayHandler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1950,6 +1950,10 @@ PrefabInstance:
     - target: {fileID: 8890437678621761349, guid: 1be1e419626099d4eb5d43e864fc6d0e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9188011929987268978, guid: 1be1e419626099d4eb5d43e864fc6d0e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
