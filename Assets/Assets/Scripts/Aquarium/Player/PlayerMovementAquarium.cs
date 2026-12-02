@@ -116,6 +116,10 @@ public class PlayerMovementAquarium : DataPersistenceObject
     {
         _canMove = !_canMove;
         _renderer.enabled = _canMove;
+
+        if (_canMove) return;
+        
+        SFXManager.Instance.FadeOutLoop(SFXId.Walk);
     }
 
     protected override void Load(GameData data) => transform.position = data.AquariumPlayerPosition;
