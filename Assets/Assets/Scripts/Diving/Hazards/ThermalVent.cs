@@ -33,7 +33,9 @@ namespace Assets.Scripts.Diving.Hazards
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            print($"Gas: {other.gameObject.name}");
             if (!other.gameObject.TryGetComponent(out IDamageable damageable)) return;
+            print($"Gas Hit: {other.gameObject.name}");
             
             damageable.Damaged(damage, new Vector2(gameObject.transform.up.x, gameObject.transform.up.y) * power);
             SFXManager.Instance.Play(SFXId.Hurt);

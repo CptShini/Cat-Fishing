@@ -9,7 +9,7 @@ public class DamagedScript : MonoBehaviour, IDamageable
     [SerializeField] public float invincibleDuration;
     [SerializeField] private StatBar oxygenBar;
 
-    private float curInvincibleDuration;
+    private float _invincibleTimer;
 
     private Rigidbody2D _rb;
 
@@ -20,11 +20,11 @@ public class DamagedScript : MonoBehaviour, IDamageable
     public void Damaged(float amount, Vector2 knockback)
     {
         OnDamaged.Invoke();
-        if (curInvincibleDuration < invincibleDuration)
+        if (_invincibleTimer < invincibleDuration)
             return;
 
         oxygenBar.CurrentValue -= amount;
-        curInvincibleDuration = 0;
+        _invincibleTimer = 0;
 
         if (knockback == Vector2.zero)
             return;
@@ -32,8 +32,6 @@ public class DamagedScript : MonoBehaviour, IDamageable
         _rb.linearVelocity = new(knockback.x, knockback.y);
     }
 
-    private void Update()
-    {
-        curInvincibleDuration += Time.deltaTime * TimeManager.Instance.catchingTimeScale;
-    }
+    private void Update() => 
+        _invincibleTimer += Time.deltaTime * TimeManager.Instance.catchingTimeScale;
 }
