@@ -1,13 +1,17 @@
 ﻿using System;
-using System.IO;
+using UnityEngine;
 
 namespace Assets.Scripts.Helpers
 {
     public static class GuidExtensions
     {
-        public static Guid TryParseGuid(this string id) =>
-            Guid.TryParse(id, out Guid guid)
-                ? guid
-                : throw new InvalidDataException($"Could not parse GUID '{id}'.");
+        public static Guid TryParseGuid(this string id)
+        {
+            bool validGuid = Guid.TryParse(id, out Guid guid);
+            if (validGuid) return guid;
+
+            Debug.LogError($"Could not parse GUID '{id}'.");
+            return Guid.Empty;
+        }
     }
 }

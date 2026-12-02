@@ -1,8 +1,8 @@
-using System;
 using UnityEngine;
 using Assets.Scripts.Aquarium.Domain;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Persistence;
+using Assets.Scripts.Helpers;
 
 public class DecorInventoryManager : DataPersistenceObject
 {
@@ -118,17 +118,15 @@ public class DecorInventoryManager : DataPersistenceObject
         foreach (InventoryItemDTO savedItem in data.Decoration.inventory)
         {
             ItemSO item = itemDatabase[savedItem.itemID];
-            if (item == null) continue;
+            if (!item) continue;
 
             DecorInventorySlot newSlot = Instantiate(slotPrefab, inventoryContent);
 
             newSlot.Setup(item, placementController);
             newSlot.count = savedItem.count;
 
-            if (savedItem.tankData != null)
-            {
-                newSlot.LoadTankData(Guid.Parse(savedItem.instanceID), savedItem.tankData);
-            }
+            if (savedItem.tankData != null) 
+                newSlot.LoadTankData(savedItem.instanceID.TryParseGuid(), savedItem.tankData);
 
             newSlot.UpdateUI();
         }
