@@ -12,9 +12,8 @@ GameObject:
   - component: {fileID: 8872313644786115392}
   - component: {fileID: 2097444776265842247}
   - component: {fileID: 6806214400688735047}
-  - component: {fileID: 5136071089506989989}
   - component: {fileID: 5138536203721212147}
-  - component: {fileID: 3464465473334956998}
+  - component: {fileID: 5136071089506989989}
   m_Layer: 0
   m_Name: Computer
   m_TagString: Untagged
@@ -31,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 9100550073083697991}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 6.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -131,17 +130,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.8715272, y: 1.656923}
+  m_Offset: {x: 0.006798506, y: 1.0520672}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 5.6685715, y: 3.1457143}
+    pivot: {x: 0.5, y: 0.15}
+    oldSize: {x: 4.96, y: 2.7525}
     newSize: {x: 2, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.1575994, y: 2.8323922}
+  m_Size: {x: 4.4999394, y: 2.4970214}
   m_EdgeRadius: 0
 --- !u!1839735485 &6806214400688735047
 Tilemap:
@@ -181,18 +180,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!114 &5136071089506989989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9100550073083697991}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b05ea2db5472d842b7098600c58183e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!114 &5138536203721212147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,12 +192,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0bd6275d84d0484bad6546cde8c8111, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomFixedFurniture
-  <Size>k__BackingField: {x: 4, y: 3}
+  <Size>k__BackingField: {x: 5, y: 3}
   <BlocksPlacement>k__BackingField: 1
   <FurnitureID>k__BackingField: Computer
   <IsDoor>k__BackingField: 0
   gridOriginOffsetCells: {x: 0, y: 0}
---- !u!114 &3464465473334956998
+--- !u!114 &5136071089506989989
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -219,13 +206,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 9100550073083697991}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Script: {fileID: 11500000, guid: 5b05ea2db5472d842b7098600c58183e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
-  m_OverrideArea: 1
-  m_Area: 1
-  m_IgnoreFromBuild: 0
-  m_AffectedAgents: 00000000
+  m_EditorClassIdentifier: '::'
 --- !u!1 &9139588923380858672
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,8 +218,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3126705831836326651}
-  - component: {fileID: 1514401415765887440}
   - component: {fileID: 9117097204237064819}
+  - component: {fileID: 1514401415765887440}
+  - component: {fileID: 6647919157520224942}
+  - component: {fileID: 4418752408693535483}
   m_Layer: 0
   m_Name: Collider
   m_TagString: Untagged
@@ -259,6 +244,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 213960110944846962}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9117097204237064819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139588923380858672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffff
 --- !u!61 &1514401415765887440
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -293,7 +294,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.8434868, y: 1.2301168}
+  m_Offset: {x: 0.02504158, y: 0.53099626}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -303,21 +304,97 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.048993, y: 2.0202694}
+  m_Size: {x: 4.5020742, y: 1.4566263}
   m_EdgeRadius: 0
---- !u!114 &9117097204237064819
-MonoBehaviour:
+--- !u!61 &6647919157520224942
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9139588923380858672}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
-  m_OverrideArea: 1
-  m_Area: 1
-  m_IgnoreFromBuild: 0
-  m_AffectedAgents: ffffffff
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -1.710253, y: 1.6263593}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.0371962, y: 0.7287352}
+  m_EdgeRadius: 0
+--- !u!61 &4418752408693535483
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139588923380858672}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 1.7605627, y: 1.620967}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.998302, y: 0.7179506}
+  m_EdgeRadius: 0

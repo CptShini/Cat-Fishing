@@ -54,7 +54,7 @@ namespace Assets.Scripts.Data.Persistence
                 foreach (var dpo in _DPOs)
                     QueueForLoad(dpo);
 
-                const int MAX_ITERATIONS = 100;
+                const int MAX_ITERATIONS = 500;
                 int n = 0;
                 
                 while (_loadQueue.Count > 0)

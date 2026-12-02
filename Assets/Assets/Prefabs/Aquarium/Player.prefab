@@ -131,8 +131,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0033769016, y: -4.02558e-10}
-  m_Size: {x: 0.36947283, y: 0.23300314}
+  m_Offset: {x: 0.0033769016, y: 0.03}
+  m_Size: {x: 0.36947283, y: 0.1}
   m_Direction: 1
 --- !u!50 &3595551017147929662
 Rigidbody2D:
@@ -319,8 +319,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fbce135301f54429cddf306a771d17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementAquarium
-  moveSpeed: 5
   groundTilemap: {fileID: 0}
+  moveSpeed: 5
 --- !u!95 &4977276333758338301
 Animator:
   serializedVersion: 7

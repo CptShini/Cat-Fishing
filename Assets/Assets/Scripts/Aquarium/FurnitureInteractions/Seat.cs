@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Aquarium
+namespace Assets.Scripts.Aquarium.FurnitureInteractions
 {
     public class Seat : MonoBehaviour, IInteractable
     {

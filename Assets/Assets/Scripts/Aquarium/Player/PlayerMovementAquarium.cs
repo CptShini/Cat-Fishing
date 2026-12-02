@@ -119,6 +119,7 @@ public class PlayerMovementAquarium : DataPersistenceObject
 
         if (_canMove) return;
         
+        _moveInput = Vector2.zero;
         SFXManager.Instance.FadeOutLoop(SFXId.Walk);
     }
 
