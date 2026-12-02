@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6672647103241756805
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7730435762499864924}
+  - component: {fileID: 4816646883767156100}
+  - component: {fileID: 1747246303257219123}
+  m_Layer: 0
+  m_Name: ShopManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7730435762499864924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672647103241756805}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4816646883767156100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672647103241756805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b44dd2e475bc33f4baeee74b5b2da0f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  itemDatabase: {fileID: 11400000, guid: 9653e45e22f75e14ebbdd1139371ed82, type: 2}
+  shopSlotPrefab: {fileID: 1311190283145708101, guid: 85b12d39e3d7c6242875839ffc09f9e8, type: 3}
+  shopContent: {fileID: 0}
+  inventoryManager: {fileID: 0}
+--- !u!114 &1747246303257219123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672647103241756805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00a71a05ba4c66a4881fa9877c6a6efa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  shopManager: {fileID: 4816646883767156100}
+  shopDecorItems:
+  - itemSO: {fileID: 11400000, guid: e1cde35ae38881142b48faed1e70840f, type: 2}
+    price: 10
+  - itemSO: {fileID: 11400000, guid: be4fa173d85c88548bf5b7fe5abb444b, type: 2}
+    price: 20
+  - itemSO: {fileID: 11400000, guid: 0d8bf9a4d241a804ba06b95134eb2544, type: 2}
+    price: 8
+  - itemSO: {fileID: 11400000, guid: dcdb6ce2536275747a73b71381a6c771, type: 2}
+    price: 5
+  - itemSO: {fileID: 11400000, guid: 8f5caee926b85ca4187c88a70c8fb791, type: 2}
+    price: 20
+  - itemSO: {fileID: 11400000, guid: 86a39cfba3bc4ed48a202cd8fc706f51, type: 2}
+    price: 75
+  - itemSO: {fileID: 11400000, guid: 12a25f8cfedf91942a6913932258cdfb, type: 2}
+    price: 20
+  shopUpgradeItems:
+  - itemSO: {fileID: 11400000, guid: 67ff7d0da0bc64e4b8fe61b0a0a8e46c, type: 2}
+    price: 100
+  - itemSO: {fileID: 11400000, guid: 5de9f0ce566584f48937286a11113bca, type: 2}
+    price: 550
+  - itemSO: {fileID: 11400000, guid: 50224f22ddfbb3146a6e044837094b3f, type: 2}
+    price: 550

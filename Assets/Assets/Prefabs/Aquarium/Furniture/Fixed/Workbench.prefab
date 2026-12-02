@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1100448528649437268}
   - component: {fileID: 284355399485081627}
   - component: {fileID: 6737122503619258403}
-  - component: {fileID: 5275783714386279250}
+  - component: {fileID: 5479524401533329282}
   m_Layer: 0
   m_Name: Workbench
   m_TagString: Untagged
@@ -150,6 +150,7 @@ MonoBehaviour:
   <BlocksPlacement>k__BackingField: 1
   <FurnitureID>k__BackingField: Workbench
   <IsDoor>k__BackingField: 0
+  gridOriginOffsetCells: {x: 0, y: 0}
 --- !u!114 &6737122503619258403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,7 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3925eac728fcc5349b20948342d26c65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!60 &5275783714386279250
+--- !u!60 &5479524401533329282
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -199,7 +200,7 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0, y: 0}
     oldSize: {x: 2.29, y: 2.5}
     newSize: {x: 0.8, y: 0.8}
     adaptiveTilingThreshold: 0.5
@@ -208,16 +209,16 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.515, y: 0.5875}
-      - {x: -1, y: 0.355}
-      - {x: -0.9975, y: -0.59999996}
-      - {x: -0.22749999, y: -1.0475}
-      - {x: 0.53749996, y: -0.60249996}
-      - {x: 0.53999996, y: -0.4025}
-      - {x: 1.0224999, y: -0.11}
-      - {x: 1.0275, y: 0.84749997}
-      - {x: 0.24749999, y: 1.2125}
-      - {x: -0.5025, y: 0.84749997}
+    - - {x: 0.63, y: 1.8375}
+      - {x: 0.145, y: 1.605}
+      - {x: 0.1475, y: 0.65}
+      - {x: 0.91749996, y: 0.2025}
+      - {x: 1.6825, y: 0.6475}
+      - {x: 1.685, y: 0.84749997}
+      - {x: 2.1675, y: 1.14}
+      - {x: 2.1725, y: 2.0974998}
+      - {x: 1.3924999, y: 2.4624999}
+      - {x: 0.6425, y: 2.0974998}
   m_UseDelaunayMesh: 1
 --- !u!1 &7558281188708110788
 GameObject:
@@ -286,7 +287,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.00000035762787, y: 0.041314363}
+  m_Offset: {x: 1.2057472, y: 1.2564082}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -296,7 +297,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.0134132, y: 1.8323607}
+  m_Size: {x: 2.4433692, y: 2.206235}
   m_EdgeRadius: 0
 --- !u!114 &2446561159960174581
 MonoBehaviour:
