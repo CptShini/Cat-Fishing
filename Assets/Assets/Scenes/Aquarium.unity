@@ -5373,6 +5373,7 @@ GameObject:
   - component: {fileID: 1058299131}
   - component: {fileID: 1058299132}
   - component: {fileID: 1058299133}
+  - component: {fileID: 1058299134}
   m_Layer: 5
   m_Name: UI Canvas
   m_TagString: Untagged
@@ -5583,6 +5584,21 @@ MonoBehaviour:
   collectionPanel: {fileID: 685599613}
   content: {fileID: 2023562548}
   slotPrefab: {fileID: 240825787897874331, guid: 67886f6f9dde8b84fa9dd1cd4a313d42, type: 3}
+--- !u!114 &1058299134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058299122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39e739cf3e1389d4a9ef94e534c931e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  goldText: {fileID: 1870145901}
+  evText: {fileID: 316333621}
+  stars: {fileID: 2057376566}
 --- !u!1 &1061864128
 GameObject:
   m_ObjectHideFlags: 0

@@ -218,6 +218,8 @@ namespace Assets.Scripts.DailyReport
 
             data.DailyTankDecorations.Clear();
             data.Tanks = _tanks.ToSerializableDictionary(tank => new TankDTO(tank));
+
+            data.EV = _entertainmentSum;
         }
     }
 }

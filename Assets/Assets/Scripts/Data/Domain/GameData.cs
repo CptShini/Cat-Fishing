@@ -17,6 +17,8 @@ namespace Assets.Scripts.Data.Domain
         
         public int Gold = 10;
 
+        public float EV;
+
         public int CurrentStar;
         public bool PlayLetterParticles;
         
