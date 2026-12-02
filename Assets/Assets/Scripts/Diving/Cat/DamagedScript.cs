@@ -6,7 +6,7 @@ using UnityEngine.Events;
 [RequireComponent(typeof(Rigidbody2D))]
 public class DamagedScript : MonoBehaviour, IDamageable
 {
-    [SerializeField] public float invincibleDuration;
+    [SerializeField] private float invincibleDuration;
     [SerializeField] private StatBar oxygenBar;
 
     private float _invincibleTimer;
