@@ -948,7 +948,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -966,7 +966,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 7176514847351618469}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
@@ -1209,7 +1209,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -1227,13 +1227,13 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 7294332408598731258}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6560107243184117304}
         m_TargetAssemblyTypeName: PauseControllerManager, Assembly-CSharp
-        m_MethodName: BackToMenu
+        m_MethodName: ResumeGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3378,7 +3378,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8486326709153264577
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3593,7 +3593,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -3611,12 +3611,13 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 9155346597285247031}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6560107243184117304}
-        m_TargetAssemblyTypeName: PauseControllerManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Assets.Scripts.Management.PauseControllerManager,
+          Assembly-CSharp
         m_MethodName: ShowTutorial
         m_Mode: 1
         m_Arguments:
@@ -5258,7 +5259,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5730687, g: 0.8167376, b: 0.8867924, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -6918,7 +6919,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -6936,7 +6937,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 7042345146604820263}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
@@ -7326,7 +7327,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -7344,12 +7345,13 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 3583618383812928006}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6560107243184117304}
-        m_TargetAssemblyTypeName: PauseControllerManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Assets.Scripts.Management.PauseControllerManager,
+          Assembly-CSharp
         m_MethodName: ShowControls
         m_Mode: 1
         m_Arguments:
@@ -8754,7 +8756,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -8772,13 +8774,13 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 410819803740302995}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6560107243184117304}
         m_TargetAssemblyTypeName: PauseControllerManager, Assembly-CSharp
-        m_MethodName: ShowOptions
+        m_MethodName: ResumeGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9837,7 +9839,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.57254905, g: 0.8156863, b: 0.8862745, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.74509805}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -9855,12 +9857,13 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 7514191319039916061}
+  m_TargetGraphic: {fileID: 7460287622636958218}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6560107243184117304}
-        m_TargetAssemblyTypeName: PauseControllerManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Assets.Scripts.Management.PauseControllerManager,
+          Assembly-CSharp
         m_MethodName: ShowSoundOptions
         m_Mode: 1
         m_Arguments:
@@ -10112,12 +10115,32 @@ PrefabInstance:
     m_TransformParent: {fileID: 1857394980138071198}
     m_Modifications:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 7460287622636958218}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0.74509805
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ShowOptions
+      value: ResumeGame
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
@@ -10262,9 +10285,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 8904847822909365948}
     m_Modifications:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 7460287622636958218}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0.74509805
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6560107243184117304}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ShowPauseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Assets.Scripts.Management.PauseControllerManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
       value: Back
@@ -10632,12 +10683,32 @@ PrefabInstance:
     m_TransformParent: {fileID: 5185907777825837512}
     m_Modifications:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 7460287622636958218}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0.74509805
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ShowOptions
+      value: ResumeGame
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
@@ -11136,16 +11207,36 @@ PrefabInstance:
     m_TransformParent: {fileID: 8486326709153264577}
     m_Modifications:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 7460287622636958218}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0.74509805
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ShowOptions
+      value: ResumeGame
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Assets.Scripts.Management.PauseControllerManager, Assembly-CSharp
+      value: PauseControllerManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
@@ -11531,7 +11622,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_Interactable
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 7460287622636958218}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0.74509805
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -11544,18 +11655,18 @@ PrefabInstance:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 66143804521592176}
+      objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GiveFeedback
+      value: ResumeGame
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Assets.Scripts.Management.FeedbackManager, Assembly-CSharp
+      value: PauseControllerManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -12057,12 +12168,32 @@ PrefabInstance:
     m_TransformParent: {fileID: 3790949103272786692}
     m_Modifications:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 7460287622636958218}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0.74509805
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ShowOptions
+      value: ResumeGame
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
