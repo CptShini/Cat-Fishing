@@ -24,6 +24,16 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
         [SerializeField] private TextMeshProUGUI weightRange;
         [SerializeField] private TextMeshProUGUI description;
         [SerializeField] private TextMeshProUGUI collection;
+
+        [Header("Stat Stars")]
+        [SerializeField] private Image rarity;
+        [SerializeField] private Image strength;
+        [SerializeField] private Image speed;
+        [SerializeField] private Image reaction;
+        [SerializeField] private Image perception;
+        [SerializeField] private Image sight;
+
+
         private Dictionary<Guid, Fish> _discoveries = new();
 
         private void Awake()
@@ -70,9 +80,18 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
             fishImage.sprite = species.Icon;
             fishImage.color = Color.black;
             title.text = "???";
-            description.text = "";
+            description.text = "???";
+            description.alignment = TextAlignmentOptions.Center;
             weightRange.text = "??? - ??? KG";
             catchHighscore.text = "???";
+            {
+                rarity.fillAmount = 0;
+                strength.fillAmount = 0;
+                speed.fillAmount = 0;
+                reaction.fillAmount = 0;
+                perception.fillAmount = 0;
+                sight.fillAmount = 0;
+            }
         }
 
         public void SetPageToFish(Fish fish)
@@ -81,10 +100,25 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
             fishImage.color = Color.white;
             title.text = $"{fish.Species.Name}";
             description.text = fish.Species.Description;
+            description.alignment = TextAlignmentOptions.TopLeft;
+
             weightRange.text = $"{fish.Species.Weight} KG";
 
             catchHighscore.text = $"{fish.Weight:F1} KG";
+
+            {
+                rarity.fillAmount = StatToFillAmount(fish.Species.Rarity);
+                strength.fillAmount = StatToFillAmount(fish.Species.Strength);
+                speed.fillAmount = StatToFillAmount(fish.Species.Speed);
+                reaction.fillAmount = StatToFillAmount(fish.Species.Reaction);
+                perception.fillAmount = StatToFillAmount(fish.Species.Perception);
+                sight.fillAmount = StatToFillAmount(fish.Species.Sight);
+            }
+
         }
+
+        private static float StatToFillAmount(float value) =>
+            value / 10;
 
         protected override void Load(GameData data)
         {
