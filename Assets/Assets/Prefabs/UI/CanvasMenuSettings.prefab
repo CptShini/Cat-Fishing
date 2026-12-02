@@ -3378,7 +3378,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8486326709153264577
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4185,7 +4185,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 800}
+  m_SizeDelta: {x: 650, y: 800}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2382200992032253494
 CanvasRenderer:
@@ -6755,7 +6755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7576241828871599866
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10140,7 +10140,11 @@ PrefabInstance:
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResumeGame
+      value: ShowOptions
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Assets.Scripts.Management.PauseControllerManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
@@ -10708,7 +10712,11 @@ PrefabInstance:
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResumeGame
+      value: ShowOptions
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Assets.Scripts.Management.PauseControllerManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
@@ -10856,13 +10864,101 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 440867906111324538, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 628
+      objectReference: {fileID: 0}
     - target: {fileID: 525431995430670954, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 689881822281151824, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 775
+      objectReference: {fileID: 0}
+    - target: {fileID: 689881822281151824, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 674
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391065660909381088, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 1562915537747337353, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603923889547911215, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1779026639406437586, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 775
+      objectReference: {fileID: 0}
+    - target: {fileID: 1779026639406437586, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 674
       objectReference: {fileID: 0}
     - target: {fileID: 1890756968799695523, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -11036,6 +11132,23 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0.19607843
       objectReference: {fileID: 0}
+    - target: {fileID: 6070148389480623921, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 775
+      objectReference: {fileID: 0}
+    - target: {fileID: 6070148389480623921, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 674
+      objectReference: {fileID: 0}
+    - target: {fileID: 6201352387121605603, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_text
+      value: "Interacting with a fish tank brings up the fish inventory. \nDrag a
+        fish in or out of the fish inventory to manage your fish. \n\nIf you leave
+        fish in the fish inventory before starting a dive, it will release the fish
+        in the fish inventory back into the ocean. \n\nFeed your fish and clean their
+        tank to make them happy.\n\nPutting tank decoration in with the fish will
+        ensure that the fish stay happy and give more entertainment value."
+      objectReference: {fileID: 0}
     - target: {fileID: 6201352387121605603, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -11055,6 +11168,14 @@ PrefabInstance:
     - target: {fileID: 6274482992931112490, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844490619255207441, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 775
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844490619255207441, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 674
       objectReference: {fileID: 0}
     - target: {fileID: 7130762749284415275, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_fontAsset
@@ -11081,6 +11202,10 @@ PrefabInstance:
       value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 7130762749284415275, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130762749284415275, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
@@ -11102,7 +11227,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7287306939610081233, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7354300985410834122, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 775
+      objectReference: {fileID: 0}
+    - target: {fileID: 7354300985410834122, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 674
       objectReference: {fileID: 0}
     - target: {fileID: 7374155380457065018, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -11118,7 +11251,7 @@ PrefabInstance:
       objectReference: {fileID: 8487612301889153487, guid: ee951ae66d5fa694da5d10891b2c5643, type: 3}
     - target: {fileID: 7562705357515306312, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_Color.a
-      value: 0.9607843
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7562705357515306312, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_Color.b
@@ -11171,6 +11304,10 @@ PrefabInstance:
     - target: {fileID: 8644204731759051974, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8704191941438780505, guid: 60024d32d2f312b43926a999655ae9c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -529
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11232,11 +11369,11 @@ PrefabInstance:
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResumeGame
+      value: ShowOptions
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PauseControllerManager, Assembly-CSharp
+      value: Assets.Scripts.Management.PauseControllerManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
@@ -11655,18 +11792,18 @@ PrefabInstance:
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 6560107243184117304}
+      objectReference: {fileID: 66143804521592176}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResumeGame
+      value: GiveFeedback
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PauseControllerManager, Assembly-CSharp
+      value: Assets.Scripts.Management.FeedbackManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -12193,7 +12330,11 @@ PrefabInstance:
       objectReference: {fileID: 6560107243184117304}
     - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResumeGame
+      value: ShowOptions
+      objectReference: {fileID: 0}
+    - target: {fileID: 556691708917866358, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Assets.Scripts.Management.PauseControllerManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 595250751215153177, guid: 5b2816be5e2528149a63c5e8f0dd6db7, type: 3}
       propertyPath: m_text
