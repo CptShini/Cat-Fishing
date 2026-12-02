@@ -29,8 +29,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         [SerializeField] private SpriteRenderer tankDirtyImage;
         [SerializeField] private Button upgradeButton, feedingButton;
 
-        [SerializeField] private ParticleSystem feedParticles;
-        [SerializeField] private ParticleSystem[] cleaningSuccessParticles;
+        [SerializeField] private ParticleSystem feedParticles, cleaningSuccessParticles;
 
         [Space]
         
@@ -338,12 +337,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
             UpdateDirtinessVisual();
         }
 
-        private void PlayCleaningSuccessParticles()
-        {
-            foreach (ParticleSystem particles in cleaningSuccessParticles)
-            {
-                particles.Play();
-            }
-        }
+        private void PlayCleaningSuccessParticles() => 
+            cleaningSuccessParticles.Play();
     }
 }
