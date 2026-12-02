@@ -14,7 +14,7 @@ public class PlayerMovementAquarium : DataPersistenceObject
     public float moveSpeed = 5f;
     
     private Vector2 _moveInput;
-    private bool _canMove = true;
+    private bool _canMove;
 
     private Rigidbody2D _rb;
     private SpriteRenderer _renderer;
@@ -34,6 +34,7 @@ public class PlayerMovementAquarium : DataPersistenceObject
         _renderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
         _collider = GetComponent<CapsuleCollider2D>();
+        _canMove = true;
     }
 
     void FixedUpdate()
@@ -115,6 +116,10 @@ public class PlayerMovementAquarium : DataPersistenceObject
     {
         _canMove = !_canMove;
         _renderer.enabled = _canMove;
+
+        if (_canMove) return;
+        
+        SFXManager.Instance.FadeOutLoop(SFXId.Walk);
     }
 
     protected override void Load(GameData data) => transform.position = data.AquariumPlayerPosition;
