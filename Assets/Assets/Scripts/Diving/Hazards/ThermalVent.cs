@@ -36,7 +36,6 @@ namespace Assets.Scripts.Diving.Hazards
             if (!other.attachedRigidbody.TryGetComponent(out IDamageable damageable)) return;
             
             damageable.Damaged(damage, new Vector2(gameObject.transform.up.x, gameObject.transform.up.y) * power);
-            SFXManager.Instance.Play(SFXId.Hurt);
         }
 
         private void SetActive(bool isActive)

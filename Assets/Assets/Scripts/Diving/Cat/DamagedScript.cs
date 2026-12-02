@@ -1,3 +1,4 @@
+using Assets.Scripts.Audio.SFX;
 using Assets.Scripts.Diving.Bars;
 using Assets.Scripts.Diving.Managers;
 using UnityEngine;
@@ -29,7 +30,8 @@ public class DamagedScript : MonoBehaviour, IDamageable
         if (knockback == Vector2.zero)
             return;
 
-        _rb.linearVelocity = new(knockback.x, knockback.y);
+        _rb.linearVelocity = knockback;
+        SFXManager.Instance.Play(SFXId.Hurt);
     }
 
     private void Update() => 

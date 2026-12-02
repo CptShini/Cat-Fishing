@@ -41,25 +41,29 @@ namespace Assets.Scripts.Fishies.Movement
         private float _noiseSeed;
         private Rigidbody2D _rb;
 
+        private bool _hazardMovement;
+
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
             Heading = transform.right;
             _noiseSeed = Random.Range(0f, 1000f);
-            Init(3);
-            SetSpeed(FishSpeed.Normal);
         }
 
-        public void Init(int speedStat)
+        public void Init(int speedStat, float size)
         {
             float x = speedStat;
             _maxSpeed = x*x*0.1f + x*0.5f + 0.4f;
             _acceleration = _maxSpeed * 2f;
             _maxTurnRate = 40*x + 320f;
+            
+            _rb.mass *= size;
         }
 
         private void FixedUpdate()
         {
+            if (_hazardMovement) return;
+            
             float dt = Time.fixedDeltaTime;
 
             // -----------------------------------------------
@@ -207,5 +211,13 @@ namespace Assets.Scripts.Fishies.Movement
                 Gizmos.DrawRay(transform.position, _rb.linearVelocity);
             }
         }
+
+        public void Damaged(float amount, Vector2 knockback)
+        {
+            _rb.AddForce(knockback, ForceMode2D.Impulse);
+            _hazardMovement = true;
+        }
+        
+        public void HazardDone() => _hazardMovement = false;
     }
 }

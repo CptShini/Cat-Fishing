@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4626966537597227676}
   - component: {fileID: 6301531184114499513}
   - component: {fileID: 1575908130790809119}
-  - component: {fileID: 125014697117794088}
+  - component: {fileID: 5743149563113215797}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -85,12 +85,12 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: dd1ac8ceea085ff43931c359586689ce, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ca1f9efcc4535ed419b27b6d1b4fb67d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.8644445, y: 3.9666667}
+  m_Size: {x: 4, y: 6.5933332}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3f19c6610377de409b8523d15275b40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacementPreview
---- !u!60 &125014697117794088
+--- !u!60 &5743149563113215797
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -159,31 +159,21 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1.8644445, y: 3.9666667}
-    newSize: {x: 1.8644445, y: 3.9666667}
+    pivot: {x: 0.485, y: 0.15}
+    oldSize: {x: 3, y: 4.945}
+    newSize: {x: 4, y: 6.5933332}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.23888889, y: 0.19333334}
-      - {x: -0.025555557, y: 0.15777779}
-      - {x: -0.2588889, y: 0.30444446}
-      - {x: -0.22111112, y: 0.46666667}
-      - {x: -0.05666667, y: 0.54222226}
-      - {x: -0.032222223, y: 2.5422223}
-      - {x: -0.4188889, y: 2.6244445}
-      - {x: -0.5144445, y: 2.788889}
-      - {x: -0.22333334, y: 3.3866668}
-      - {x: 0.027777778, y: 3.48}
-      - {x: 0.31666666, y: 3.3844445}
-      - {x: 0.6077778, y: 2.7422223}
-      - {x: 0.37666667, y: 2.5511112}
-      - {x: 0.14111112, y: 2.5355556}
-      - {x: 0.14333333, y: 0.5311111}
-      - {x: 0.34777778, y: 0.35777777}
+    - - {x: -0.085, y: 0.10074997}
+      - {x: -0.305, y: 0.0032499693}
+      - {x: -0.2225, y: -0.29425}
+      - {x: 0.2025, y: -0.28425002}
+      - {x: 0.35, y: -0.05675003}
+      - {x: 0.1275, y: 0.090749964}
   m_UseDelaunayMesh: 1
 --- !u!1 &7582001931426065261
 GameObject:
@@ -212,7 +202,7 @@ Transform:
   m_GameObject: {fileID: 7582001931426065261}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.31, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -252,8 +242,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.03685963, y: 0.32169235}
-  m_Radius: 0.3013466
+  m_Offset: {x: -0.045924664, y: 0.21343598}
+  m_Radius: 0.42870703
 --- !u!114 &7190680488666971775
 MonoBehaviour:
   m_ObjectHideFlags: 0
