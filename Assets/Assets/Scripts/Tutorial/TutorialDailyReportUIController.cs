@@ -1,13 +1,9 @@
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Persistence;
-using Assets.Scripts.Management;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TutorialDailyreportUIController : DataPersistenceObject
 {
-    public static TutorialDailyreportUIController Instance { get; private set; }
-
     [Header("Tutorial UI")]
     [SerializeField] private GameObject tutorialCanvas;
     [Header("Tutorial Popups")]
@@ -15,18 +11,7 @@ public class TutorialDailyreportUIController : DataPersistenceObject
 
     private bool _hasReadDailyReportTutorial;
 
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        Invoke(nameof(ShowTutorial), 1f);
-    }
-
+    private void Start() => ShowTutorial();
 
     private void ShowTutorial()
     {
@@ -43,9 +28,9 @@ public class TutorialDailyreportUIController : DataPersistenceObject
         _hasReadDailyReportTutorial = true;
     }
 
-    public override void LoadData(GameData data) =>
-    _hasReadDailyReportTutorial = data.Tutorials.TryGetValue("DailyReport", out bool read) && read;
+    protected override void Load(GameData data) =>
+        _hasReadDailyReportTutorial = data.Tutorials.TryGetValue("DailyReport", out bool read) && read;
 
-    public override void SaveData(ref GameData data) =>
-    data.Tutorials["DailyReport"] = _hasReadDailyReportTutorial;
+    protected override void Save(ref GameData data) =>
+        data.Tutorials["DailyReport"] = _hasReadDailyReportTutorial;
 }

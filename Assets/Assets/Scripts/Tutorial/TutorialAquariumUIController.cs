@@ -29,7 +29,7 @@ namespace Assets.Scripts.Tutorial
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
+            if (Instance && Instance != this)
             {
                 Destroy(gameObject);
                 return;
@@ -56,7 +56,7 @@ namespace Assets.Scripts.Tutorial
 
         public void ShowTutorial(string tutorialId)
         {
-            if (_currentPopup != null)
+            if (_currentPopup)
                 return;
 
             if (!_tutorialPopups.TryGetValue(tutorialId, out GameObject popup))
@@ -77,7 +77,7 @@ namespace Assets.Scripts.Tutorial
 
         public void CloseTutorial()
         {
-            if (_currentPopup == null)
+            if (!_currentPopup)
                 return;
 
             _tutorials[_currentTutorial] = true;
