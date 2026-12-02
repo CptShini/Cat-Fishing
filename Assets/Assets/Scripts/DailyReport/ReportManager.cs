@@ -122,26 +122,22 @@ namespace Assets.Scripts.DailyReport
                 _thresholdReached = true;
         }
 
-        private string FloatValueToString(float value)
-        {
-            return value switch
+        private static string FloatValueToString(float value) =>
+            value switch
             {
-                >= 1_000_000  => $"{value / 1_000_000.0:N0}M",
-                >= 1_000     => $"{value / 1_000.0f:N0}K",
+                >= 1_000_000  => $"{value / 1_000_000f:N0}M",
+                >= 1_000     => $"{value / 1_000f:N0}K",
                 >= 10       => $"{value:N0}",
                 _           => $"{value:F1}"
             };
-        }
 
-        private string IntValueToString(int value)
-        {
-            return value switch
+        private static string IntValueToString(int value) =>
+            value switch
             {
                 >= 1_000_000  => $"{value / 1_000_000}M",
                 >= 1_000     => $"{value / 1_000}K",
                 _           => $"{value:N0}"
             };
-        }
 
         private void SetResults()
         {

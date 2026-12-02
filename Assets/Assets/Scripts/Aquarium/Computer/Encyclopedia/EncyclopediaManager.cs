@@ -117,10 +117,8 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
 
         }
 
-        private float StatToFillAmount(float value)
-        {
-            return value / 10; 
-        }
+        private static float StatToFillAmount(float value) =>
+            value / 10;
 
         protected override void Load(GameData data)
         {
