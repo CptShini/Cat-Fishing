@@ -30,7 +30,8 @@ namespace Assets.Scripts.MainMenu
             else
             {
                 playButtonText.text = "Continue";
-                continueButtonText.text = currentSave.ToString();
+                // continueButtonText.text = currentSave.ToString();
+                continueButtonText.text = "";
                 continueButtonText.gameObject.SetActive(true);
             }
         }
