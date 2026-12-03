@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,13 +13,13 @@ namespace Assets.Scripts.Diving.DivingInventory
 
         [SerializeField] private Image image;
         [SerializeField] private TextMeshProUGUI text;
-    
+        
         private void Start()
         {
             _button = gameObject.GetComponent<Button>();
             _button.onClick.AddListener(delegate { DivingInventory.Instance.Drag(this); });
         
-            text.text = $"{_collectible.Weight:F1} kg";
+            text.text = $"{_collectible.Weight.ToEVString()} KG";
         }
 
         public void Setup(Collectible collectible)
