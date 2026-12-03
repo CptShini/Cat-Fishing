@@ -10,7 +10,7 @@ namespace Assets.Scripts.Aquarium.FishTanks.FishInventory
     public class FishInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private Image fishIcon;
-        [SerializeField] private TMP_Text fishName;
+        //[SerializeField] private TMP_Text fishName;
 
         private Canvas canvas;
         private CanvasGroup canvasGroup;
@@ -33,7 +33,7 @@ namespace Assets.Scripts.Aquarium.FishTanks.FishInventory
 
             _fish = fish;
             fishIcon.sprite = fish.Fish.Species.Icon;
-            fishName.text = $"{fish.Fish.Species.Name}\n{fish.Fish.Weight:F1} KG";
+            //fishName.text = $"{fish.Fish.Species.Name}\n{fish.Fish.Weight:F1} KG";
             fishIcon.enabled = fish.Fish.Species.Icon != null;
         }
 

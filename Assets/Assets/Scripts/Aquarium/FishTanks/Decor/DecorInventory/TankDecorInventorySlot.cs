@@ -11,7 +11,6 @@ namespace Assets.Scripts.Aquarium.FishTanks.DecorInventory
     public class TankDecorInventorySlot : MonoBehaviour
     {
         [SerializeField] private Image tankDecorIcon;
-        [SerializeField] private TMP_Text tankDecorName;
 
         private CanvasGroup canvasGroup;
 
@@ -35,7 +34,6 @@ namespace Assets.Scripts.Aquarium.FishTanks.DecorInventory
 
             _tankDecor = tankDecoration;
             tankDecorIcon.sprite = tankDecoration.Type.Icon;
-            tankDecorName.text = $"{tankDecoration.Type.Name}";
             tankDecorIcon.enabled = tankDecoration.Type.Icon != null;
         }
 
