@@ -20,7 +20,6 @@ public class ShopUpgradeItem : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private TMP_Text nameText;
-    [SerializeField] private TMP_Text valueText;
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text buyButtonText;
     [SerializeField] private Button upgradeButton;
@@ -44,7 +43,6 @@ public class ShopUpgradeItem : MonoBehaviour
         if (itemType == ShopItemType.MiniMap)
         {
             levelText.gameObject.SetActive(false);
-            valueText.gameObject.SetActive(false);
             nameText.text = "Mini Map";
 
             if (stats.hasMinimap)
@@ -64,7 +62,6 @@ public class ShopUpgradeItem : MonoBehaviour
         }
 
         int level = stats.GetUpgradeLevel(upgradeType);
-        valueText.text = stats.GetStatValue(upgradeType, level).ToString();
 
         bool isMaxLevel = level >= 5;
         if (isMaxLevel)
