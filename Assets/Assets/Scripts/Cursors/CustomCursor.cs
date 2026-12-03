@@ -7,7 +7,7 @@ namespace Assets.Scripts.Cursors
     public class CustomCursor
     {
         public CustomCursorID id;
-        public Texture2D texture;
-        public Vector2 hotspot;
+        public Sprite sprite;
+        public bool defaultVisible;
     }
 }

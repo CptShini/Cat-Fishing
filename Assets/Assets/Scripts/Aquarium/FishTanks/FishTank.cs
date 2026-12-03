@@ -55,8 +55,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         protected override void Load(GameData data)
         {
             _tankId = _placedFurniture.InstanceID.ToString();
-            if (!data.Tanks.TryGetValue(_tankId, out TankDTO savedTank))
-                throw new InvalidDataException($"Tank got spawned in but has no entry? ID: \"{_tankId}\"");
+            if (!data.Tanks.TryGetValue(_tankId, out TankDTO savedTank)) return;
 
             Tank = new(savedTank, fishSpeciesDatabase, tankDecorationTypeDatabase);
         }

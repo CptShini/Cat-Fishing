@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.Aquarium.Domain;
+using Assets.Scripts.Audio.SFX;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.TankDecor;
 using Assets.Scripts.Data.Persistence;
@@ -38,7 +39,6 @@ namespace Assets.Scripts.DailyReport
         [SerializeField] private FishSpeciesDatabase fishSpeciesDatabase;
         [SerializeField] private TankDecorationTypeDatabase tankDecorationTypeDatabase;
         [SerializeField] private StarThresholds starThresholds;
-        [SerializeField] private ExitArea exitButton;
 
         [SerializeField] private CollectibleReportSlot slotPrefab;
         [SerializeField] private GameObject grid;
@@ -68,7 +68,6 @@ namespace Assets.Scripts.DailyReport
             DayEnded();
             Calculate();
             SetResults();
-            DecideSceneChange();
         }
 
         private void AddCollectibleToGrid()
@@ -122,35 +121,18 @@ namespace Assets.Scripts.DailyReport
                 _thresholdReached = true;
         }
 
-        private static string FloatValueToString(float value) =>
-            value switch
-            {
-                >= 1_000_000  => $"{value / 1_000_000f:N0}M",
-                >= 1_000     => $"{value / 1_000f:N0}K",
-                >= 10       => $"{value:N0}",
-                _           => $"{value:F1}"
-            };
-
-        private static string IntValueToString(int value) =>
-            value switch
-            {
-                >= 1_000_000  => $"{value / 1_000_000}M",
-                >= 1_000     => $"{value / 1_000}K",
-                _           => $"{value:N0}"
-            };
-
         private void SetResults()
         {
-            tankEntertainmentText.text = FloatValueToString(_tankEntertainment);
+            tankEntertainmentText.text = _tankEntertainment.ToEVString();
             decorPercentBonusText.text = $"({_decorationEntertainmentPercentBonus:N0}%)";
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
-            decorEntertainmentText.text = FloatValueToString(decorationContribution);
+            decorEntertainmentText.text = decorationContribution.ToEVString();
 
             int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
             sumEntertainmentText.text = currentStarThreshold > 0
-                ? $"{FloatValueToString(_entertainmentSum)} / {FloatValueToString(currentStarThreshold)}"
-                : $"{FloatValueToString(_entertainmentSum)}";
+                ? $"{_entertainmentSum.ToEVString()} / {currentStarThreshold.ToEVString()}"
+                : $"{_entertainmentSum.ToEVString()}";
             
             if (_thresholdReached) 
                 sumEntertainmentText.color = Color.darkGreen;
@@ -170,7 +152,7 @@ namespace Assets.Scripts.DailyReport
             return;
 
             string GetChangeText(int change) => 
-                $"{(change > 0 ? "+" : "")}{IntValueToString(change)}";
+                $"{(change > 0 ? "+" : "")}{change.ToEVString()}";
 
             Color GetChangeColor(int change) =>
                 change switch
@@ -181,7 +163,11 @@ namespace Assets.Scripts.DailyReport
                 };
         }
         
-        private void DecideSceneChange() => exitButton.targetScene = _thresholdReached ? Scenes.Letter : Scenes.Aquarium;
+        public void LeaveDailyReport()
+        {
+            SFXManager.Instance.Play(SFXId.Walk);
+            GameManager.Instance.ChangeScene(_thresholdReached ? Scenes.Letter : Scenes.Aquarium);
+        }
 
         protected override void Load(GameData data)
         {

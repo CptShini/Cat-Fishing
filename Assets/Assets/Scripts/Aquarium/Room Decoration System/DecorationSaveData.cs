@@ -13,6 +13,11 @@ public class DecorationSaveData
         {
             itemID = "small_fish_tank",
             count = 1
+        },
+        new()
+        {
+            itemID = "small_fish_tank",
+            count = 1
         }
     };
 

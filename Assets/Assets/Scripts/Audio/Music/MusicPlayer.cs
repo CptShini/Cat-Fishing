@@ -17,7 +17,8 @@ namespace Assets.Scripts.Audio.Music
                 return;
             
             AudioSource playing = FindPlayingSource(bgm.Track);
-            if (_targetTrack == bgm.Track && playing) return;
+            if (_targetTrack == bgm.Track && playing && 
+                (_transitionCoroutine != null || !GetOtherSource(playing).isPlaying)) return;
             
             _targetTrack = bgm.Track;
             CancelTransition();
@@ -56,6 +57,7 @@ namespace Assets.Scripts.Audio.Music
         public void StopTrack(float fadeTime)
         {
             CancelTransition();
+            _targetTrack = null;
 
             if (!_playerA.isPlaying && !_playerB.isPlaying)
                 return;
@@ -65,8 +67,7 @@ namespace Assets.Scripts.Audio.Music
                 StopBoth();
                 return;
             }
-
-            _targetTrack = null;
+            
             _transitionCoroutine = StartCoroutine(FadeOutRoutine(fadeTime));
         }
 

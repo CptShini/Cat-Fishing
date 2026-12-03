@@ -21,13 +21,11 @@ namespace Assets.Scripts.Diving.TankDecor
         public void Interact()
         {
             TankDecorCollecible col = new(_tankDecoration);
-            if (!DivingInventory.DivingInventory.Instance.CanAdd(col)) // Checks if putting in inventory is successful
-            {
+            if (!DivingInventory.DivingInventory.Instance.CanAdd(col))
                 return;
-            }
+            
             DivingInventory.DivingInventory.Instance.Add(col);
             Destroy(gameObject);
         }
-
     }
 }

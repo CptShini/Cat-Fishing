@@ -61,5 +61,7 @@ namespace Assets.Scripts.Data.Domain
             { "Diving", false },
             { "CatchingMinigame", false }
         };
+
+        public SerializableDictionary<string, bool> LampStates = new();
     }
 }
