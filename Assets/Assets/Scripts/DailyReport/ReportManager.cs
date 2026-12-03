@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.Aquarium.Domain;
+using Assets.Scripts.Audio.SFX;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.TankDecor;
 using Assets.Scripts.Data.Persistence;
@@ -38,7 +39,6 @@ namespace Assets.Scripts.DailyReport
         [SerializeField] private FishSpeciesDatabase fishSpeciesDatabase;
         [SerializeField] private TankDecorationTypeDatabase tankDecorationTypeDatabase;
         [SerializeField] private StarThresholds starThresholds;
-        [SerializeField] private ExitArea exitButton;
 
         [SerializeField] private CollectibleReportSlot slotPrefab;
         [SerializeField] private GameObject grid;
@@ -68,7 +68,6 @@ namespace Assets.Scripts.DailyReport
             DayEnded();
             Calculate();
             SetResults();
-            DecideSceneChange();
         }
 
         private void AddCollectibleToGrid()
@@ -164,7 +163,11 @@ namespace Assets.Scripts.DailyReport
                 };
         }
         
-        private void DecideSceneChange() => exitButton.targetScene = _thresholdReached ? Scenes.Letter : Scenes.Aquarium;
+        public void LeaveDailyReport()
+        {
+            SFXManager.Instance.Play(SFXId.Walk);
+            GameManager.Instance.ChangeScene(_thresholdReached ? Scenes.Letter : Scenes.Aquarium);
+        }
 
         protected override void Load(GameData data)
         {
