@@ -10,6 +10,7 @@ namespace Assets.Scripts.Management
         [SerializeField] private SFXId triggerSFX;
         [SerializeField] private UnityEvent onExit;
         [SerializeField] private string exitingInfo = "...";
+        
         public bool CanInteract() => true;
 
         public void Interact()

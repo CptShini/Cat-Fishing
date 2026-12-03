@@ -354,7 +354,7 @@ GameObject:
   - component: {fileID: 3173852548530686803}
   - component: {fileID: 5573289044407835132}
   - component: {fileID: 623854022770816248}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: InteractionDetector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -403,16 +403,16 @@ CircleCollider2D:
     m_Bits: 4294967295
   m_ContactCaptureLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4096
   m_CallbackLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4096
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.25}
-  m_Radius: 0.5
+  m_Radius: 0.1
 --- !u!114 &623854022770816248
 MonoBehaviour:
   m_ObjectHideFlags: 0

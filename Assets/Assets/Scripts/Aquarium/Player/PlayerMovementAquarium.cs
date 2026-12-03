@@ -116,6 +116,7 @@ public class PlayerMovementAquarium : DataPersistenceObject
     {
         _canMove = !_canMove;
         _renderer.enabled = _canMove;
+        _rb.bodyType = _canMove ? RigidbodyType2D.Dynamic : RigidbodyType2D.Kinematic;
 
         if (_canMove) return;
         

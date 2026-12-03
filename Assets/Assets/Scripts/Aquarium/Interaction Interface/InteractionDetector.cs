@@ -32,12 +32,12 @@ public class InteractionDetector : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (
-            !collision.TryGetComponent(out IInteractable interactable) || 
-            !interactable.CanInteract() ||
-            !_interactableList.TryAdd(interactable, collision.transform)
-        ) return;
-
+        IInteractable interactable = collision.GetComponentInParent<IInteractable>();
+        if (interactable == null) return;
+        
+        if (!interactable.CanInteract() || !_interactableList.TryAdd(interactable, collision.transform))
+            return;
+        
         if (_interactableList.Count != 1) return;
         
         OnInteractableEntered.Invoke();
@@ -46,11 +46,11 @@ public class InteractionDetector : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (
-            !collision.TryGetComponent(out IInteractable interactable) ||
-            !_interactableList.Remove(interactable)
-        ) return;
-
+        IInteractable interactable = collision.GetComponentInParent<IInteractable>();
+        if (interactable == null) return;
+        
+        if (!_interactableList.Remove(interactable)) return;
+        
         if (_interactableList.Count != 0) return;
         
         OnInteractableExited.Invoke();
