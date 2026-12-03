@@ -24,6 +24,9 @@ public class NavigationManager : MonoBehaviour
         PlacementController.Instance.OnPlaced.AddListener(_ => ReadyBuild());
         PlacementController.Instance.OnPickedUp.AddListener(_ => ReadyBuild());
         Invoke(nameof(RebuildNavigation), 0.1f);
+        Invoke(nameof(RebuildNavigation), 0.5f);
+        Invoke(nameof(RebuildNavigation), 1f);
+        Invoke(nameof(RebuildNavigation), 2f);
     }
 
     private void ReadyBuild()
