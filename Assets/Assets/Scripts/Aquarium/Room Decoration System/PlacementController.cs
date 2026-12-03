@@ -254,7 +254,7 @@ public class PlacementController : DataPersistenceObject
             if (!inventory.AddTank(furniture.ItemSO, fishTank.Tank))
                 return;
         }
-        else if (!inventory.AddItem(furniture.ItemSO))
+        else if (!inventory.AddItem(furniture.ItemSO, furniture.InstanceID))
         {
             return;
         }
@@ -601,7 +601,7 @@ public class PlacementController : DataPersistenceObject
         {
             if (string.IsNullOrEmpty(furniture.FurnitureID))
             {
-                Debug.LogWarning("Fixed furniture has no ID: " + furniture.name);
+                Debug.LogWarning($"Fixed furniture has no ID: {furniture.name}");
                 continue;
             }
 

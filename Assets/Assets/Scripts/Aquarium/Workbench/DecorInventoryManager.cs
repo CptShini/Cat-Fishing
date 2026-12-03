@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Assets.Scripts.Aquarium.Domain;
 using Assets.Scripts.Data.Domain;
@@ -15,7 +16,7 @@ public class DecorInventoryManager : DataPersistenceObject
     [Header("Placement")]
     [SerializeField] private PlacementController placementController;
     
-    public bool AddItem(ItemSO itemSO)
+    public bool AddItem(ItemSO itemSO, Guid instanceID)
     {
         // if the item is a floor tile, check if it already exists in the inventory and increment the count
         if (itemSO.itemType == ItemType.FloorTile)
@@ -34,7 +35,7 @@ public class DecorInventoryManager : DataPersistenceObject
 
         DecorInventorySlot newSlot = Instantiate(slotPrefab, inventoryContent);
 
-        newSlot.Setup(itemSO, placementController);
+        newSlot.Setup(itemSO, placementController, instanceID);
 
         return true;
     }
@@ -122,11 +123,12 @@ public class DecorInventoryManager : DataPersistenceObject
 
             DecorInventorySlot newSlot = Instantiate(slotPrefab, inventoryContent);
 
-            newSlot.Setup(item, placementController);
+            Guid savedInstanceID = savedItem.instanceID.TryParseGuid();
+            newSlot.Setup(item, placementController, savedInstanceID);
             newSlot.count = savedItem.count;
 
             if (savedItem.tankData != null) 
-                newSlot.LoadTankData(savedItem.instanceID.TryParseGuid(), savedItem.tankData);
+                newSlot.LoadTankData(savedInstanceID, savedItem.tankData);
 
             newSlot.UpdateUI();
         }
