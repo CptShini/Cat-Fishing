@@ -2,14 +2,7 @@ using UnityEngine;
 
 public class Workbench : MonoBehaviour, IInteractable
 {
-    public bool CanInteract()
-    {
-        return true;
-    }
+    public bool CanInteract() => true;
 
-    public void Interact()
-    {
-        WorkbenchUIController workbenchUI = FindFirstObjectByType<WorkbenchUIController>();
-        workbenchUI.Open();
-    }
+    public void Interact() => WorkbenchUIController.Instance.Open();
 }

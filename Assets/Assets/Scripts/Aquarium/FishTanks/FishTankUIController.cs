@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Assets.Scripts.Audio.SFX;
+using Assets.Scripts.Helpers;
 
 namespace Assets.Scripts.Aquarium.FishTanks
 {
@@ -229,7 +230,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         }
         
         private void UpdateEntertainmentText() =>
-            tankEntertainmentText.text = $"Entertainment: {_currentTank.Tank.Entertainment:N0}";
+            tankEntertainmentText.text = $"Entertainment: {_currentTank.Tank.Entertainment.ToEVString()}";
         
         private void UpdateUpgradeUI()
         {
