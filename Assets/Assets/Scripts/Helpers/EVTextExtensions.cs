@@ -4,9 +4,11 @@ namespace Assets.Scripts.Helpers
 {
     public static class EVTextExtensions
     {
-        public static string ToEVString(this int value) =>
-            ((float)value).ToEVString();
-        
+        public static string ToEVString(this int value) => 
+            Mathf.Abs(value) < 10
+                ? value.ToString()
+                : ((float)value).ToEVString();
+
         public static string ToEVString(this float value)
         {
             int magnitude = 0;
@@ -17,7 +19,8 @@ namespace Assets.Scripts.Helpers
             }
 
             string magnitudeSuffix = magnitude.MagnitudeLetter();
-            return $"{value.DecimalFormat()}{magnitudeSuffix}";
+            string valueString = value.ToString(Mathf.Abs(value) < 10 ? "F1" : "N0");
+            return $"{valueString}{magnitudeSuffix}";
         }
 
         private static string MagnitudeLetter(this int magnitude) =>
@@ -29,10 +32,5 @@ namespace Assets.Scripts.Helpers
                 4 => "T",
                 _ => ""
             };
-
-        private static string DecimalFormat(this float value) =>
-            Mathf.Abs(value) < 10
-                ? value.ToString("F1")
-                : value.ToString("N0");
     }
 }
