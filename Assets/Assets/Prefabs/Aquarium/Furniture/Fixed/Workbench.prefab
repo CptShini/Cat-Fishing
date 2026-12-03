@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1250314816776010947}
   - component: {fileID: 701155725233838315}
-  - component: {fileID: 116114239744599611}
+  - component: {fileID: 905795360544743025}
   - component: {fileID: 1100448528649437268}
   - component: {fileID: 284355399485081627}
   - component: {fileID: 6737122503619258403}
@@ -96,7 +96,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!60 &116114239744599611
+--- !u!60 &905795360544743025
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -133,7 +133,7 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.15}
+    pivot: {x: 0, y: 0}
     oldSize: {x: 2.29, y: 2.5}
     newSize: {x: 0.8, y: 0.8}
     adaptiveTilingThreshold: 0.5
@@ -142,16 +142,16 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.515, y: 1.4625}
-      - {x: -1, y: 1.23}
-      - {x: -0.9975, y: 0.275}
-      - {x: -0.22749999, y: -0.1725}
-      - {x: 0.53749996, y: 0.2725}
-      - {x: 0.53999996, y: 0.4725}
-      - {x: 1.0224999, y: 0.765}
-      - {x: 1.0275, y: 1.7225}
-      - {x: 0.24749999, y: 2.0874999}
-      - {x: -0.5025, y: 1.7225}
+    - - {x: 0.63, y: 1.8375}
+      - {x: 0.145, y: 1.605}
+      - {x: 0.1475, y: 0.65}
+      - {x: 0.91749996, y: 0.2025}
+      - {x: 1.6825, y: 0.6475}
+      - {x: 1.685, y: 0.84749997}
+      - {x: 2.1675, y: 1.14}
+      - {x: 2.1725, y: 2.0974998}
+      - {x: 1.3924999, y: 2.4624999}
+      - {x: 0.6425, y: 2.0974998}
   m_UseDelaunayMesh: 1
 --- !u!1839735485 &1100448528649437268
 Tilemap:
@@ -303,7 +303,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.009992003, y: 0.82935715}
+  m_Offset: {x: 1.1524392, y: 0.9692488}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -313,5 +313,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.0192096, y: 1.8726559}
+  m_Size: {x: 2.025871, y: 1.9925632}
   m_EdgeRadius: 0
