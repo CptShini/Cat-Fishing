@@ -14,5 +14,6 @@ namespace Assets.Scripts.DailyReport
     {
         public int Threshold;
         [TextArea(3, 10)] public string Letter;
+        public Sprite Sprite;
     }
 }
