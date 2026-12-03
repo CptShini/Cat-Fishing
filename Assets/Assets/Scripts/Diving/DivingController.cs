@@ -106,7 +106,7 @@ public class DivingController : MonoBehaviour
  
     public void OnToggle(CallbackContext  input)
     {
-        if (state == PlayerState.GRAB || PauseControllerManager.Instance.isPaused)
+        if (state == PlayerState.GRAB || (PauseControllerManager.Instance?.isPaused ?? true))
             return;
         
         DivingInventory.Instance.Toggle();
