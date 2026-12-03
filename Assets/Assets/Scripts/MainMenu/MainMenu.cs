@@ -10,7 +10,6 @@ namespace Assets.Scripts.MainMenu
     public class MainMenu : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI playButtonText;
-        [SerializeField] private TextMeshProUGUI continueButtonText;
 
         private void Start()
         {
@@ -21,19 +20,7 @@ namespace Assets.Scripts.MainMenu
         private void Initialize()
         {
             SaveFile currentSave = SaveManager.Instance.CurrentSave;
-            if (currentSave == null)
-            {
-                playButtonText.text = "New Game";
-                continueButtonText.text = "";
-                continueButtonText.gameObject.SetActive(false);
-            }
-            else
-            {
-                playButtonText.text = "Continue";
-                // continueButtonText.text = currentSave.ToString();
-                continueButtonText.text = "";
-                continueButtonText.gameObject.SetActive(true);
-            }
+            playButtonText.text = currentSave == null ? "New Game" : "Continue";
         }
 
         public void Play()

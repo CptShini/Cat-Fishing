@@ -11,11 +11,13 @@ public class DecorationSaveData
     {
         new()
         {
+            instanceID = Guid.Empty.ToString(),
             itemID = "small_fish_tank",
             count = 1
         },
         new()
         {
+            instanceID = Guid.Empty.ToString(),
             itemID = "small_fish_tank",
             count = 1
         }
