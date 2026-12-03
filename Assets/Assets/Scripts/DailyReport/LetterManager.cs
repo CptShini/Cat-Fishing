@@ -3,6 +3,7 @@ using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Persistence;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Scripts.DailyReport
 {
@@ -11,13 +12,17 @@ namespace Assets.Scripts.DailyReport
         [SerializeField] private TextMeshProUGUI letterText;
         [SerializeField] private StarThresholds starThresholds;
         [SerializeField] private ParticleSystem[] particleEffects;
-        
+        [SerializeField] private Image thresholdImage;
+
         private int _curStar;
         private bool _playLetterParticles;
 
         private void Start()
         {
-            letterText.text = starThresholds.Stars[_curStar].Letter;
+            StarThreshold currentThreshold = starThresholds.Stars[_curStar];
+            letterText.text = currentThreshold.Letter;
+            thresholdImage.sprite = currentThreshold.Sprite;
+
             if (!_playLetterParticles) return;
             
             foreach (ParticleSystem effect in particleEffects)
@@ -39,4 +44,3 @@ namespace Assets.Scripts.DailyReport
         }
     }
 }
-
