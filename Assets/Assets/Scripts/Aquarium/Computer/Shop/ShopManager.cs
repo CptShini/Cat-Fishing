@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,7 +58,7 @@ public class ShopManager : DataPersistenceObject
         if (!GoldManager.Instance.SpendGold(price))
             return;
 
-        inventoryManager.AddItem(itemSO);
+        inventoryManager.AddItem(itemSO, Guid.Empty);
         
         /*if (itemSO.itemType == ItemType.Furniture)
             purchasedItems.Add(itemSO);*/

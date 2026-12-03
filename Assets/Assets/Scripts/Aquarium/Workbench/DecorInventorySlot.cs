@@ -18,11 +18,14 @@ public class DecorInventorySlot : MonoBehaviour
     public Guid InstanceID { get; private set; }
     public TankDTO SavedTankData { get; private set; }
 
-    public void Setup(ItemSO itemSO, PlacementController controller)
+    public void Setup(ItemSO itemSO, PlacementController controller, Guid savedInstanceID)
     {
         ItemSO = itemSO;
         placementController = controller;
         count = 1;
+        InstanceID = savedInstanceID == Guid.Empty
+            ? Guid.NewGuid()
+            : savedInstanceID;
 
         UpdateUI();
     }
