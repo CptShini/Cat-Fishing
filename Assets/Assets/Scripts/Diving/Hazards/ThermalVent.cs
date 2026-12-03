@@ -33,10 +33,9 @@ namespace Assets.Scripts.Diving.Hazards
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.gameObject.TryGetComponent(out IDamageable damageable)) return;
+            if (!other.attachedRigidbody.TryGetComponent(out IDamageable damageable)) return;
             
             damageable.Damaged(damage, new Vector2(gameObject.transform.up.x, gameObject.transform.up.y) * power);
-            SFXManager.Instance.Play(SFXId.Hurt);
         }
 
         private void SetActive(bool isActive)
@@ -64,7 +63,6 @@ namespace Assets.Scripts.Diving.Hazards
 
         private void Update()
         {
-
             if(TimeManager.Instance.catchingTimeScale == 0 && !_ps.isPaused) {_ps.Pause(); animator.speed = 0;}
             else if(TimeManager.Instance.catchingTimeScale != 0 && _ps.isPaused) {_ps.Play(); animator.speed = TimeManager.Instance.catchingTimeScale;}
         

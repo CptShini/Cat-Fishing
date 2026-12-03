@@ -1,48 +1,34 @@
+using System.IO;
 using Assets.Scripts.Aquarium.Domain;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.TankDecor;
+using Assets.Scripts.Data.Persistence;
 using Assets.Scripts.Fishies.Domain;
-using Assets.Scripts.Helpers;
 using UnityEngine;
 
 namespace Assets.Scripts.Aquarium.FishTanks
 {
-    public class FishTank : MonoBehaviour, IInteractable, IDayAware, IPlacedFurnitureInitializer
+    [RequireComponent(typeof(PlacedFurniture))]
+    public class FishTank : DataPersistenceObject, IInteractable, IDayAware
     {
+        public Tank Tank { get; private set; }
+        [field: SerializeField] public FishTankDefinitionSO Definition { get; private set; }
+        
         [SerializeField] private FishSpeciesDatabase fishSpeciesDatabase;
         [SerializeField] private TankDecorationTypeDatabase tankDecorationTypeDatabase;
         
-        public Tank Tank { get; private set; }
-        public FishTankDefinitionSO Definition { get; private set; }
-
         [SerializeField] private GameObject exclamationImage;
         [SerializeField, Min(0f)] private float dirtinessWarningThreshold = 3f;
-
-
-        void Start()
+        
+        private PlacedFurniture _placedFurniture;
+        private string _tankId;
+        
+        private void Awake() => _placedFurniture = GetComponent<PlacedFurniture>();
+        
+        private void Start()
         {
-            exclamationImage.GetComponent<SpriteRenderer>().sortingLayerName = FurnitureSortingUtility.GetSortingLayer(FurnitureSortingLayer.AboveWorld);
-        }
-
-        public void InitializePlacedFurniture(PlacedFurniture furniture, GameData gameData)
-        {
-            if (!furniture.itemSO.fishTankDefinition)
-            {
-                Debug.LogError($"FishTank '{name}' has no FishTankDefinition assigned.", this);
-                return;
-            }
-
-            Definition = furniture.itemSO.fishTankDefinition;
-
-            System.Guid tankId = furniture.instanceID.TryParseGuid();
-            if (gameData != null && gameData.Tanks.TryGetValue(furniture.instanceID, out TankDTO savedTank))
-            {
-                Tank = new(savedTank, fishSpeciesDatabase, tankDecorationTypeDatabase);
-            }
-            else
-            {
-                Tank = new(tankId, Definition.tankName, Definition.GetCapacity(1), Definition.decorCapacity);
-            }
+            _tankId = _placedFurniture.InstanceID.ToString();
+            Tank ??= new(_placedFurniture.InstanceID, Definition.tankName, Definition.GetCapacity(1), Definition.decorCapacity);
 
             UpdateDirtinessWarning();
         }
@@ -65,5 +51,18 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
         public void UpdateDirtinessWarning() => 
             exclamationImage.SetActive(Tank.Dirtiness >= dirtinessWarningThreshold);
+
+        protected override void Load(GameData data)
+        {
+            _tankId = _placedFurniture.InstanceID.ToString();
+            if (!data.Tanks.TryGetValue(_tankId, out TankDTO savedTank)) return;
+
+            Tank = new(savedTank, fishSpeciesDatabase, tankDecorationTypeDatabase);
+        }
+
+        protected override void Save(ref GameData data)
+        {
+            data.Tanks[_tankId] = new(Tank);
+        }
     }
 }

@@ -3,15 +3,11 @@ using UnityEngine;
 
 public class Computer : MonoBehaviour, IInteractable
 {
-    public bool CanInteract()
-    {
-        return true;
-    }
+    public bool CanInteract() => true;
 
     public void Interact()
     {
-        ComputerUIController computerUI = FindFirstObjectByType<ComputerUIController>();
         SFXManager.Instance.Play(SFXId.ButtonClick);
-        computerUI.Open();
+        ComputerUIController.Instance.Open();
     }
 }

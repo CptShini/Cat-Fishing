@@ -5,10 +5,15 @@ using Assets.Scripts.Aquarium.Domain;
 [Serializable]
 public class DecorationSaveData
 {
-    public List<PlacedFurnitureSaveData> placedFurniture = new();
-    public List<FixedFurnitureSaveData> fixedFurniture = new();
-    public List<InventoryItemSaveData> inventory = new()
+    public List<PlacedFurnitureDTO> placedFurniture = new();
+    public List<FixedFurnitureDTO> fixedFurniture = new();
+    public List<InventoryItemDTO> inventory = new()
     {
+        new()
+        {
+            itemID = "small_fish_tank",
+            count = 1
+        },
         new()
         {
             itemID = "small_fish_tank",
@@ -44,17 +49,25 @@ public class AdditionalFloorSaveData
 }
 
 [Serializable]
-public class PlacedFurnitureSaveData
+public class PlacedFurnitureDTO
 {
     public string itemID;
     public string instanceID;
 
     public int x;
     public int y;
+
+    public PlacedFurnitureDTO(PlacedFurniture placedFurniture)
+    {
+        itemID = placedFurniture.ItemSO.itemID;
+        instanceID = placedFurniture.InstanceID.ToString();
+        x = placedFurniture.Origin.x;
+        y = placedFurniture.Origin.y;
+    }
 }
 
 [Serializable]
-public class FixedFurnitureSaveData
+public class FixedFurnitureDTO
 {
     public string furnitureID;
 
@@ -63,7 +76,7 @@ public class FixedFurnitureSaveData
 }
 
 [Serializable]
-public class InventoryItemSaveData
+public class InventoryItemDTO
 {
     public string itemID;
     public int count;

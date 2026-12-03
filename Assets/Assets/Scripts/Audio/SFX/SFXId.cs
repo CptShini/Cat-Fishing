@@ -14,6 +14,10 @@
         // UI
         ButtonClick = 5,
 
+        // Cleaning
+        Wipe = 19,
+        WipeSuccess = 20,
+
         // Doors
         OpeningDoor = 6,
 
@@ -41,6 +45,9 @@
         Hurt = 15,
 
         // Music
-        BattleBGM = 16
+        BattleBGM = 16,
+
+        // Confetti Yaaaaaaaaaaaay
+        Confetti = 21
     }
 }

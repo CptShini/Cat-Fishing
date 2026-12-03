@@ -58,6 +58,7 @@ jobs:
           ref: ${{ needs.validate-release.outputs.tag }}
           fetch-depth: 1
           lfs: true
+          persist-credentials: false
 
       - name: Checkout trusted scripts
         uses: actions/checkout@v4
@@ -84,7 +85,8 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         with:
           targetPlatform: StandaloneWindows64
-          versioning: Tag
+          versioning: Custom
+          version: "${{ needs.validate-release.outputs.tag }}"
           buildProfile: 'Assets/Settings/Build Profiles/Windows.asset'
 
       - name: Prepare release ZIP

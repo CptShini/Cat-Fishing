@@ -35,7 +35,9 @@ namespace Assets.Scripts.Aquarium.Domain
         private float _entertainmentValue;
         public float Entertainment => _entertainmentValue * (1f - DirtinessFactor*DirtinessFactor);
 
-        public int HungryFishCount => _fishes.Count(f=> f.Hunger > 0);
+        public int FeedingPrice => _fishes
+            .Where(f => f.Hunger > 0)
+            .Sum(f => f.Fish.Species.Rarity);
         
         public IReadOnlyList<TankFish> Fishes => _fishes;
         private readonly List<TankFish> _fishes;

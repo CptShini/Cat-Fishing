@@ -2,17 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.Aquarium.Domain;
+using Assets.Scripts.Audio.SFX;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.TankDecor;
 using Assets.Scripts.Data.Persistence;
 using Assets.Scripts.Fishies.Domain;
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Management;
 using TMPro;
 using UnityEngine;
 
 namespace Assets.Scripts.DailyReport
 {
-    public class ReportManager : MonoBehaviour, IDataPersistence
+    public class ReportManager : DataPersistenceObject
     {
         [Header("TextFields")]
         [SerializeField] private TextMeshProUGUI tankEntertainmentText;
@@ -36,6 +38,7 @@ namespace Assets.Scripts.DailyReport
         [Header("Other")]
         [SerializeField] private FishSpeciesDatabase fishSpeciesDatabase;
         [SerializeField] private TankDecorationTypeDatabase tankDecorationTypeDatabase;
+        [SerializeField] private StarThresholds starThresholds;
 
         [SerializeField] private CollectibleReportSlot slotPrefab;
         [SerializeField] private GameObject grid;
@@ -45,11 +48,14 @@ namespace Assets.Scripts.DailyReport
         private float _currentCrowdScore;
         private History _crowdHistory;
 
+        private int _currentStar;
+        private bool _thresholdReached;
+
         private int _currentCrowd, _addedCrowd;
         private int _currentGold, _addedGold;
 
         private float _tankEntertainment;
-        private int _decorationEntertainmentPercentBonus;
+        private float _decorationEntertainmentPercentBonus;
         private IEnumerable<Fish> _collectedFish;
         private Dictionary<Guid, Tank> _tanks;
         private IEnumerable<TankDecoration> _collectedTankDecorations;
@@ -69,13 +75,13 @@ namespace Assets.Scripts.DailyReport
             foreach (var fish in _collectedFish)
             {
                 CollectibleReportSlot slot = Instantiate(slotPrefab, grid.transform, false);
-                slot.Setup(fish.Species.Name, fish.Species.Icon);
+                slot.Setup(fish.Weight, fish.Species.Icon);
             }
 
             foreach (var tankDecor in _collectedTankDecorations)
             {
                 CollectibleReportSlot slot = Instantiate(slotPrefab, grid.transform, false);
-                slot.Setup(tankDecor.Type.Name, tankDecor.Type.Icon);
+                slot.Setup(tankDecor.Type.Weight, tankDecor.Type.Icon);
             }
         }
 
@@ -109,17 +115,28 @@ namespace Assets.Scripts.DailyReport
 
             _addedGold = _currentCrowd * ticketPrice;
             _currentGold += _addedGold;
+
+            int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
+            if (currentStarThreshold > 0 && _entertainmentSum >= currentStarThreshold)
+                _thresholdReached = true;
         }
 
         private void SetResults()
         {
-            tankEntertainmentText.text = $"{_tankEntertainment:F1}";
-            decorPercentBonusText.text = $"({_decorationEntertainmentPercentBonus}%)";
+            tankEntertainmentText.text = _tankEntertainment.ToEVString();
+            decorPercentBonusText.text = $"({_decorationEntertainmentPercentBonus:N0}%)";
             
             float decorationContribution = _entertainmentSum - _tankEntertainment;
-            decorEntertainmentText.text = $"{decorationContribution:F1}";
-            sumEntertainmentText.text = $"{_entertainmentSum:F1}";
+            decorEntertainmentText.text = decorationContribution.ToEVString();
+
+            int currentStarThreshold = starThresholds.Stars[_currentStar].Threshold;
+            sumEntertainmentText.text = currentStarThreshold > 0
+                ? $"{_entertainmentSum.ToEVString()} / {currentStarThreshold.ToEVString()}"
+                : $"{_entertainmentSum.ToEVString()}";
             
+            if (_thresholdReached) 
+                sumEntertainmentText.color = Color.darkGreen;
+
             currentCrowdText.text = _currentCrowd.ToString();
             addedCrowdText.text = GetChangeText(_addedCrowd);
             addedCrowdText.color = GetChangeColor(_addedCrowd);
@@ -135,23 +152,31 @@ namespace Assets.Scripts.DailyReport
             return;
 
             string GetChangeText(int change) => 
-                $"({(change > 0 ? "+" : "")}{change})";
+                $"{(change > 0 ? "+" : "")}{change.ToEVString()}";
 
             Color GetChangeColor(int change) =>
                 change switch
                 {
                     > 0 => Color.darkGreen,
                     < 0 => Color.red,
-                    0 => Color.gray
+                    0 => Color.darkGray
                 };
         }
+        
+        public void LeaveDailyReport()
+        {
+            SFXManager.Instance.Play(SFXId.Walk);
+            GameManager.Instance.ChangeScene(_thresholdReached ? Scenes.Letter : Scenes.Aquarium);
+        }
 
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _currentGold = data.Gold;
             
             _currentCrowdScore = data.CrowdScore;
             _crowdHistory = new(data.CrowdHistory);
+
+            _currentStar = data.CurrentStar;
             
             _decorationEntertainmentPercentBonus = data.DecorationEntertainmentPercentBonus;
             
@@ -160,14 +185,20 @@ namespace Assets.Scripts.DailyReport
             _collectedTankDecorations = data.DailyTankDecorations.Select(kvp => new TankDecoration(kvp.Value, tankDecorationTypeDatabase));
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             if (!data.DayStarted)
                 return;
                 
             data.DayStarted = false;
             data.Gold = _currentGold;
-            
+
+            if (_thresholdReached)
+            {
+                data.CurrentStar++;
+                data.PlayLetterParticles = true;
+            }
+
             data.CrowdScore = _currentCrowdScore;
             data.CrowdHistory = _crowdHistory.ToArray();
 

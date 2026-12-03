@@ -3,11 +3,11 @@ using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.Upgrades;
 using Assets.Scripts.Data.Persistence;
 
-public class MiniMapAccess : MonoBehaviour, IDataPersistence
+public class MiniMapAccess : DataPersistenceObject
 {
     [SerializeField] private GameObject canvasMiniMap;
 
-    public void LoadData(GameData data)
+    protected override void Load(GameData data)
     {
         bool isPurchased = false;
         if (data.OneTimeUpgrades.TryGetValue(OneTimeUpgrade.Minimap, out bool hasMinimap))
@@ -16,10 +16,5 @@ public class MiniMapAccess : MonoBehaviour, IDataPersistence
         }
         
         canvasMiniMap.SetActive(isPurchased);
-    }
-
-    public void SaveData(ref GameData data)
-    {
-        // Nothing to save
     }
 }

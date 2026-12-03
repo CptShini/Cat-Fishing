@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Tutorial
 {
-    public class TutorialUIController : MonoBehaviour, IDataPersistence
+    public class TutorialUIController : DataPersistenceObject
     {
         public static TutorialUIController Instance { get; private set; }
 
@@ -29,7 +29,7 @@ namespace Assets.Scripts.Tutorial
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
+            if (Instance && Instance != this)
             {
                 Destroy(gameObject);
                 return;
@@ -56,7 +56,7 @@ namespace Assets.Scripts.Tutorial
 
         public void ShowTutorial(string tutorialId)
         {
-            if (_currentPopup != null)
+            if (_currentPopup)
                 return;
 
             if (!_tutorialPopups.TryGetValue(tutorialId, out GameObject popup))
@@ -77,7 +77,7 @@ namespace Assets.Scripts.Tutorial
 
         public void CloseTutorial()
         {
-            if (_currentPopup == null)
+            if (!_currentPopup)
                 return;
 
             _tutorials[_currentTutorial] = true;
@@ -89,10 +89,10 @@ namespace Assets.Scripts.Tutorial
             _currentTutorial = null;
         }
 
-        public void LoadData(GameData data) => 
+        protected override void Load(GameData data) => 
             _tutorials = data.Tutorials.ToDictionary();
 
-        public void SaveData(ref GameData data) => 
+        protected override void Save(ref GameData data) => 
             data.Tutorials = _tutorials.ToSerializableDictionary();
     }
 }

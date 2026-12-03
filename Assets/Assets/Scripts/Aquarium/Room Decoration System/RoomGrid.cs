@@ -1,14 +1,17 @@
 using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.Data.Domain;
+using Assets.Scripts.Data.Persistence;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class RoomGrid : MonoBehaviour
+public class RoomGrid : DataPersistenceObject
 {
     [Header("References")]
     [SerializeField] private Grid grid;
     [SerializeField] private Tilemap placeableArea;
     [SerializeField] private DecorationGridVisuals decorationGridVisuals;
-    [SerializeField] private TileBase voidTile;
+    [SerializeField] private TileBase floorTile, voidTile;
 
     [Header("Collision")]
     [SerializeField] private LayerMask placementBlockerMask;
@@ -19,40 +22,28 @@ public class RoomGrid : MonoBehaviour
     [SerializeField] private Vector2 bottomEdgeOffset;
     [SerializeField] private int bottomEdgeSortingOrder = 0;
 
-    private BoundsInt initialFloorBounds;
-    private TileBase[] initialFloorTiles;
+    [Space]
 
-    private Dictionary<Vector3Int, GameObject> bottomEdges = new();
+    [SerializeField] private int maxFloorExpansion = 5;
 
-    private HashSet<Vector3Int> occupiedCells = new();
+    private BoundsInt _initialFloorBounds;
+    
+    private readonly Dictionary<Vector3Int, GameObject> bottomEdges = new();
+    private readonly HashSet<Vector3Int> occupiedCells = new();
 
     public Grid Grid => grid;
 
-    private void Awake()
-    {
-        if (placeableArea == null)
-            return;
+    private void Awake() => _initialFloorBounds = placeableArea.cellBounds;
+    
+    private void Start() => RefreshBottomEdges();
 
-        initialFloorBounds = placeableArea.cellBounds;
-        initialFloorTiles = placeableArea.GetTilesBlock(initialFloorBounds);
-    }
-
-    private void Start()
-    {
-        RefreshBottomEdges();
-    }
-
-    public Vector3Int WorldToCell(Vector3 worldPosition)
-    {
-        return grid.WorldToCell(worldPosition);
-    }
+    public Vector3Int WorldToCell(Vector3 worldPosition) => 
+        grid.WorldToCell(worldPosition);
 
     public Vector3 GetPlacementPosition(Vector3Int origin, Vector2Int size)
     {
         Vector3 bottomLeft = grid.CellToWorld(origin);
-
-        Vector3 offset = new Vector3(size.x * grid.cellSize.x / 2f, size.y * grid.cellSize.y / 2f, 0f);
-
+        Vector3 offset = new(size.x * grid.cellSize.x / 2f, size.y * grid.cellSize.y / 2f, 0f);
         return bottomLeft + offset;
     }
 
@@ -64,20 +55,18 @@ public class RoomGrid : MonoBehaviour
             {
                 Vector3Int cell = origin + new Vector3Int(x, y, 0);
 
-                if (placeableArea != null && !placeableArea.HasTile(cell))
-                {
+                if (!placeableArea)
                     return false;
-                }
+
+                TileBase floor = placeableArea.GetTile(cell);
+                if (!floor || floor == voidTile)
+                    return false;
 
                 if (blocksPlacement && occupiedCells.Contains(cell))
-                {
                     return false;
-                }
 
                 if (IsCellBlocked(cell))
-                {
                     return false;
-                }
             }
         }
 
@@ -125,19 +114,16 @@ public class RoomGrid : MonoBehaviour
 
     private bool IsCellBehindDoor(Vector3Int cell)
     {
-        RoomFixedFurniture[] fixedFurniture = FindObjectsByType<RoomFixedFurniture>(FindObjectsSortMode.None);
-
+        var fixedFurniture = FindObjectsByType<RoomFixedFurniture>(FindObjectsSortMode.None);
         foreach (RoomFixedFurniture furniture in fixedFurniture)
         {
-            if (!furniture.isDoor)
+            if (!furniture.IsDoor)
                 continue;
 
             Vector3Int doorOrigin = furniture.GetOrigin(grid);
-
-            for (int x = 0; x < furniture.size.x; x++)
+            for (int x = 0; x < furniture.Size.x; x++)
             {
-                Vector3Int cellAboveDoor = doorOrigin + new Vector3Int(x, furniture.size.y, 0);
-
+                Vector3Int cellAboveDoor = doorOrigin + new Vector3Int(x, furniture.Size.y, 0);
                 if (cell == cellAboveDoor)
                     return true;
             }
@@ -157,12 +143,9 @@ public class RoomGrid : MonoBehaviour
     private bool IsCellBlocked(Vector3Int cell)
     {
         Vector3 center = grid.GetCellCenterWorld(cell);
-
-        Vector2 size = new Vector2(grid.cellSize.x * 0.9f, grid.cellSize.y * 0.9f);
-
+        Vector2 size = new(grid.cellSize.x * 0.9f, grid.cellSize.y * 0.9f);
         Collider2D hit = Physics2D.OverlapBox(center, size, 0f, placementBlockerMask);
-
-        return hit != null;
+        return hit;
     }
 
     public void RegisterObject(Vector3Int origin, Vector2Int size)
@@ -189,10 +172,11 @@ public class RoomGrid : MonoBehaviour
 
     public bool CanExpandRoom(Vector3Int origin, Vector2Int size)
     {
-        if (placeableArea == null)
-        {
+        if (!placeableArea)
             return false;
-        }
+
+        if (!IsWithinFloorExpansionLimit(origin, size))
+            return false;
 
         for (int x = 0; x < size.x; x++)
         {
@@ -201,35 +185,33 @@ public class RoomGrid : MonoBehaviour
                 Vector3Int cell = origin + new Vector3Int(x, y, 0);
                 
                 if (IsCellBehindDoor(cell))
-                {
                     return false;
-                }
                 
-                if (placeableArea.HasTile(cell))
-                {
-                    TileBase tile = placeableArea.GetTile(cell);
-
-                    if(tile == voidTile)
-                    {
-                        continue;
-                    }
+                TileBase existingTile = placeableArea.GetTile(cell);
+                if (existingTile && existingTile != voidTile)
                     return false;
-                }
 
                 if (occupiedCells.Contains(cell))
-                {
                     return false;
-                }
 
                 if (IsCellBlocked(cell))
-                {
                     return false;
-                }
                     
             }
         }
 
         return HasAdjacentFloor(origin, size);
+    }
+    
+    // limiting placing floor
+    private bool IsWithinFloorExpansionLimit(Vector3Int origin, Vector2Int size)
+    {
+        int minX = _initialFloorBounds.min.x - maxFloorExpansion * 3;
+        int maxX = _initialFloorBounds.max.x + maxFloorExpansion * 3;
+        int minY = _initialFloorBounds.min.y - maxFloorExpansion * 3;
+        int maxY = _initialFloorBounds.max.y + maxFloorExpansion * 3;
+
+        return origin.x >= minX && origin.y >= minY && origin.x + size.x <= maxX && origin.y + size.y <= maxY;
     }
 
     // area must be adjacent to existing floor tiles
@@ -264,9 +246,9 @@ public class RoomGrid : MonoBehaviour
         return false;
     }
 
-    public bool ExpandRoom(Vector3Int origin, Vector2Int size, TileBase floorTile)
+    public bool ExpandRoom(Vector3Int origin, Vector2Int size)
     {
-        if (floorTile == null || !CanExpandRoom(origin, size))
+        if (!CanExpandRoom(origin, size))
             return false;
 
         var min = placeableArea.cellBounds.min;
@@ -283,11 +265,11 @@ public class RoomGrid : MonoBehaviour
 
         if(min.x > placeableArea.cellBounds.min.x || max.x < placeableArea.cellBounds.max.x)
         {
-            FillVoid(new Vector3Int(origin.x, placeableArea.cellBounds.min.y, origin.z), new Vector2Int(size.x, max.y - min.y));
+            FillVoid(new(origin.x, placeableArea.cellBounds.min.y, origin.z), new Vector2Int(size.x, max.y - min.y));
         }
         if(min.y > placeableArea.cellBounds.min.y || max.y < placeableArea.cellBounds.max.y)
         {
-            FillVoid(new Vector3Int(placeableArea.cellBounds.min.x, origin.y, origin.z), new Vector2Int(max.x - min.x, size.y));
+            FillVoid(new(placeableArea.cellBounds.min.x, origin.y, origin.z), new Vector2Int(max.x - min.x, size.y));
         }
         RefreshBottomEdges();
         decorationGridVisuals.RefreshGrid();
@@ -309,21 +291,27 @@ public class RoomGrid : MonoBehaviour
         }
     }
 
-    // snaps the origin of a floor tile placement to a 3x3 grid
+    // Legacy 3x3 snap used by saves created before prefab floor definitions.
     public Vector3Int SnapFloorOrigin(Vector3Int cell)
     {
-        int x = Mathf.FloorToInt(cell.x / 3f) * 3;
-        int y = Mathf.FloorToInt(cell.y / 3f) * 3;
-
-        return new Vector3Int(x, y, cell.z);
+        return SnapFloorOrigin(cell, new(3, 3));
     }
 
-    public void RefreshBottomEdges()
+    private Vector3Int SnapFloorOrigin(Vector3Int cell, Vector2Int footprint)
     {
-        if (placeableArea == null || bottomEdgeSprite == null)
+        int width = Mathf.Max(1, footprint.x);
+        int height = Mathf.Max(1, footprint.y);
+        int x = Mathf.FloorToInt(cell.x / (float)width) * width;
+        int y = Mathf.FloorToInt(cell.y / (float)height) * height;
+        return new(x, y, cell.z);
+    }
+
+    private void RefreshBottomEdges()
+    {
+        if (!placeableArea || !bottomEdgeSprite)
             return;
 
-        HashSet<Vector3Int> requiredEdges = new HashSet<Vector3Int>();
+        var requiredEdges = new HashSet<Vector3Int>();
 
         BoundsInt bounds = placeableArea.cellBounds;
 
@@ -342,17 +330,13 @@ public class RoomGrid : MonoBehaviour
         }
 
         // deleting old bottom edge
-        List<Vector3Int> edgesToRemove = new List<Vector3Int>();
-
-        foreach (var edge in bottomEdges)
+        var edgesToRemove = new List<Vector3Int>();
+        foreach (var edge in bottomEdges.Where(edge => !requiredEdges.Contains(edge.Key)))
         {
-            if (!requiredEdges.Contains(edge.Key))
-            {
-                if (edge.Value != null)
-                    Destroy(edge.Value);
+            if (edge.Value)
+                Destroy(edge.Value);
 
-                edgesToRemove.Add(edge.Key);
-            }
+            edgesToRemove.Add(edge.Key);
         }
 
         foreach (Vector3Int cell in edgesToRemove)
@@ -366,14 +350,11 @@ public class RoomGrid : MonoBehaviour
             if (bottomEdges.ContainsKey(cell))
                 continue;
 
-            GameObject edgeObject = new GameObject("FloorBottomEdge");
-
+            GameObject edgeObject = new("FloorBottomEdge");
             edgeObject.transform.SetParent(floorEdgeRoot);
-
             edgeObject.transform.position = grid.GetCellCenterWorld(cell) + (Vector3)bottomEdgeOffset;
 
             SpriteRenderer renderer = edgeObject.AddComponent<SpriteRenderer>();
-
             renderer.sprite = bottomEdgeSprite;
             renderer.sortingLayerName = "AboveWorld";
             renderer.sortingOrder = bottomEdgeSortingOrder;
@@ -382,14 +363,55 @@ public class RoomGrid : MonoBehaviour
         }
     }
 
-
-    // for save
-    public void GetFloorSaveData(BaseFloorSaveData baseFloor, AdditionalFloorSaveData additionalFloor, ItemDatabase database)
+    protected override void Load(GameData data)
     {
+        BaseFloorSaveData baseFloor = data.Decoration.baseFloor;
+        AdditionalFloorSaveData additionalFloor = data.Decoration.additionalFloor;
+        
+        placeableArea.ClearAllTiles();
+
+        // load base floor
+        for (int x = 0; x < baseFloor.width; x++)
+        {
+            for (int y = 0; y < baseFloor.height; y++)
+            {
+                placeableArea.SetTile(new(baseFloor.x + x, baseFloor.y + y, 0), floorTile);
+            }
+        }
+
+        // load additional floor
+        foreach (int index in additionalFloor.tiles)
+        {
+            int localX = (index - 1) % additionalFloor.width;
+            int localY = (index - 1) / additionalFloor.width;
+
+            int tileX = additionalFloor.x + localX * 3;
+            int tileY = additionalFloor.y + localY * 3;
+
+            for (int x = 0; x < 3; x++)
+            {
+                for (int y = 0; y < 3; y++)
+                {
+                    placeableArea.SetTile(new(tileX + x, tileY + y, 0), floorTile);
+                }
+            }
+        }
+        
+        Vector3Int origin = placeableArea.cellBounds.min;
+        Vector2Int size = (Vector2Int)placeableArea.cellBounds.size;
+        FillVoid(origin, size);
+
+        RefreshBottomEdges();
+        decorationGridVisuals.RefreshGrid();
+    }
+
+    protected override void Save(ref GameData data)
+    {
+        BaseFloorSaveData baseFloor = data.Decoration.baseFloor;
+        AdditionalFloorSaveData additionalFloor = data.Decoration.additionalFloor;
+            
         additionalFloor.tiles.Clear();
-
-        TileBase floorTile = database.GetItem("floor_tile").floorTile;
-
+        
         BoundsInt bounds = placeableArea.cellBounds;
 
         int minX = int.MaxValue;
@@ -434,66 +456,17 @@ public class RoomGrid : MonoBehaviour
         {
             for (int x = 0; x < additionalFloor.width; x++)
             {
-                Vector3Int origin = new Vector3Int(minX + x * 3, minY + y * 3, 0);
+                Vector3Int origin = new(minX + x * 3, minY + y * 3, 0);
 
                 // skip base floor
                 if (origin.x >= baseFloor.x && origin.x + 3 <= baseFloor.x + baseFloor.width && origin.y >= baseFloor.y && origin.y + 3 <= baseFloor.y + baseFloor.height)
                     continue;
-                    
-                if (placeableArea.GetTile(origin) == floorTile)
-                {
-                    int index = y * additionalFloor.width + x + 1;
-                    additionalFloor.tiles.Add(index);
-                }
+
+                if (placeableArea.GetTile(origin) != floorTile) continue;
+                
+                int index = y * additionalFloor.width + x + 1;
+                additionalFloor.tiles.Add(index);
             }
         }
-    }
-
-    public void LoadFloor(BaseFloorSaveData baseFloor, AdditionalFloorSaveData additionalFloor, ItemDatabase database)
-    {
-        placeableArea.ClearAllTiles();
-
-        TileBase baseTile = database.GetItem(baseFloor.itemID).floorTile;
-        TileBase floorTile = database.GetItem("floor_tile").floorTile;
-
-        // load base floor
-        for (int x = 0; x < baseFloor.width; x++)
-        {
-            for (int y = 0; y < baseFloor.height; y++)
-            {
-                placeableArea.SetTile(new Vector3Int(baseFloor.x + x, baseFloor.y + y, 0), baseTile);
-            }
-        }
-
-        // load additional floor
-        foreach (int index in additionalFloor.tiles)
-        {
-            int localX = (index - 1) % additionalFloor.width;
-            int localY = (index - 1) / additionalFloor.width;
-
-            int tileX = additionalFloor.x + localX * 3;
-            int tileY = additionalFloor.y + localY * 3;
-
-            for (int x = 0; x < 3; x++)
-            {
-                for (int y = 0; y < 3; y++)
-                {
-                    placeableArea.SetTile(new Vector3Int(tileX + x, tileY + y, 0), floorTile);
-                }
-            }
-        }
-        
-        Vector3Int origin = placeableArea.cellBounds.min;
-        Vector2Int size = (Vector2Int)placeableArea.cellBounds.size;
-        FillVoid(origin, size);
-
-        RefreshBottomEdges();
-        decorationGridVisuals.RefreshGrid();
-    }
-
-
-    public void ClearOccupiedCells()
-    {
-        occupiedCells.Clear();
     }
 }

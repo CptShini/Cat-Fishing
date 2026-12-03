@@ -1,9 +1,14 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.Data.Domain;
+using Assets.Scripts.Data.Persistence;
 
-public class ShopManager : MonoBehaviour
+public class ShopManager : DataPersistenceObject
 {
+    [SerializeField] private ItemDatabase itemDatabase;
+    
     [Header("Shop Settings")]
     [SerializeField] private ShopSlot shopSlotPrefab;
     [SerializeField] private Transform shopContent;
@@ -11,7 +16,7 @@ public class ShopManager : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private DecorInventoryManager inventoryManager;
 
-    private readonly HashSet<ItemSO> purchasedItems = new();
+    private HashSet<ItemSO> purchasedItems = new();
 
     private readonly List<ShopSlot> spawnedSlots = new();
 
@@ -53,7 +58,7 @@ public class ShopManager : MonoBehaviour
         if (!GoldManager.Instance.SpendGold(price))
             return;
 
-        inventoryManager.AddItem(itemSO);
+        inventoryManager.AddItem(itemSO, Guid.Empty);
         
         /*if (itemSO.itemType == ItemType.Furniture)
             purchasedItems.Add(itemSO);*/
@@ -69,45 +74,25 @@ public class ShopManager : MonoBehaviour
         }
     }
 
-    // for save
-    public void GetPurchasedItemsSaveData(List<string> saveData)
+    protected override void Load(GameData data)
     {
-        saveData.Clear();
+        purchasedItems = data.Decoration.purchasedItemIDs
+            .Select(itemID => itemDatabase[itemID])
+            .Where(item => item && item.itemType != ItemType.FloorTile)
+            .ToHashSet();
 
-        foreach (ItemSO item in purchasedItems)
+        foreach (ShopSlot slot in spawnedSlots.Where(slot => slot))
         {
-            if (item && item.itemType != ItemType.FloorTile)
-                saveData.Add(item.itemID);
+            slot.UpdatePurchasedState();
         }
     }
 
-    public void LoadPurchasedItems(List<string> savedItemIDs, ItemDatabase database)
+    protected override void Save(ref GameData data)
     {
-        purchasedItems.Clear();
-
-        if (savedItemIDs == null)
-            return;
-
-        foreach (string itemID in savedItemIDs)
-        {
-            ItemSO item = database.GetItem(itemID);
-
-            if (item != null && item.itemType != ItemType.FloorTile)
-                purchasedItems.Add(item);
-        }
-
-        foreach (ShopSlot slot in spawnedSlots)
-        {
-            if (slot != null)
-                slot.UpdatePurchasedState();
-        }
-    }
-
-    // for testing
-    public void ResetPurchasedItems()
-    {
-        purchasedItems.Clear();
-        RefreshShopSlots();
+        data.Decoration.purchasedItemIDs = purchasedItems
+            .Where(item => item && item.itemType != ItemType.FloorTile)
+            .Select(item => item.itemID)
+            .ToList();
     }
 }
 

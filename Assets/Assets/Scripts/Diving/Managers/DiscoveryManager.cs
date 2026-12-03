@@ -9,7 +9,7 @@ using UnityEngine.Events;
 
 namespace Assets.Scripts.Diving.Managers
 {
-    public class DiscoveryManager : MonoBehaviour, IDataPersistence
+    public class DiscoveryManager : DataPersistenceObject
     {
         public readonly UnityEvent<Fish> Discovered = new();
         public readonly UnityEvent<Fish> NewRecord = new();
@@ -55,12 +55,12 @@ namespace Assets.Scripts.Diving.Managers
             Discovered.Invoke(fish);
         }
 
-        public void LoadData(GameData data)
+        protected override void Load(GameData data)
         {
             _discoveries = data.Discoveries.ToDictionary(dto => new Fish(dto, species));
         }
 
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             data.Discoveries = _discoveries.ToSerializableDictionary(fish => new FishDTO(fish));
         }

@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Diving.DivingInventory
 {
-    public class DivingInventory : MonoBehaviour, IDataPersistence
+    public class DivingInventory : DataPersistenceObject
     {
         public static DivingInventory Instance { get; private set; }
         
@@ -92,12 +92,7 @@ namespace Assets.Scripts.Diving.DivingInventory
         
         public void SetSavable() => _savable = true;
 
-        public void LoadData(GameData data)
-        {
-            // No data to load
-        }
-
-        public void SaveData(ref GameData data)
+        protected override void Save(ref GameData data)
         {
             if (!_savable) return;
             

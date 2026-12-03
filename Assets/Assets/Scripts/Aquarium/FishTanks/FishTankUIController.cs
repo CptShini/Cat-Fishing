@@ -7,6 +7,8 @@ using Assets.Scripts.Tutorial;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Assets.Scripts.Audio.SFX;
+using Assets.Scripts.Helpers;
 
 namespace Assets.Scripts.Aquarium.FishTanks
 {
@@ -28,7 +30,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         [SerializeField] private SpriteRenderer tankDirtyImage;
         [SerializeField] private Button upgradeButton, feedingButton;
 
-        [SerializeField] private ParticleSystem feedParticles;
+        [SerializeField] private ParticleSystem feedParticles, cleaningSuccessParticles;
 
         [Space]
         
@@ -52,6 +54,8 @@ namespace Assets.Scripts.Aquarium.FishTanks
         private bool _isFadingOut;
         private float _fadeTimer;
         private float _fadeStartDirtiness;
+
+        private bool _cleaningSuccessPlayed;
 
         private int _feedingPrice;
 
@@ -83,6 +87,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
             IsOpen = true;
             interactionController.enabled = true;
+            _cleaningSuccessPlayed = false;
 
             spriteEraser.ResetTexture();
 
@@ -147,7 +152,12 @@ namespace Assets.Scripts.Aquarium.FishTanks
             if (!IsOpen)
                 return;
 
-            _isFadingOut = false;
+            if (_isFadingOut && _currentTank)
+            {
+                _currentTank.Tank.Dirtiness = 0f;
+                _isFadingOut = false;
+                UpdateDirtinessVisual();
+            }
 
             _prevTank = _currentTank;
             _currentTank = null;
@@ -183,7 +193,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
         private void UpdateFeedingPrice()
         {
-            int hungryFishCount = _currentTank?.Tank?.HungryFishCount ?? 0;
+            int hungryFishCount = _currentTank?.Tank?.FeedingPrice ?? 0;
             _feedingPrice = feedingPricePerFish * hungryFishCount;
             feedingPriceText.text = _feedingPrice.ToString();
             feedingButton.interactable = _feedingPrice > 0 && GoldManager.Instance.HasEnoughGold(_feedingPrice);
@@ -220,7 +230,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
         }
         
         private void UpdateEntertainmentText() =>
-            tankEntertainmentText.text = $"Entertainment: {_currentTank.Tank.Entertainment:F2}";
+            tankEntertainmentText.text = $"Entertainment: {_currentTank.Tank.Entertainment.ToEVString()}";
         
         private void UpdateUpgradeUI()
         {
@@ -280,6 +290,13 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
             if (cleanPercentage < requiredCleanPercentage)
                 return;
+            
+            if (!_cleaningSuccessPlayed)
+            {
+                _cleaningSuccessPlayed = true;
+                SFXManager.Instance.Play(SFXId.WipeSuccess);
+                PlayCleaningSuccessParticles();
+            }
 
             _isFadingOut = true;
             _fadeTimer = 0f;
@@ -320,5 +337,8 @@ namespace Assets.Scripts.Aquarium.FishTanks
             _isFadingOut = false;
             UpdateDirtinessVisual();
         }
+
+        private void PlayCleaningSuccessParticles() => 
+            cleaningSuccessParticles.Play();
     }
 }
