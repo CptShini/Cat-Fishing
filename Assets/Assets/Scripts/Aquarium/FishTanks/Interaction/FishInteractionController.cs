@@ -104,7 +104,6 @@ namespace Assets.Scripts.Aquarium.FishTanks.Interaction
         public void BeginFeedDrag()
         {
             SetMode(FishInteractionMode.FeedFish);
-            CursorManager.Instance.SetCursor(CustomCursorID.Hidden);
         }
 
         public void EndFeedDrag(Vector2 screenPosition)
@@ -113,8 +112,6 @@ namespace Assets.Scripts.Aquarium.FishTanks.Interaction
                 return;
 
             _feedingHandler.TryFeed(screenPosition);
-
-            CursorManager.Instance.SetCursor(CustomCursorID.Paw);
             SetMode(FishInteractionMode.MoveFish);
         }
     }
