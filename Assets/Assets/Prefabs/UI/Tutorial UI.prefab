@@ -526,7 +526,7 @@ MonoBehaviour:
   m_text: X
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 74b583ccf6aeab74e854e2222aed033c, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: -1873643453658318828, guid: 74b583ccf6aeab74e854e2222aed033c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -705,8 +705,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -1128, y: 50}
-  m_SizeDelta: {x: 103.2263, y: 109.9585}
+  m_AnchoredPosition: {x: -1105, y: 49.999992}
+  m_SizeDelta: {x: 56.787, y: 60.491}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4328310588074174397
 CanvasRenderer:
@@ -729,7 +729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.1254902, g: 0.6862745, b: 0.74509805, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -837,8 +837,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 29, y: 50}
-  m_SizeDelta: {x: 103.2263, y: 109.9585}
+  m_AnchoredPosition: {x: 10, y: 50}
+  m_SizeDelta: {x: 56.788, y: 60.491}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3060358198276362866
 CanvasRenderer:
@@ -861,7 +861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.12202916, g: 0.6823543, b: 0.7433963, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1347,6 +1347,18 @@ PrefabInstance:
       propertyPath: m_text
       value: Aquarium
       objectReference: {fileID: 0}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
       value: Content-4
@@ -1357,13 +1369,64 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_text
-      value: "From the grant awarded to you by the Catsbury city council, you have
-        been able to build a small aquarium, which you can expand and decorate as
-        you please.\n\nIn the aquarium, you put the fish that you have caught during
-        your dive. \n\nHaving more fish in you aquarium will attract more crowd,
-        which in turn will generate more money, that you can spend on upgrades, which
-        can aid you in your next dive.  and send proof of you success to the Catsbury
-        city coincil, in form of daily reports."
+      value: "Move around using WASD or arrow-keys.\n\nWatch out for your oxygen,
+        as it depletes over time. From the grant awarded to you by the Catsbury city
+        council, you have been able to build a small aquarium, which you can expand
+        and decorate as you please.\n\nIn the aquarium, you put the fish that you
+        have caught during your dive. \n\nHaving more fish in you aquarium will attract
+        more crowd, which in turn will generate more money, that you can spend on
+        upgrades, which can aid you in your next dive.  and send proof of you success
+        to the Catsbury city coincil, in form of daily reports.\n\nIf you run out
+        of oxygen, you return back to the aquarium BUT lose all the fish you have
+        caught on that dive. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSize
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.z
+      value: 2.0269775
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.22745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.12941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3715032287333507829, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4283709985
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_paragraphSpacing
+      value: -35.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Pivot.x
@@ -1445,6 +1508,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1123764584279589623, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1091.452
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123764584279589623, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 959.479
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123764584279589623, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -679.7396
+      objectReference: {fileID: 0}
+    - target: {fileID: 1505856161798786980, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3222741598161891865, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3729024101251446252, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 793
@@ -1460,6 +1547,10 @@ PrefabInstance:
     - target: {fileID: 7770408213347630860, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
       value: 'BETA - Description '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542899386503142856, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -1489,6 +1580,18 @@ PrefabInstance:
       propertyPath: m_text
       value: Pounce
       objectReference: {fileID: 0}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
       value: Content-2
@@ -1503,6 +1606,58 @@ PrefabInstance:
         you less visible for the fish. \n\nWhile sneaking, you charge up your pounce.\n\nReleasing
         the button pounces you in the direction you pointed with the cursor based
         on how much is charged up. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSize
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.w
+      value: 16.345947
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.z
+      value: 2.0269775
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.22745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.12941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3715032287333507829, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4283709985
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_paragraphSpacing
+      value: -35.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Pivot.x
@@ -1588,6 +1743,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3222741598161891865, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3729024101251446252, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 793
@@ -1603,6 +1766,10 @@ PrefabInstance:
     - target: {fileID: 7770408213347630860, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
       value: 'BETA - Description '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542899386503142856, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -1632,6 +1799,18 @@ PrefabInstance:
       propertyPath: m_text
       value: Fish Tank
       objectReference: {fileID: 0}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
       value: Content-5
@@ -1648,6 +1827,58 @@ PrefabInstance:
         the fish in the fish inventory back into the ocean. \n\nFeed your fish and
         clean their tank to make them happy.\n\nPutting tank decoration in with the
         fish will ensure that the fish stay happy and give more entertainment value."
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSize
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.w
+      value: 72.38959
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.z
+      value: 2.0269775
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.22745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.12941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3715032287333507829, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4283709985
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_paragraphSpacing
+      value: -35.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Pivot.x
@@ -1794,6 +2025,14 @@ PrefabInstance:
       value: Diving
       objectReference: {fileID: 0}
     - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.w
+      value: -37.557495
+      objectReference: {fileID: 0}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_fontColor.b
       value: 0.5566038
       objectReference: {fileID: 0}
@@ -1806,8 +2045,16 @@ PrefabInstance:
       value: 0.21791562
       objectReference: {fileID: 0}
     - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4287523384
+      objectReference: {fileID: 0}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
@@ -1822,6 +2069,286 @@ PrefabInstance:
       value: "Move around using WASD or arrow-keys.\n\nWatch out for your oxygen,
         as it depletes over time. \n\nIf you run out of oxygen, you return back to
         the aquarium BUT lose all the fish you have caught on that dive. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSize
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.z
+      value: 2.0269775
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.22745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.12941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3715032287333507829, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4283709985
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_paragraphSpacing
+      value: -35.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123764584279589623, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1091.452
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123764584279589623, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 344.611
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123764584279589623, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -372.306
+      objectReference: {fileID: 0}
+    - target: {fileID: 1505856161798786980, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3222741598161891865, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3729024101251446252, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 793
+      objectReference: {fileID: 0}
+    - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 612
+      objectReference: {fileID: 0}
+    - target: {fileID: 7719167869308368561, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d4cd569c5c1837d468ea7017efeebda3, type: 3}
+    - target: {fileID: 7770408213347630860, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_Name
+      value: 'BETA - Description '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542899386503142856, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 5460598438141664418, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+--- !u!1 &7287306939610081233 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+  m_PrefabInstance: {fileID: 7031300437292991737}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &7883016545435562046 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+  m_PrefabInstance: {fileID: 7031300437292991737}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7734314736399949273
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6409299933362292983}
+    m_Modifications:
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_text
+      value: Catching
+      objectReference: {fileID: 0}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_Name
+      value: Content-3
+      objectReference: {fileID: 0}
+    - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_text
+      value: "Clashing with a fish starts the catching sequence.  \n\nTo successfully
+        catch the fish, you must fill up the fish bar, and if the fish bar depletes,
+        the fish escapes!\n\nWhen a fish goes in a direction, you must HOLD the button(s)
+        of the opposite direction to tire the fish out. Holding none or any other
+        buttons will make the meter go down. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSize
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_margin.z
+      value: 2.0269775
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.22745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.12941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 3715032287333507829, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4283709985
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_paragraphSpacing
+      value: -35.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Pivot.x
@@ -1905,146 +2432,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1505856161798786980, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 793
-      objectReference: {fileID: 0}
-    - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 612
-      objectReference: {fileID: 0}
-    - target: {fileID: 7719167869308368561, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: d4cd569c5c1837d468ea7017efeebda3, type: 3}
-    - target: {fileID: 7770408213347630860, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_Name
-      value: 'BETA - Description '
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 5460598438141664418, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
---- !u!1 &7287306939610081233 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-  m_PrefabInstance: {fileID: 7031300437292991737}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &7883016545435562046 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-  m_PrefabInstance: {fileID: 7031300437292991737}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7734314736399949273
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6409299933362292983}
-    m_Modifications:
-    - target: {fileID: 128320599181797897, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_text
-      value: Catching
-      objectReference: {fileID: 0}
-    - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_Name
-      value: Content-3
-      objectReference: {fileID: 0}
-    - target: {fileID: 339324079282021160, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+    - target: {fileID: 3222741598161891865, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 407951085464162017, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_text
-      value: "Clashing with a fish starts the catching sequence.  \n\r\nTo successfully
-        catch the fish, you must fill up the fish bar, and if the fish bar depletes,
-        the fish escapes!\n\nWhen a fish goes in a direction, you must HOLD the button(s)
-        of the opposite direction to tire the fish out. Holding none or any other
-        buttons will make the meter go down. "
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 932856136671130823, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
+    - target: {fileID: 3729024101251446252, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3866707182259219400, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
@@ -2062,6 +2457,10 @@ PrefabInstance:
     - target: {fileID: 7770408213347630860, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
       propertyPath: m_Name
       value: 'BETA - Description '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542899386503142856, guid: 1cffe70a477ed03439fad01738847eb3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

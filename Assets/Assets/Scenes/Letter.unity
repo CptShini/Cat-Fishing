@@ -119,6 +119,43 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &376024710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 376024711}
+  m_Layer: 5
+  m_Name: LetterContents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &376024711
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376024710}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1734263647}
+  - {fileID: 941078624}
+  m_Father: {fileID: 1089703029}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 12.499939, y: 86.44}
+  m_SizeDelta: {x: -1125, y: -363.34}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!198 &383465285 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7581206406603264004, guid: 03524e0d914bd4f48a74e936614600e4, type: 3}
@@ -463,12 +500,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1089703029}
+  m_Father: {fileID: 376024711}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 15.31, y: -25.71}
-  m_SizeDelta: {x: 787.44, y: 808.54}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -33}
+  m_SizeDelta: {x: -20, y: -66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &941078625
 MonoBehaviour:
@@ -490,24 +527,26 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\t\t\tCULTURE ENRICHMENT GRANT\n\nCongratulations on having the esteemed
-    honours of receiving the Catsbury Culture Grant.\n\nAfter hearing your plans
-    to investigate and showcase the wonders of the ocean to ordinary cats around
-    town, the council was mesmerised. Never has there been a cat stupid enough to
-    venture into the wet depths.\n\nAs part of the grant, you will be receiving full
-    building rights to the old wetfood canning factory, just off the coast, which
-    we hope will serve as a good foundation for your new discoveries.\n\n\t\t\tBest
-    of luck with your endeavours.\n\t\t\t   - The Catsbury City Council"
+  m_text: "\t\t\tCULTURE ENRICHMENT GRANT\n\nCongratulations on the esteemed honour
+    of receiving the Catsbury Culture Grant.\r\n\r\nAfter hearing your plans to investigate
+    and showcase the wonders of the ocean, the council was mesmerised. Never has
+    there been a cat stupid enough to venture into the wet depths. We will finance
+    the building of the aquarium and grant building rights for any future expansion,
+    as well as fund any equipment needed to get started.\r\n\r\nWe do, however, expect
+    a return on our investment. Your aquarium must generate enough entertainment
+    value to get all of Catsbury's inhabitants engaged in the project. We will be
+    wanting regular updates on the activities at the aquarium.\n\n\t\t\tBest of luck
+    with your endeavours.\n\t\t\t   - The Catsbury City Council"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0932719f89a9eee4d9a6adde0a2e8f2a, type: 2}
-  m_sharedMaterial: {fileID: 8190463702012786997, guid: 0932719f89a9eee4d9a6adde0a2e8f2a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+  m_sharedMaterial: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4287264599
+  m_fontColor: {r: 0.34117648, g: 0.46666667, b: 0.5411765, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -524,19 +563,19 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 26.6
+  m_fontSizeBase: 26.6
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: -1
   m_characterHorizontalScale: 1
-  m_wordSpacing: 0
+  m_wordSpacing: 2
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
@@ -563,7 +602,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0.33392355, z: 0, w: 0}
+  m_margin: {x: 30, y: 0, z: 30, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -634,17 +673,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NEXT
+  m_text: Next
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae848ffab1798df49bfe48b634c91191, type: 2}
-  m_sharedMaterial: {fileID: 114722294151544170, guid: ae848ffab1798df49bfe48b634c91191, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
+  m_sharedMaterial: {fileID: -982120303465389165, guid: b2425ff31628cd746a368040837bd3fd, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4287264599
+  m_fontColor: {r: 0.34108222, g: 0.46698585, b: 0.5396226, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -661,13 +700,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 28
+  m_fontSizeBase: 28
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -866,8 +905,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1618757503}
-  - {fileID: 941078624}
-  - {fileID: 1734263647}
+  - {fileID: 376024711}
   m_Father: {fileID: 595708205}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1083,8 +1121,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -100, y: 65}
-  m_SizeDelta: {x: 160, y: 90}
+  m_AnchoredPosition: {x: -138, y: 73}
+  m_SizeDelta: {x: 160, y: 65.54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1618757504
 MonoBehaviour:
@@ -1210,13 +1248,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1089703029}
+  m_Father: {fileID: 376024711}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1.586}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 399.95016, y: 423.599}
-  m_SizeDelta: {x: 260, y: 42.333332}
-  m_Pivot: {x: 1, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -8.599976, y: 0}
+  m_SizeDelta: {x: 260, y: -675}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &1734263648
 MonoBehaviour:
   m_ObjectHideFlags: 0

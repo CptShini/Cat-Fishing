@@ -33,7 +33,7 @@ namespace Assets.Scripts.Data
             
             Instance = this;
             _dpm = GetComponent<DataPersistenceManager>();
-            InvokeRepeating(nameof(SaveGame), autoSaveIntervalSeconds, autoSaveIntervalSeconds);
+            //InvokeRepeating(nameof(SaveGame), autoSaveIntervalSeconds, autoSaveIntervalSeconds);
         }
 
         public void Initialize()

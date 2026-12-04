@@ -17,7 +17,6 @@ namespace Assets.Scripts.Cursors
         [SerializeField] private CustomCursor[] cursors;
 
         private Mouse _mouse;
-        private CustomCursorID _currentCursor = CustomCursorID.Default;
         
         private Image _cursorImage;
 
@@ -35,13 +34,10 @@ namespace Assets.Scripts.Cursors
 
         public void SetCursor(CustomCursorID id)
         {
-            if (_currentCursor == id) return;
-
             var cursor = cursors.FirstOrDefault(c => c.id == id);
             if (cursor == null) return;
 
             Cursor.visible = cursor.defaultVisible;
-            _currentCursor = cursor.id;
             
             if (cursor.defaultVisible || cursor.sprite == null)
             {
@@ -71,6 +67,9 @@ namespace Assets.Scripts.Cursors
         private void UpdateCursorPosition()
         {
             Vector2 mousePosition = _mouse.position.ReadValue();
+            if (float.IsNaN(mousePosition.x) || float.IsNaN(mousePosition.y))
+                return;
+            
             cursorTransform.position = mousePosition;
         }
 

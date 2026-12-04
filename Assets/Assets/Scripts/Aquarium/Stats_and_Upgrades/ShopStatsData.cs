@@ -2,10 +2,12 @@ using UnityEngine;
 using Assets.Scripts.Data.Domain;
 using Assets.Scripts.Data.Domain.Upgrades;
 using Assets.Scripts.Data.Persistence;
+using UnityEngine.Events;
 
 public class ShopStatsData : DataPersistenceObject
 {
     public bool hasMinimap { get; private set; }
+    public readonly UnityEvent OnStatUpgrade = new();
 
     [field: SerializeField] public UpgradeLedger UpgradeLedger { get; private set; }
 
@@ -66,6 +68,8 @@ public class ShopStatsData : DataPersistenceObject
             default:
                 return;
         }
+
+        OnStatUpgrade.Invoke();
     }
 
     public void PurchaseMiniMap()

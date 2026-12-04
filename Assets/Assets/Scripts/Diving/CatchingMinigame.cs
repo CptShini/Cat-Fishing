@@ -110,7 +110,18 @@ public class CatchingMinigame : MonoBehaviour
         contestAngle = Vector2.Angle(playerContest, _movement.Direction);
         contestMod = Mathf.Pow(contestAngle / 180, inaccuracyPenalty);
         float power = DivingPlayerStats.Instance.strength * contestMod;
-        contest = Math.Clamp((power - _fish.Strength) / _fish.Strength, -10, 5);
+        float targetContest = Math.Clamp((power - _fish.Strength) / _fish.Strength, -10, 5);
+
+        float towardsAcceleration = targetContest < 0 ? 15 : 10;
+
+        float newContest = Mathf.MoveTowardsAngle(
+            contest,
+            targetContest,
+            Time.deltaTime * towardsAcceleration
+        );
+
+        contest = newContest;
+
         catchBar.CurrentValue += contest * Time.deltaTime;
 
         if (catchBar.CurrentValue >= contestThreshold)
