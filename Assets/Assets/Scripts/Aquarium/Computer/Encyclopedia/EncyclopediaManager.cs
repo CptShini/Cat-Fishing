@@ -20,7 +20,7 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
 
         [SerializeField] private Image fishImage;
         [SerializeField] private TextMeshProUGUI catchHighscore;
-        [SerializeField] private TextMeshProUGUI title;
+        [SerializeField] private TextMeshProUGUI nameText, latinNameText;
         [SerializeField] private TextMeshProUGUI weightRange;
         [SerializeField] private TextMeshProUGUI description;
         [SerializeField] private TextMeshProUGUI collection;
@@ -79,7 +79,8 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
         {
             fishImage.sprite = species.Icon;
             fishImage.color = Color.black;
-            title.text = "???";
+            nameText.text = "???";
+            latinNameText.text = "???";
             description.text = "???";
             description.alignment = TextAlignmentOptions.Center;
             weightRange.text = "??? - ??? KG";
@@ -98,7 +99,8 @@ namespace Assets.Scripts.Aquarium.Computer.Encyclopedia
         {
             fishImage.sprite = fish.Species.Icon;
             fishImage.color = Color.white;
-            title.text = $"{fish.Species.Name}";
+            nameText.text = fish.Species.Name;
+            latinNameText.text = $"({fish.Species.LatinName})";
             description.text = fish.Species.Description;
             description.alignment = TextAlignmentOptions.TopLeft;
 
