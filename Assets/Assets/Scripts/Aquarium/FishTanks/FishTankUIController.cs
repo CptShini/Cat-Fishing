@@ -1,3 +1,4 @@
+using System.Linq;
 using Assets.Scripts.Aquarium.Domain;
 using Assets.Scripts.Aquarium.FishTanks.CleaningMiniGame;
 using Assets.Scripts.Aquarium.FishTanks.Decor;
@@ -15,8 +16,6 @@ namespace Assets.Scripts.Aquarium.FishTanks
     public class FishTankUIController : MonoBehaviour
     {
         public static FishTankUIController Instance { get; private set; }
-
-        [SerializeField] [Min(0)] private int feedingPricePerFish = 5;
         
         [SerializeField] private GameObject panel;
         [SerializeField] private TextMeshProUGUI 
@@ -193,8 +192,12 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
         private void UpdateFeedingPrice()
         {
-            int hungryFishCount = _currentTank?.Tank?.FeedingPrice ?? 0;
-            _feedingPrice = feedingPricePerFish * hungryFishCount;
+            int hungryFishPrice = _currentTank?.Tank?.Fishes
+                .Where(f => f.Hunger > 0)
+                .Sum(f => f.Fish.Species.Rarity)
+                ?? 0;
+            
+            _feedingPrice = Mathf.Max(1, Mathf.RoundToInt(hungryFishPrice / 2f));
             feedingPriceText.text = _feedingPrice.ToString();
             feedingButton.interactable = _feedingPrice > 0 && GoldManager.Instance.HasEnoughGold(_feedingPrice);
         }

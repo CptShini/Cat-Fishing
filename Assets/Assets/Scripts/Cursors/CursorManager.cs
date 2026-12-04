@@ -67,6 +67,9 @@ namespace Assets.Scripts.Cursors
         private void UpdateCursorPosition()
         {
             Vector2 mousePosition = _mouse.position.ReadValue();
+            if (float.IsNaN(mousePosition.x) || float.IsNaN(mousePosition.y))
+                return;
+            
             cursorTransform.position = mousePosition;
         }
 
