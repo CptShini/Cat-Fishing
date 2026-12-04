@@ -2205,7 +2205,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6771891147037206592, guid: 04325db61d0cf584a9d5bc7f6b242641, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -17.195496
+      value: -17.195557
       objectReference: {fileID: 0}
     - target: {fileID: 7051562614929660572, guid: 04325db61d0cf584a9d5bc7f6b242641, type: 3}
       propertyPath: m_fontAsset
@@ -5596,7 +5596,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 185, y: 0}
+  m_AnchoredPosition: {x: 170.2, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &909647127
@@ -5621,8 +5621,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 9999
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae848ffab1798df49bfe48b634c91191, type: 2}
-  m_sharedMaterial: {fileID: 114722294151544170, guid: ae848ffab1798df49bfe48b634c91191, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 27b56dc903165744897f166dabc2c5d6, type: 2}
+  m_sharedMaterial: {fileID: -503250173135784667, guid: 27b56dc903165744897f166dabc2c5d6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5646,7 +5646,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.75
+  m_fontSize: 41.3
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6508,7 +6508,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   goldText: {fileID: 1870145901}
-  evText: {fileID: 0}
   stars: {fileID: 2057376566}
 --- !u!1 &1061864128
 GameObject:
@@ -6527,7 +6526,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1061864129
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13767,6 +13766,10 @@ PrefabInstance:
     - target: {fileID: 3840282041900792267, guid: ee0d8f8056245ee43aa4ad4f299e8150, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -165.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353441689401393297, guid: ee0d8f8056245ee43aa4ad4f299e8150, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 17.300049
       objectReference: {fileID: 0}
     - target: {fileID: 4394026671859358597, guid: ee0d8f8056245ee43aa4ad4f299e8150, type: 3}
       propertyPath: m_AnchorMax.y
