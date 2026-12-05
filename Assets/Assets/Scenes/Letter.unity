@@ -909,6 +909,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 03524e0d914bd4f48a74e936614600e4, type: 3}
+--- !u!198 &1016378311 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8607722370929857887, guid: 03524e0d914bd4f48a74e936614600e4, type: 3}
+  m_PrefabInstance: {fileID: 1016378310}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &1016378312 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1297511883297400367, guid: 03524e0d914bd4f48a74e936614600e4, type: 3}
+  m_PrefabInstance: {fileID: 1016378310}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1089703028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1097,8 +1107,8 @@ MonoBehaviour:
   letterText: {fileID: 941078625}
   starThresholds: {fileID: 11400000, guid: b70b44fdcbbe6704a9f79942e0224dc6, type: 2}
   particleEffects:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1016378312}
+  - {fileID: 1016378311}
   thresholdImage: {fileID: 1734263648}
 --- !u!4 &1412331979
 Transform:

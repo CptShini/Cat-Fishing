@@ -27,6 +27,7 @@ namespace Assets.Scripts.DailyReport
             
             foreach (ParticleSystem effect in particleEffects)
             {
+                Debug.Log("AAAAHHHH");
                 effect.Play();
                 SFXManager.Instance.Play(SFXId.Confetti);
             }
