@@ -48,10 +48,7 @@ namespace Assets.Scripts.Helpers
                 rect.y = 0;
                 camera.rect = rect;
             }
-
             SetResolution();
-
-
         }
 
         void SetResolution()
