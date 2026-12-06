@@ -35,18 +35,12 @@ public class ShopStatsData : DataPersistenceObject
     public void UpgradeStat(LevelUpgrade type)
     {
         if (GetUpgradeLevel(type) >= UpgradeLedger.GetLevelCount(type))
-        {
-            Debug.Log($"{type} is already at max level");
             return;
-        }
 
         int cost = GetUpgradeCost(type);
 
         if (!GoldManager.Instance.SpendGold(cost))
-        {
-            Debug.Log("Not enough gold!");
             return;
-        }
 
         switch (type)
         {

@@ -77,13 +77,4 @@ public class GoldManager : DataPersistenceObject
     {
         data.Gold = Gold;
     }
-
-    // for testing
-    public void ResetGold()
-    {
-        Gold = 500;
-        UpdateUI();
-
-        Debug.Log("Gold reset to 500.");
-    }
 }
