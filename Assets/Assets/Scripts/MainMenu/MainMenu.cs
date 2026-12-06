@@ -40,10 +40,6 @@ namespace Assets.Scripts.MainMenu
         
         public void ButtonClickSound() => SFXManager.Instance.Play(SFXId.ButtonClick);
 
-        public void Quit()
-        {
-            Debug.Log("Quit");
-            Application.Quit();
-        }
+        public void Quit() => Application.Quit();
     }
 }
