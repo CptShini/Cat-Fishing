@@ -1,53 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2537331560402000260
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8646536381819774204}
-  - component: {fileID: 3976980917610927689}
-  m_Layer: 0
-  m_Name: Scene Transition
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8646536381819774204
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2537331560402000260}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 6233494964588109850}
-  m_Father: {fileID: 3488762553112977489}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3976980917610927689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2537331560402000260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fc34c1d992a1734ca9fab7ee2122e58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  fadeAnim: {fileID: 2787145605720988378}
-  image: {fileID: 1370411247627190064}
-  info: {fileID: 1563078994029721871}
 --- !u!1 &9157978287733485072
 GameObject:
   m_ObjectHideFlags: 0
@@ -79,7 +31,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8646536381819774204}
+  - {fileID: 6233494964588109850}
   - {fileID: 2634881683570118459}
   - {fileID: 1838211395053146989}
   - {fileID: 8398412480301148105}
@@ -111,7 +63,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Helpers.SceneManager
   sceneList: {fileID: 11400000, guid: 3726c5fad2abb19428ff8875f5c1c231, type: 2}
-  sceneTransition: {fileID: 3976980917610927689}
+  sceneTransition: {fileID: 7025898938075089773}
   musicPlayer: {fileID: 4855906050645497207}
   sceneTransitionTime: 2
   musicFadeInTime: 3
@@ -247,7 +199,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8646536381819774204}
+    m_TransformParent: {fileID: 3488762553112977489}
     m_Modifications:
     - target: {fileID: 5483409371365655, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
       propertyPath: m_Name
@@ -348,38 +300,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
---- !u!114 &1370411247627190064 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5178574621326907143, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
-  m_PrefabInstance: {fileID: 6114010236036556855}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &1563078994029721871 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4713157725302526264, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
-  m_PrefabInstance: {fileID: 6114010236036556855}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!95 &2787145605720988378 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 8247425466164966125, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
-  m_PrefabInstance: {fileID: 6114010236036556855}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6233494964588109850 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 169027159132358701, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
   m_PrefabInstance: {fileID: 6114010236036556855}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7025898938075089773 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3843912654243308378, guid: 91072c6cfdb7ca94a9c21f16578f214d, type: 3}
+  m_PrefabInstance: {fileID: 6114010236036556855}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc34c1d992a1734ca9fab7ee2122e58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
 --- !u!1001 &6757436882011056277
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -388,10 +324,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3488762553112977489}
     m_Modifications:
-    - target: {fileID: 1393914595477936152, guid: a397eca061feaee4a99f6dd287d0cfe4, type: 3}
-      propertyPath: OutputAudioMixerGroup
-      value: 
-      objectReference: {fileID: 4992668816403378534, guid: 601b9c2dde6f2224d9a7904f175b7bab, type: 2}
     - target: {fileID: 4919512496270982136, guid: a397eca061feaee4a99f6dd287d0cfe4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

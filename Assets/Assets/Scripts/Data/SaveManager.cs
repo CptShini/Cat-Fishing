@@ -21,7 +21,7 @@ namespace Assets.Scripts.Data
         private bool _isInitialized;
         private DataPersistenceManager _dpm;
 
-        [SerializeField][Min(0f)] private float autoSaveIntervalSeconds = 60f * 3;
+        //[SerializeField][Min(0f)] private float autoSaveIntervalSeconds = 60f * 3;
         
         private void Awake()
         {
@@ -33,7 +33,7 @@ namespace Assets.Scripts.Data
             
             Instance = this;
             _dpm = GetComponent<DataPersistenceManager>();
-            //InvokeRepeating(nameof(SaveGame), autoSaveIntervalSeconds, autoSaveIntervalSeconds);
+            //InvokeRepeating(nameof(AutoSave), autoSaveIntervalSeconds, autoSaveIntervalSeconds);
         }
 
         public void Initialize()
@@ -98,6 +98,12 @@ namespace Assets.Scripts.Data
 
         private void OnApplicationQuit() => SaveGame();
 
+        /*private void AutoSave()
+        {
+            Debug.Log("AutoSaving...");
+            SaveGame();
+        }*/
+        
         private void SaveGame()
         {
             _dpm.SaveGameToData();
