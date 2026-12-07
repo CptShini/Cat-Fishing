@@ -343,7 +343,7 @@ MonoBehaviour:
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
+  m_overrideHtmlColors: 1
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
@@ -578,6 +578,10 @@ MonoBehaviour:
   - {fileID: 6132207293812374948}
   - {fileID: 8797647466771308834}
   - {fileID: 1638188268249060560}
+  tabText:
+  - {fileID: 8696120828349433744}
+  - {fileID: 998261519811114135}
+  - {fileID: 6948822339014439337}
   pages:
   - {fileID: 4238321719427494580}
   - {fileID: 8565552220721932324}
@@ -1359,7 +1363,7 @@ MonoBehaviour:
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
+  m_overrideHtmlColors: 1
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
@@ -1589,7 +1593,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8a23f6811b6494b44ad8b5fe66d65ab9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 06cb4dd6fe69d4444a41122da818ce8c, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2426,7 +2430,7 @@ MonoBehaviour:
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
+  m_overrideHtmlColors: 1
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
@@ -2704,7 +2708,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3257458048971362075
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3526,6 +3530,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 3715032287333507829, guid: 9746fc9f1cf281548902db017e0e70b8, type: 2}
+    - target: {fileID: 6618558582039509511, guid: 45f8bb2b7ae264044b7377786834c91c, type: 3}
+      propertyPath: m_characterSpacing
+      value: -5.58
+      objectReference: {fileID: 0}
     - target: {fileID: 6618558582039509511, guid: 45f8bb2b7ae264044b7377786834c91c, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
