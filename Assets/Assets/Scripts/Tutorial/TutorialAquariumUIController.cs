@@ -8,11 +8,8 @@ namespace Assets.Scripts.Tutorial
     public class TutorialUIController : DataPersistenceObject
     {
         public static TutorialUIController Instance { get; private set; }
-
-        [Header("Tutorial UI")]
+        
         [SerializeField] private GameObject tutorialCanvas;
-
-        [Header("Tutorial Popups")]
         [SerializeField] private GameObject
             workbenchTutorialPopup,
             computerShopTutorialPopup,

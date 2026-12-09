@@ -96,7 +96,7 @@ namespace Assets.Scripts.Aquarium.FishTanks.Interaction
 
             OnDrop.Invoke(
                 _targetFish.Fish,
-                _targetFish.transform.position - transform.position
+                _targetFish.transform.position
             );
 
             _targetFish.Release();
