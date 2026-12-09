@@ -117,14 +117,19 @@ namespace Assets.Scripts.Aquarium.FishTanks
             TutorialUIController.Instance.ShowTutorial("FishTank");
         }
 
-        public void AddFish(TankFish fish, Vector2 mouseScreenPos)
+        public bool AddFish(TankFish fish, Vector2 mouseScreenPos)
         {
-            if (!IsOpen) return;
+            if (!IsOpen) return false;
+            
+            if (!interactionController.CursorMapper.TryGetWorldPosition(mouseScreenPos, out Vector2 mouseWorldPos)
+                || spawner.OutsideBounds(mouseWorldPos)
+            ) return false;
             
             _currentTank.Tank.AddFish(fish);
-            interactionController.CursorMapper.TryGetWorldPosition(mouseScreenPos, out Vector2 mouseWorldPos);
             spawner.SpawnFish(fish, mouseWorldPos);
             UpdateTankText();
+
+            return true;
         }
 
         public void TryPlaceDecor(TankDecorInventorySlot tankDecorInventorySlot)
@@ -225,12 +230,6 @@ namespace Assets.Scripts.Aquarium.FishTanks
                 int countDecor = _currentTank.Tank.Decorations.Count;
                 int capacityDecor = _currentTank.Tank.DecorCapacity;
                 tankDecorCapacityText.text = $"{countDecor}/{capacityDecor}";
-                tankDecorCapacityText.color =
-                    countDecor < 1
-                    ? Color.white
-                    : countDecor >= capacityDecor 
-                        ? Color.green 
-                        : Color.blue;
             }
 
             UpdateEntertainmentText();

@@ -57,7 +57,8 @@ namespace Assets.Scripts.Aquarium.FishTanks
             _fishes.Clear();
         }
 
-        public bool OutsideBounds(Vector2 pos) =>
+        public bool OutsideBounds(Vector2 pos) => OutsideBoundsLocal(pos - (Vector2)transform.position);
+        private bool OutsideBoundsLocal(Vector2 pos) =>
             pos.x < spawnPosRangeX.Min ||
             pos.x > spawnPosRangeX.Max ||
             pos.y < spawnPosRangeY.Min ||

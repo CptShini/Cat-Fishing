@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2605537584468879845
 RectTransform:
   m_ObjectHideFlags: 0
@@ -929,13 +929,14 @@ GameObject:
   - component: {fileID: 3729662613076327376}
   - component: {fileID: 5116340163764577815}
   - component: {fileID: 6575735263047627362}
+  - component: {fileID: 6049534523329113707}
   m_Layer: 5
   m_Name: TutorialCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7367372430010664660
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1019,6 +1020,24 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &6049534523329113707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6062317930242836562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 010b7a672249e2148ab436e2f25dd91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  tutorialCanvas: {fileID: 726282085519387198}
+  workbenchTutorialPopup: {fileID: 2896952422931234513}
+  computerShopTutorialPopup: {fileID: 3064852157154631396}
+  computerUpgradeTutorialPopup: {fileID: 7993070651767571980}
+  computerEncyclopediaTutorialPopup: {fileID: 7153975886550941959}
+  fishTankTutorialPopup: {fileID: 5550877773858627577}
 --- !u!1 &7133734264469364514
 GameObject:
   m_ObjectHideFlags: 0
@@ -1357,6 +1376,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6049534523329113707}
+    - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -1366,7 +1389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TutorialUIController, Assembly-CSharp
+      value: Assets.Scripts.Tutorial.TutorialUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1504,6 +1527,11 @@ PrefabInstance:
 --- !u!224 &4469367841391088702 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3812598883306201399, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+  m_PrefabInstance: {fileID: 787971762992182537}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5550877773858627577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5181353748120447728, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
   m_PrefabInstance: {fileID: 787971762992182537}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2643572172463795191
@@ -1675,6 +1703,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6049534523329113707}
+    - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -1684,7 +1716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TutorialUIController, Assembly-CSharp
+      value: Assets.Scripts.Tutorial.TutorialUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1794,6 +1826,11 @@ PrefabInstance:
 --- !u!224 &1172845314769128128 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3812598883306201399, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+  m_PrefabInstance: {fileID: 2643572172463795191}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7153975886550941959 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5181353748120447728, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
   m_PrefabInstance: {fileID: 2643572172463795191}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2957398896876154108
@@ -1929,6 +1966,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6049534523329113707}
+    - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -1938,7 +1979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TutorialUIController, Assembly-CSharp
+      value: Assets.Scripts.Tutorial.TutorialUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2048,6 +2089,11 @@ PrefabInstance:
 --- !u!224 &2153803483229916619 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3812598883306201399, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+  m_PrefabInstance: {fileID: 2957398896876154108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7993070651767571980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5181353748120447728, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
   m_PrefabInstance: {fileID: 2957398896876154108}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7885617148718035988
@@ -2191,6 +2237,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6049534523329113707}
+    - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -2200,7 +2250,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TutorialUIController, Assembly-CSharp
+      value: Assets.Scripts.Tutorial.TutorialUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2308,6 +2358,11 @@ PrefabInstance:
       addedObject: {fileID: 3394575011518880915}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+--- !u!1 &3064852157154631396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5181353748120447728, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+  m_PrefabInstance: {fileID: 7885617148718035988}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6450919930812781859 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3812598883306201399, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
@@ -2458,6 +2513,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6049534523329113707}
+    - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -2467,7 +2526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TutorialUIController, Assembly-CSharp
+      value: Assets.Scripts.Tutorial.TutorialUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6697398841590659329, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2577,6 +2636,11 @@ PrefabInstance:
       addedObject: {fileID: 5946068008837062384}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+--- !u!1 &2896952422931234513 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5181353748120447728, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
+  m_PrefabInstance: {fileID: 8058020731140592673}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6573783564609533206 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3812598883306201399, guid: c3a45e317a2f55e42be5474bc2f4c45d, type: 3}
