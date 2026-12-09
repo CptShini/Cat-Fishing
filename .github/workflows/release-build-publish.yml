@@ -36,12 +36,25 @@ jobs:
         run: bash Scripts/ci/validate-promoted-release.sh
 
   build-release:
-    name: Build release
+    name: Build release (${{ matrix.platform }})
     needs: validate-release
     if: ${{ github.event_name == 'push' && needs.validate-release.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            targetPlatform: StandaloneWindows64
+            buildProfile: 'Assets/Settings/Build Profiles/Windows.asset'
+          - platform: Linux
+            targetPlatform: StandaloneLinux64
+            buildProfile: 'Assets/Settings/Build Profiles/Linux.asset'
+          - platform: Web
+            targetPlatform: WebGL
+            buildProfile: 'Assets/Settings/Build Profiles/Web.asset'
     steps:
       - name: Free disk space for Unity
         uses: jlumbroso/free-disk-space@v2
@@ -71,11 +84,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-CatFishing-Windows-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          key: Library-CatFishing-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: |
-            Library-CatFishing-Windows-
+            Library-CatFishing-${{ matrix.targetPlatform }}-
 
-      - name: "Build release ${{ needs.validate-release.outputs.tag }}"
+      - name: "Build release ${{ needs.validate-release.outputs.tag }} (${{ matrix.platform }})"
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -84,21 +97,21 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         with:
-          targetPlatform: StandaloneWindows64
+          targetPlatform: ${{ matrix.targetPlatform }}
           versioning: Custom
           version: "${{ needs.validate-release.outputs.tag }}"
-          buildProfile: 'Assets/Settings/Build Profiles/Windows.asset'
+          buildProfile: ${{ matrix.buildProfile }}
 
-      - name: Prepare release ZIP
+      - name: Prepare ${{ matrix.platform }} release ZIP
         env:
           VERSION_TAG: ${{ needs.validate-release.outputs.tag }}
-        run: bash .ci-tools/Scripts/ci/prepare-windows-build.sh release
+        run: bash .ci-tools/Scripts/ci/prepare-build.sh release "${{ matrix.platform }}"
 
-      - name: Upload release package
+      - name: Upload ${{ matrix.platform }} release package
         uses: actions/upload-artifact@v4
         with:
-          name: CatFishing-Release-${{ needs.validate-release.outputs.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: release-assets/CatFishing-${{ needs.validate-release.outputs.tag }}-Windows.zip
+          name: CatFishing-Release-${{ needs.validate-release.outputs.tag }}-${{ matrix.platform }}
+          path: release-assets/CatFishing-${{ needs.validate-release.outputs.tag }}-${{ matrix.platform }}.zip
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
@@ -117,12 +130,13 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - name: "Download release ${{ needs.validate-release.outputs.tag }} package"
+      - name: Download release packages
         if: ${{ needs.build-release.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
-          name: CatFishing-Release-${{ needs.validate-release.outputs.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: CatFishing-Release-${{ needs.validate-release.outputs.tag }}-*
           path: release-assets
+          merge-multiple: true
 
       - name: Find previous published release
         id: previous-release
@@ -161,7 +175,7 @@ jobs:
         with:
           tag_name: ${{ needs.validate-release.outputs.tag }}
           name: CatFishing ${{ needs.validate-release.outputs.tag }}
-          files: release-assets/CatFishing-${{ needs.validate-release.outputs.tag }}-Windows.zip
+          files: release-assets/*.zip
           generate_release_notes: true
           previous_tag: ${{ steps.previous-release.outputs.tag }}
         env:
@@ -173,6 +187,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
           VERSION_TAG: ${{ needs.validate-release.outputs.tag }}
+          BUILT_PLATFORMS: Windows, Linux, Web
           RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.validate-release.outputs.tag }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           BUILD_STATUS: ${{ needs.build-release.result == 'success' && steps.create-release.outcome == 'success' && 'success' || 'failure' }}

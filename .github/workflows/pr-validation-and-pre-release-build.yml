@@ -146,12 +146,24 @@ jobs:
         run: bash Scripts/ci/create-pre-release-tag.sh
 
   build:
-    name: Build pre-release
+    name: Build pre-release (${{ matrix.platform }})
     needs: create-tag
     runs-on: ubuntu-latest
-    cache-mode: write
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            targetPlatform: StandaloneWindows64
+            buildProfile: 'Assets/Settings/Build Profiles/Windows Dev.asset'
+          - platform: Linux
+            targetPlatform: StandaloneLinux64
+            buildProfile: 'Assets/Settings/Build Profiles/Linux Dev.asset'
+          - platform: Web
+            targetPlatform: WebGL
+            buildProfile: 'Assets/Settings/Build Profiles/Web Dev.asset'
     steps:
       - name: Free disk space for Unity
         uses: jlumbroso/free-disk-space@v2
@@ -181,11 +193,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-CatFishing-PreRelease-Windows-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          key: Library-CatFishing-PreRelease-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: |
-            Library-CatFishing-PreRelease-Windows-
+            Library-CatFishing-PreRelease-${{ matrix.targetPlatform }}-
 
-      - name: "Build pre-release ${{ needs.create-tag.outputs.tag }}"
+      - name: "Build pre-release ${{ needs.create-tag.outputs.tag }} (${{ matrix.platform }})"
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -194,34 +206,46 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         with:
-          targetPlatform: StandaloneWindows64
+          targetPlatform: ${{ matrix.targetPlatform }}
           versioning: Custom
           version: "${{ needs.create-tag.outputs.tag }} (pre-release)"
-          buildProfile: 'Assets/Settings/Build Profiles/Dev.asset'
+          buildProfile: ${{ matrix.buildProfile }}
 
-      - name: Prepare Windows build
+      - name: Prepare ${{ matrix.platform }} build
         env:
           VERSION_TAG: ${{ needs.create-tag.outputs.tag }}
-        run: bash .ci-tools/Scripts/ci/prepare-windows-build.sh prerelease
+        run: bash .ci-tools/Scripts/ci/prepare-build.sh prerelease "${{ matrix.platform }}"
 
-      - name: Upload build artifact
-        id: upload
+      - name: Upload ${{ matrix.platform }} build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CatFishing-Windows-${{ needs.create-tag.outputs.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: CatFishing-${{ matrix.platform }}-${{ needs.create-tag.outputs.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
 
+  notify:
+    name: Notify pre-release result
+    needs: [create-tag, build]
+    if: ${{ always() && needs.create-tag.result == 'success' && needs.build.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted scripts
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
       - name: Notify Discord about pre-release build
-        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_PRE_RELEASE_WEBHOOK_URL }}
           VERSION_TAG: ${{ needs.create-tag.outputs.tag }}
           VERSION_SHA: ${{ needs.create-tag.outputs.sha }}
-          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          BUILT_PLATFORMS: Windows, Linux, Web
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          BUILD_STATUS: ${{ job.status }}
-        run: bash .ci-tools/Scripts/ci/notify-discord.sh prerelease
+          BUILD_STATUS: ${{ needs.build.result == 'success' && 'success' || 'failure' }}
+        run: bash Scripts/ci/notify-discord.sh prerelease

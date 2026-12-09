@@ -13,29 +13,29 @@ fi
 : "${RUN_URL:?RUN_URL is required}"
 
 build_status="${BUILD_STATUS:-success}"
+platforms="${BUILT_PLATFORMS:-Windows, Linux, Web}"
 
 if [[ "$mode" == prerelease ]]; then
   if [[ "$build_status" == "success" ]]; then
-    : "${ARTIFACT_URL:?ARTIFACT_URL is required}"
-
     commit="${VERSION_SHA:-${GITHUB_SHA:-}}"
     commit="${commit:0:7}"
+    artifact_url="${ARTIFACT_URL:-$RUN_URL}"
 
-    content="$(jq -n --arg tag "$VERSION_TAG" --arg url "$ARTIFACT_URL" --arg run "$RUN_URL" --arg commit "$commit" \
-        '{content: ("**CatFishing pre-release " + $tag + " is ready!**\n\n" + "[Download build](" + $url + ")\n" + "[View workflow logs](" + $run + ")\n" + "Commit: `" + $commit + "`")}')"
+    content="$(jq -n --arg tag "$VERSION_TAG" --arg url "$artifact_url" --arg run "$RUN_URL" --arg commit "$commit" --arg platforms "$platforms" \
+        '{content: ("**CatFishing pre-release " + $tag + " is ready!**\n\n" + "Platforms: " + $platforms + "\n" + "[Download build artifacts](" + $url + ")\n" + "[View workflow logs](" + $run + ")\n" + "Commit: `" + $commit + "`")}')"
   else
-    content="$(jq -n --arg tag "$VERSION_TAG" --arg run "$RUN_URL" \
-        '{content: ("**CatFishing pre-release " + $tag + " build failed.**\n\n" + "[View workflow logs](" + $run + ")")}')"
+    content="$(jq -n --arg tag "$VERSION_TAG" --arg run "$RUN_URL" --arg platforms "$platforms" \
+        '{content: ("**CatFishing pre-release " + $tag + " build failed.**\n\n" + "Platforms: " + $platforms + "\n" + "[View workflow logs](" + $run + ")")}')"
   fi
 else
   if [[ "$build_status" == "success" ]]; then
     : "${RELEASE_URL:?RELEASE_URL is required}"
 
-    content="$(jq -n --arg tag "$VERSION_TAG" --arg url "$RELEASE_URL" --arg run "$RUN_URL" \
-        '{content: ("**CatFishing " + $tag + " has been released!**\n\n" + "[Download release](" + $url + ")\n" + "[View workflow logs](" + $run + ")")}')"
+    content="$(jq -n --arg tag "$VERSION_TAG" --arg url "$RELEASE_URL" --arg run "$RUN_URL" --arg platforms "$platforms" \
+        '{content: ("**CatFishing " + $tag + " has been released!**\n\n" + "Platforms: " + $platforms + "\n" + "[Download release](" + $url + ")\n" + "[View workflow logs](" + $run + ")")}')"
   else
-    content="$(jq -n --arg tag "$VERSION_TAG" --arg run "$RUN_URL" \
-        '{content: ("**CatFishing " + $tag + " release build failed.**\n\n" + "[View workflow logs](" + $run + ")")}')"
+    content="$(jq -n --arg tag "$VERSION_TAG" --arg run "$RUN_URL" --arg platforms "$platforms" \
+        '{content: ("**CatFishing " + $tag + " release build failed.**\n\n" + "Platforms: " + $platforms + "\n" + "[View workflow logs](" + $run + ")")}')"
   fi
 fi
 
