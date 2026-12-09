@@ -34,6 +34,9 @@ namespace Assets.Scripts.Cursors
 
         public void SetCursor(CustomCursorID id)
         {
+#if UNITY_WEBGL
+            return;
+#endif
             var cursor = cursors.FirstOrDefault(c => c.id == id);
             if (cursor == null) return;
 
@@ -57,6 +60,10 @@ namespace Assets.Scripts.Cursors
         
         private void Update()
         {
+#if UNITY_WEBGL
+            return;
+#endif
+            
             _mouse = Mouse.current;
             if (_mouse == null) return;
             

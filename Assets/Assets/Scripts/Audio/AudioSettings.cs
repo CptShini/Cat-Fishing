@@ -21,9 +21,9 @@ namespace Assets.Scripts.Audio
 
         private void Start()
         {
-            float masterVolume = PlayerPrefs.GetFloat(MasterVolume, 1f);
-            float musicVolume = PlayerPrefs.GetFloat(MusicVolume, 1f);
-            float sfxVolume = PlayerPrefs.GetFloat(SFXVolume, 1f);
+            float masterVolume = PlayerPrefs.GetFloat(MasterVolume, 0.5f);
+            float musicVolume = PlayerPrefs.GetFloat(MusicVolume, 0.5f);
+            float sfxVolume = PlayerPrefs.GetFloat(SFXVolume, 0.5f);
         
             masterVolumeSlider.value = masterVolume;
             musicVolumeSlider.value = musicVolume;
