@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace Assets.Scripts.Management
@@ -21,6 +22,9 @@ namespace Assets.Scripts.Management
 
         public void FadeIn()
         {
+            if (!SplashScreen.isFinished)
+                return;
+            
             fadeAnim.Play("FadeOut"); // Yeah names are wrong, whatever
             fadeAnim.SetBool(Loaded, true);
         }
