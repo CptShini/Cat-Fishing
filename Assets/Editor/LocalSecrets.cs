@@ -6,7 +6,6 @@ namespace Editor
 {
     public static class LocalSecrets
     {
-        // Looks for a .env file in the project root (next to Assets/)
         private static readonly string EnvFilePath = Path.Combine(Application.dataPath, "..", ".env");
 
         public static string Get(string key)
