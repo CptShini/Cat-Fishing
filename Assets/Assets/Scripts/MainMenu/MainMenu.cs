@@ -42,11 +42,11 @@ namespace Assets.Scripts.MainMenu
 
         public void Quit()
         {
-            #if UNITY_EDITOR
+#if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
-            #else
+#else
             Application.Quit();
-            #endif
+#endif
         }
     }
 }
