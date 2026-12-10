@@ -29,7 +29,18 @@ case "$platform" in
     ;;
   Web|WebGL)
     platform='Web'
-    build_dir='build/WebGL'
+    web_index=''
+    if [[ -d 'build/WebGL' ]]; then
+      web_index="$(find 'build/WebGL' -type f -name index.html -print -quit)"
+    fi
+    if [[ -z "$web_index" && -d 'build' ]]; then
+      web_index="$(find 'build' -type f -name index.html -print -quit)"
+    fi
+    if [[ -n "$web_index" ]]; then
+      build_dir="$(dirname "$web_index")"
+    else
+      build_dir='build/WebGL'
+    fi
     app_name="CatFishing-Web-${VERSION_TAG}"
     ;;
   *)
@@ -45,7 +56,13 @@ fi
 
 if [[ "$platform" == Web ]]; then
   if [[ ! -f "$build_dir/index.html" ]]; then
-    echo "::error::Web build entry point missing: $build_dir/index.html"
+    echo '::error::Could not find the WebGL index.html under build/.'
+    echo 'Unity build output (up to 6 directory levels):' >&2
+    if [[ -d 'build' ]]; then
+      find 'build' -maxdepth 6 -print | sort >&2
+    else
+      echo 'The build/ directory does not exist.' >&2
+    fi
     exit 1
   fi
 else
