@@ -17,13 +17,13 @@ fi
 case "$platform" in
   Windows)
     build_dir='build/StandaloneWindows64'
-    app_name="CatFishing-Windows-${VERSION_TAG}"
+    app_name="CatFishing-${VERSION_TAG}-Windows"
     executable='StandaloneWindows64.exe'
     data_dir='StandaloneWindows64_Data'
     ;;
   Linux)
     build_dir='build/StandaloneLinux64'
-    app_name="CatFishing-Linux-${VERSION_TAG}"
+    app_name="CatFishing-${VERSION_TAG}-Linux"
     executable='StandaloneLinux64'
     data_dir='StandaloneLinux64_Data'
     ;;
@@ -41,7 +41,7 @@ case "$platform" in
     else
       build_dir='build/WebGL'
     fi
-    app_name="CatFishing-Web-${VERSION_TAG}"
+    app_name="CatFishing-${VERSION_TAG}-Web"
     ;;
   *)
     echo "::error::Unsupported platform '$platform'. Use Windows, Linux, or Web."
