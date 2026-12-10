@@ -219,7 +219,7 @@ jobs:
       - name: Upload ${{ matrix.platform }} build artifact
         uses: actions/upload-artifact@v6
         with:
-          name: CatFishing-${{ matrix.platform }}-${{ needs.create-tag.outputs.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: CatFishing-${{ needs.create-tag.outputs.tag }}-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/
           if-no-files-found: error
           retention-days: 14
