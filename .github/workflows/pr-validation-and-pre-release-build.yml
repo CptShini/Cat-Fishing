@@ -198,17 +198,18 @@ jobs:
             Library-CatFishing-${{ matrix.targetPlatform }}-
 
       - name: "Build pre-release ${{ needs.create-tag.outputs.tag }} (${{ matrix.platform }})"
-        uses: game-ci/unity-builder@v5
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          GAME_CI_DOCKER_ENV: |
+            SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}
         with:
           targetPlatform: ${{ matrix.targetPlatform }}
           versioning: Tag
           buildProfile: ${{ matrix.buildProfile }}
+          linux64RemoveExecutableExtension: true
 
       - name: Prepare ${{ matrix.platform }} build
         env:
@@ -216,9 +217,9 @@ jobs:
         run: bash .ci-tools/Scripts/ci/prepare-build.sh prerelease "${{ matrix.platform }}"
 
       - name: Upload ${{ matrix.platform }} build artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
-          name: CatFishing-${{ matrix.platform }}-${{ needs.create-tag.outputs.tag }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: CatFishing-${{ needs.create-tag.outputs.tag }}-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/
           if-no-files-found: error
           retention-days: 14
