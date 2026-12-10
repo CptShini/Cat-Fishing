@@ -81,7 +81,7 @@ jobs:
           persist-credentials: false
 
       - name: Cache Unity library
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: Library
           key: Library-CatFishing-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
@@ -89,7 +89,7 @@ jobs:
             Library-CatFishing-${{ matrix.targetPlatform }}-
 
       - name: "Build release ${{ needs.validate-release.outputs.tag }} (${{ matrix.platform }})"
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v5
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -107,7 +107,7 @@ jobs:
         run: bash .ci-tools/Scripts/ci/prepare-build.sh release "${{ matrix.platform }}"
 
       - name: Upload ${{ matrix.platform }} release package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: CatFishing-Release-${{ needs.validate-release.outputs.tag }}-${{ matrix.platform }}
           path: release-assets/CatFishing-${{ needs.validate-release.outputs.tag }}-${{ matrix.platform }}.zip
@@ -131,7 +131,7 @@ jobs:
 
       - name: Download release packages
         if: ${{ needs.build-release.result == 'success' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           pattern: CatFishing-Release-${{ needs.validate-release.outputs.tag }}-*
           path: release-assets
