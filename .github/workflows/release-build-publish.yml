@@ -98,7 +98,8 @@ jobs:
             SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}
         with:
           targetPlatform: ${{ matrix.targetPlatform }}
-          versioning: Tag
+          versioning: Custom
+          version: "${{ needs.validate-release.outputs.tag }}"
           buildProfile: ${{ matrix.buildProfile }}
           linux64RemoveExecutableExtension: true
 
