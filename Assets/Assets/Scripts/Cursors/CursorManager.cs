@@ -17,8 +17,9 @@ namespace Assets.Scripts.Cursors
         [SerializeField] private CustomCursor[] cursors;
 
         private Mouse _mouse;
-        
         private Image _cursorImage;
+
+        private bool _customCursorVisible;
 
         private void Awake()
         {
@@ -34,9 +35,7 @@ namespace Assets.Scripts.Cursors
 
         public void SetCursor(CustomCursorID id)
         {
-#if UNITY_WEBGL
-            return;
-#endif
+#if !UNITY_WEBGL
             var cursor = cursors.FirstOrDefault(c => c.id == id);
             if (cursor == null) return;
 
@@ -45,10 +44,12 @@ namespace Assets.Scripts.Cursors
             if (cursor.defaultVisible || cursor.sprite == null)
             {
                 _cursorImage.enabled = false;
+                _customCursorVisible = false;
                 return;
             }
 
             _cursorImage.enabled = true;
+            _customCursorVisible = true;
             _cursorImage.sprite = cursor.sprite;
             
             Vector2 relativePivot = new(
@@ -56,13 +57,12 @@ namespace Assets.Scripts.Cursors
                 cursor.sprite.pivot.y / cursor.sprite.rect.height
             );
             cursorTransform.pivot = relativePivot;
+#endif
         }
         
         private void Update()
         {
-#if UNITY_WEBGL
-            return;
-#endif
+            if (!_customCursorVisible) return;
             
             _mouse = Mouse.current;
             if (_mouse == null) return;
