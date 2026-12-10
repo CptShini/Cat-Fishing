@@ -197,6 +197,18 @@ jobs:
           restore-keys: |
             Library-CatFishing-${{ matrix.targetPlatform }}-
 
+      - name: Verify Sentry environment
+        shell: bash
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        run: |
+          if [[ -n "$SENTRY_AUTH_TOKEN" ]]; then
+            echo "Sentry auth token is available."
+          else
+            echo "::error::SENTRY_AUTH_TOKEN is missing."
+            exit 1
+          fi
+
       - name: "Build pre-release ${{ needs.create-tag.outputs.tag }} (${{ matrix.platform }})"
         uses: game-ci/unity-builder@v4
         env:
