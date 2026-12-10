@@ -8,7 +8,13 @@ namespace Editor
     {
         public override void Configure(SentryCliOptions cliOptions)
         {
-            cliOptions.Auth = LocalSecrets.Get("SENTRY_AUTH_TOKEN");
+            string token = LocalSecrets.Get("SENTRY_AUTH_TOKEN");
+            Debug.Log($"[Sentry CI] Configure() called. BatchMode: {Application.isBatchMode}, Auth token available: {!string.IsNullOrWhiteSpace(token)}");
+
+            if (!string.IsNullOrWhiteSpace(token))
+                cliOptions.Auth = token;
+            else
+                Debug.LogError("[Sentry CI] SENTRY_AUTH_TOKEN was not available inside Unity.");
         }
     }
 }
