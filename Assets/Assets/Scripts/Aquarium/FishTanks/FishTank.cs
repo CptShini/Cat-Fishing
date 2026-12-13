@@ -31,8 +31,6 @@ namespace Assets.Scripts.Aquarium.FishTanks
             UpdateDirtinessWarning();
         }
 
-        // Tank stays null when Load found no saved data for this tank; callers may run
-        // before Start (e.g. DayManager.DayStarted), so initialize on demand instead.
         private void EnsureTank()
         {
             _tankId = _placedFurniture.InstanceID.ToString();
