@@ -27,10 +27,16 @@ namespace Assets.Scripts.Aquarium.FishTanks
         
         private void Start()
         {
+            EnsureTank();
+            UpdateDirtinessWarning();
+        }
+
+        // Tank stays null when Load found no saved data for this tank; callers may run
+        // before Start (e.g. DayManager.DayStarted), so initialize on demand instead.
+        private void EnsureTank()
+        {
             _tankId = _placedFurniture.InstanceID.ToString();
             Tank ??= new(_placedFurniture.InstanceID, Definition.tankName, Definition.GetCapacity(1), Definition.decorCapacity);
-
-            UpdateDirtinessWarning();
         }
 
         public void RestoreTank(TankDTO tankDTO)
@@ -45,6 +51,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
         public void DayStarted()
         {
+            EnsureTank();
             Tank.DayStarted();
             UpdateDirtinessWarning();
         }
