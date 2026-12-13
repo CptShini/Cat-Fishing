@@ -27,10 +27,14 @@ namespace Assets.Scripts.Aquarium.FishTanks
         
         private void Start()
         {
+            EnsureTank();
+            UpdateDirtinessWarning();
+        }
+
+        private void EnsureTank()
+        {
             _tankId = _placedFurniture.InstanceID.ToString();
             Tank ??= new(_placedFurniture.InstanceID, Definition.tankName, Definition.GetCapacity(1), Definition.decorCapacity);
-
-            UpdateDirtinessWarning();
         }
 
         public void RestoreTank(TankDTO tankDTO)
@@ -45,6 +49,7 @@ namespace Assets.Scripts.Aquarium.FishTanks
 
         public void DayStarted()
         {
+            EnsureTank();
             Tank.DayStarted();
             UpdateDirtinessWarning();
         }

@@ -38,6 +38,8 @@ namespace Assets.Scripts.Data.Persistence
         {
             foreach (var dpo in _DPOs)
             {
+                if (!dpo.Loaded) continue;
+                
                 dpo.SaveData(ref _gameData);
             }
         }
